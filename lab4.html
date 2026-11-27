@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Іванюк Владислав, ІК-43">
+  <title>ЛР №4 — Звіти з лабораторних робіт — Іванюк Владислав, ІК-43</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header">
+    <div class="header__text">
+      <h1>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>З ДИСЦИПЛІНИ «WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. FRONTEND РОЗРОБКИ»</h1>
+      <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Іванюк Владислав</b></p>
+    </div>
+    <img class="photo" src="img/photo.svg" alt="Фото студента" width="120" height="150">
+  </header>
+
+  <!-- ===== Навігація по лабораторних ===== -->
+  <nav class="labs">
+    <a href="index.html" class="lab">Лабораторна робота №1</a>
+    <a href="lab2.html" class="lab">Лабораторна робота №2</a>
+    <a href="lab3.html" class="lab">Лабораторна робота №3</a>
+    <a href="lab4.html" class="lab active">Лабораторна робота №4</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №5</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №6</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №7</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №8</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №9</a>
+  </nav>
+
+  <div class="layout">
+    <!-- ===== Бокове меню ЛР №4 ===== -->
+    <aside class="side">
+      <a href="#topic" class="btn">Тема, мета ЛР №4. Місце розташування</a>
+      <a href="#prep" class="btn">Структура проєкту з завданнями</a>
+      <a href="#t1" class="btn sub">ЗАВДАННЯ №1</a>
+      <a href="#t2" class="btn sub">ЗАВДАННЯ №2</a>
+      <a href="#t3" class="btn sub">ЗАВДАННЯ №3</a>
+      <a href="#t4" class="btn sub">ЗАВДАННЯ №4</a>
+      <a href="#t5" class="btn sub">ЗАВДАННЯ №5</a>
+      <a href="#t6" class="btn sub">ЗАВДАННЯ №6</a>
+      <a href="#t7" class="btn sub">ЗАВДАННЯ №7 (вар. 3)</a>
+      <a href="#t8" class="btn sub">ЗАВДАННЯ №8</a>
+      <a href="#t9" class="btn sub">ЗАВДАННЯ №9 (вар. 3)</a>
+      <a href="#t10" class="btn sub">ЗАВДАННЯ №10</a>
+      <a href="#conclusions" class="btn">ВИСНОВКИ до ЛР №4</a>
+      <a href="#questions" class="btn">Контрольні питання</a>
+    </aside>
+
+    <main class="content">
+
+      <section id="topic">
+        <h2>Лабораторна робота №4</h2>
+        <h3>Тема</h3>
+        <p>Основи JavaScript у HTML-документі. Шаблонні рядки. Керування порядком обчислень. Масиви. Методи масивів. Функції.</p>
+        <h3>Мета</h3>
+        <p>Придбати практичні навички роботи з конструкціями мови JS, масивами та функціями у js-сценаріях.
+           Реалізація програм засобами мови JavaScript.</p>
+        <p>Номер у списку групи — <b>3</b> (непарний) → завдання 1–6, 8 для непарних номерів, завдання 7 і 9 — <b>варіант 3</b>.</p>
+        <h3>Місце розташування</h3>
+        <table class="links">
+          <tr><th>Що</th><th>Посилання</th></tr>
+          <tr><td>Репозиторій власного WEB-застосунку</td><td><a href="https://github.com/oneshotsss/IK-43_appWEB-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_appWEB-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка власного WEB-застосунку</td><td><a href="https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/" target="_blank">https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/</a></td></tr>
+          <tr><td>Репозиторій звітного HTML-документа</td><td><a href="https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка звітного HTML-документа</td><td><a href="https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/lab4.html" target="_blank">https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/lab4.html</a></td></tr>
+          <tr><td>Репозиторій WEB-застосунку з завданнями</td><td><a href="https://github.com/oneshotsss/LR_IK-43_Ivaniuk" target="_blank">https://github.com/oneshotsss/LR_IK-43_Ivaniuk</a></td></tr>
+          <tr><td>Жива сторінка WEB-застосунку з завданнями</td><td><a href="https://oneshotsss.github.io/LR_IK-43_Ivaniuk/" target="_blank">https://oneshotsss.github.io/LR_IK-43_Ivaniuk/</a></td></tr>
+        </table>
+      </section>
+
+      <section id="prep">
+        <h2>Структура проєкту з завданнями</h2>
+        <pre><code>LR_IK-43_Ivaniuk/
+├── index.html            — сторінка з кнопками запуску завдань, панеллю Console та калькулятором
+├── style.css             — стилі
+└── js/
+    ├── lesson-4.js       — умови (у коментарях) та розв'язки завдань 1–8 ЛР №4
+    ├── calculator.js     — завдання 9 (варіант 3): калькулятор
+    ├── console-mirror.js — дублює console.log / alert у панель на сторінці
+    └── app.js            — обробники кнопок завдань</code></pre>
+        <p>Підключення скриптів у <code>index.html</code> (перед <code>&lt;/body&gt;</code>, щоб DOM уже був побудований):</p>
+        <pre><code>&lt;script src="js/console-mirror.js"&gt;&lt;/script&gt;
+&lt;script src="js/lesson-4.js"&gt;&lt;/script&gt;
+&lt;script src="js/calculator.js"&gt;&lt;/script&gt;
+&lt;script src="js/app.js"&gt;&lt;/script&gt;</code></pre>
+        <p>Кожне завдання оформлено функцією <code>task1()</code>…<code>task8()</code> і запускається кнопкою, щоб
+           <code>prompt()</code> не спрацьовували всі одразу під час завантаження. Результати виводяться в Console браузера
+           і дублюються в панель на сторінці. На скріншотах рядки <code>prompt: … → "…"</code> показують введені значення.</p>
+        <img class="shot" src="img/lab4/lr_page.png" alt="Сторінка з завданнями">
+      </section>
+
+      <section id="t1">
+        <h2>ЗАВДАННЯ №1 (prompt(), alert())</h2>
+        <pre><code>// ЗАВДАННЯ 1
+// Збережіть введене значення (використати метод prompt()) у змінну value.
+// Вивести це значення у Console, використовуючи шаблонний рядок.
+// Перевірити: введене значення від'ємне? Додатнє? Дорівнює нулю?
+// Відповідь вивести за допомогою alert().
+// Наприклад: при введенні 80 виведе «Число додатнє».
+// Підказка: при введенні значень не забудьте зробити ряд перевірок.
+// ---------------------------------------------------------------------
+function task1() {
+  console.log('===== Завдання 1 =====');
+  const value = prompt('Введіть число:');
+  console.log(`Ви ввели: ${value}`);
+
+  if (value === null) {
+    alert('Введення скасовано');
+  } else if (value.trim() === '') {
+    alert('Ви нічого не ввели');
+  } else if (Number.isNaN(Number(value))) {
+    alert(`"${value}" — це не число`);
+  } else if (Number(value) &gt; 0) {
+    alert('Число додатнє');
+  } else if (Number(value) &lt; 0) {
+    alert("Число від'ємне");
+  } else {
+    alert('Число дорівнює нулю');
+  }
+}</code></pre>
+        <h3>Результат (Console)</h3>
+        <p>Перевірено 5 наборів даних: 80, −15, 0, «abc», Cancel.</p>
+        <img class="shot" src="img/lab4/task1.png" alt="Завдання 1">
+      </section>
+
+      <section id="t2">
+        <h2>ЗАВДАННЯ №2 (switch-case)</h2>
+        <pre><code>// ЗАВДАННЯ 2
+// Змінна number може набувати 4 значення: '1', '2', '3' або '4'
+// (запитуй це значення у користувача через prompt).
+// Якщо вона має значення '1', то у змінну result запишіть 'зима',
+// якщо має значення '2' - 'весна' і так далі.
+// Розв'яжіть завдання через switch-case.
+// Не забудьте про дефолтне значення, на випадок, якщо користувач
+// введе в prompt щось інше. Значення змінної result виведіть в консоль.
+// ---------------------------------------------------------------------
+function task2() {
+  console.log('===== Завдання 2 =====');
+  const number = prompt('Введіть число від 1 до 4:');
+  let result;
+
+  switch (number) {
+    case '1':
+      result = 'зима';
+      break;
+    case '2':
+      result = 'весна';
+      break;
+    case '3':
+      result = 'літо';
+      break;
+    case '4':
+      result = 'осінь';
+      break;
+    default:
+      result = 'невідома пора року (потрібно ввести 1, 2, 3 або 4)';
+  }
+  console.log(`number = ${number} → result = ${result}`);
+}</code></pre>
+        <h3>Результат (Console)</h3>
+        <img class="shot" src="img/lab4/task2.png" alt="Завдання 2">
+      </section>
+
+      <section id="t3">
+        <h2>ЗАВДАННЯ №3 (Admin / User)</h2>
+        <pre><code>// ЗАВДАННЯ 3
+// Є Admin та User, з відповідними паролями. (Об'явити, проініціалізувати)
+// Написати програмний код, який запитуватиме у користувача логін
+// (використати prompt) і виводить результат в консоль браузера,
+// використовуючи шаблонний рядок.
+// Після цього додайте перевірку введеного користувачем значення:
+//  - якщо відвідувач вводить "Admin", то prompt запитує пароль.
+//    У випадку вдалої ідентифікації в alert вивести «Hello, Admin»;
+//  - якщо нічого не ввели або натиснули Cancel, то вивести в alert
+//    рядок "Cancelled";
+//  - в іншому випадку вивести в alert рядок "I don't know you".
+// Те саме виконати з User.
+// ---------------------------------------------------------------------
+const ADMIN_LOGIN = 'Admin';
+const ADMIN_PASSWORD = 'admin123';
+const USER_LOGIN = 'User';
+const USER_PASSWORD = 'user123';
+
+function task3() {
+  console.log('===== Завдання 3 =====');
+  const login = prompt('Введіть логін:');
+  console.log(`Введений логін: ${login}`);
+
+  if (login === null || login.trim() === '') {
+    alert('Cancelled');
+    return;
+  }
+
+  let expectedPassword;
+  if (login === ADMIN_LOGIN) {
+    expectedPassword = ADMIN_PASSWORD;
+  } else if (login === USER_LOGIN) {
+    expectedPassword = USER_PASSWORD;
+  } else {
+    alert("I don't know you");
+    return;
+  }
+
+  const password = prompt('Введіть пароль:');
+  console.log(`Введений пароль: ${password === null ? 'null' : '*'.repeat(password.length)}`);
+
+  if (password === null || password === '') {
+    alert('Cancelled');
+  } else if (password === expectedPassword) {
+    alert(`Hello, ${login}`);
+  } else {
+    alert('Wrong password');
+  }
+}</code></pre>
+        <h3>Результат (Console)</h3>
+        <p>Перевірено: Admin з правильним паролем, User з правильним паролем, Admin з неправильним паролем, невідомий логін «Bob», порожній логін.</p>
+        <img class="shot" src="img/lab4/task3.png" alt="Завдання 3">
+      </section>
+
+      <section id="t4">
+        <h2>ЗАВДАННЯ №4 (makeTransaction)</h2>
+        <pre><code>// ЗАВДАННЯ 4
+// Станція з продажу ремонтних дроїдів.
+// Оголоси функцію makeTransaction, яка очікує два параметри:
+//  • quantity — число, що містить кількість замовлених дроїдів
+//  • pricePerDroid — число, що містить вартість одного дроїда
+// Напиши код функції так, щоб вона повертала рядок з повідомленням
+// про покупку ремонтних дроїдів:
+// "You ordered &lt;quantity&gt; droids worth &lt;totalPrice&gt; credits!"
+// ---------------------------------------------------------------------
+function makeTransaction(quantity, pricePerDroid) {
+  const totalPrice = quantity * pricePerDroid;
+  return `You ordered ${quantity} droids worth ${totalPrice} credits!`;
+}
+
+function task4() {
+  console.log('===== Завдання 4 =====');
+  console.log(makeTransaction(5, 3000)); // "You ordered 5 droids worth 15000 credits!"
+  console.log(makeTransaction(3, 1000)); // "You ordered 3 droids worth 3000 credits!"
+  console.log(makeTransaction(10, 500)); // "You ordered 10 droids worth 5000 credits!"
+}</code></pre>
+        <h3>Результат (Console)</h3>
+        <img class="shot" src="img/lab4/task4.png" alt="Завдання 4">
+      </section>
+
+      <section id="t5">
+        <h2>ЗАВДАННЯ №5 (checkForSpam)</h2>
+        <pre><code>// ЗАВДАННЯ 5
+// Функція checkForSpam(message) приймає рядок (параметр message),
+// перевіряє його на вміст заборонених слів spam і sale, і повертає
+// результат перевірки. Слова в рядку можуть бути в довільному регістрі,
+// наприклад SPAM або sAlE.
+//  - Якщо знайдено заборонене слово (spam або sale), функція повертає true
+//  - Якщо в рядку відсутні заборонені слова, функція повертає false
+// ---------------------------------------------------------------------
+function checkForSpam(message) {
+  const text = message.toLowerCase();
+  return text.includes('spam') || text.includes('sale');
+}
+
+function task5() {
+  console.log('===== Завдання 5 =====');
+  console.log(checkForSpam('Latest technology news'));            // false
+  console.log(checkForSpam('JavaScript weekly newsletter'));      // false
+  console.log(checkForSpam('Get best sale offers now!'));         // true
+  console.log(checkForSpam('Amazing SalE, only tonight!'));       // true
+  console.log(checkForSpam('Trust me, this is not a spam message')); // true
+  console.log(checkForSpam('[SPAM] How to earn fast money?'));    // true
+}</code></pre>
+        <h3>Результат (Console)</h3>
+        <img class="shot" src="img/lab4/task5.png" alt="Завдання 5">
+      </section>
+
+      <section id="t6">
+        <h2>ЗАВДАННЯ №6 (filterArray)</h2>
+        <pre><code>// ЗАВДАННЯ 6
+// Напиши функцію filterArray(numbers, value), яка приймає масив чисел
+// (numbers) та значення (value) як параметри. Функція повинна повертати
+// новий масив лише тих чисел із масиву numbers, які більші за value.
+// Усередині функції:
+//  - Створи порожній масив, у який будеш додавати підходящі числа.
+//  - Використай цикл для ітерації кожного елемента масиву numbers.
+//  - Використовуй умовний оператор if усередині циклу для перевірки
+//    кожного елемента і додавання до свого масиву.
+//  - Поверни свій новий масив з підходящими числами як результат.
+// ---------------------------------------------------------------------
+function filterArray(numbers, value) {
+  const result = [];
+  for (let i = 0; i &lt; numbers.length; i += 1) {
+    if (numbers[i] &gt; value) {
+      result.push(numbers[i]);
+    }
+  }
+  return result;
+}
+
+function task6() {
+  console.log('===== Завдання 6 =====');
+  console.log(filterArray([1, 2, 3, 4, 5], 3));         // [4, 5]
+  console.log(filterArray([1, 2, 3, 4, 5], 4));         // [5]
+  console.log(filterArray([1, 2, 3, 4, 5], 5));         // []
+  console.log(filterArray([12, 24, 8, 41, 76], 38));    // [41, 76]
+  console.log(filterArray([12, 24, 8, 41, 76], 20));    // [24, 41, 76]
+}</code></pre>
+        <h3>Результат (Console)</h3>
+        <img class="shot" src="img/lab4/task6.png" alt="Завдання 6">
+      </section>
+
+      <section id="t7">
+        <h2>ЗАВДАННЯ №7 (варіант 3)</h2>
+        <pre><code>// ЗАВДАННЯ 7 (варіант 3)
+// 1. Заданий одновимірний масив А, кількість елементів якого задана
+//    користувачем. Побудувати масив В, кожний елемент якого обчислюється
+//    за формулою: b[i] = max * a[i], де max — максимальний елемент масиву А.
+//    Надрукувати вхідний та вихідний масиви. Застосувати функції.
+// 2. Виконати сортування вихідного масиву за зменшенням методом вставки.
+//    Застосувати функції.
+// ---------------------------------------------------------------------
+
+// створення масиву з n випадкових цілих чисел у діапазоні [min, max]
+function createRandomArray(n, min = -10, max = 10) {
+  const arr = [];
+  for (let i = 0; i &lt; n; i += 1) {
+    arr.push(Math.floor(Math.random() * (max - min + 1)) + min);
+  }
+  return arr;
+}
+
+// пошук максимального елемента
+function findMax(arr) {
+  let max = arr[0];
+  for (let i = 1; i &lt; arr.length; i += 1) {
+    if (arr[i] &gt; max) max = arr[i];
+  }
+  return max;
+}
+
+// побудова масиву B: b[i] = max * a[i]
+function buildArrayB(a) {
+  const max = findMax(a);
+  const b = [];
+  for (let i = 0; i &lt; a.length; i += 1) {
+    b.push(max * a[i]);
+  }
+  return b;
+}
+
+// сортування вставкою за зменшенням (повертає новий масив)
+function insertionSortDesc(source) {
+  const arr = [...source];
+  for (let i = 1; i &lt; arr.length; i += 1) {
+    const current = arr[i];
+    let j = i - 1;
+    while (j &gt;= 0 &amp;&amp; arr[j] &lt; current) {
+      arr[j + 1] = arr[j];
+      j -= 1;
+    }
+    arr[j + 1] = current;
+  }
+  return arr;
+}
+
+function task7() {
+  console.log('===== Завдання 7 (варіант 3) =====');
+  const n = Number(prompt('Введіть кількість елементів масиву A:', '8'));
+  if (!Number.isInteger(n) || n &lt;= 0) {
+    alert('Кількість елементів має бути цілим додатним числом');
+    return;
+  }
+  const a = createRandomArray(n);
+  const max = findMax(a);
+  const b = buildArrayB(a);
+  console.log(`Вхідний масив A: [${a.join(', ')}]`);
+  console.log(`Максимальний елемент A: ${max}`);
+  console.log(`Вихідний масив B (b[i] = ${max} * a[i]): [${b.join(', ')}]`);
+
+  const sorted = insertionSortDesc(b);
+  console.log(`Масив B до сортування:      [${b.join(', ')}]`);
+  console.log(`Масив B після сортування ↓: [${sorted.join(', ')}]`);
+}</code></pre>
+        <h3>Результат (Console)</h3>
+        <img class="shot" src="img/lab4/task7.png" alt="Завдання 7">
+        <p>Сортування вставкою: кожен наступний елемент «вставляється» у вже відсортовану ліву частину масиву —
+           більші елементи зсуваються праворуч, доки не знайдеться місце (умова <code>arr[j] &lt; current</code> дає порядок за зменшенням).</p>
+      </section>
+
+      <section id="t8">
+        <h2>ЗАВДАННЯ №8 (двовимірний масив)</h2>
+        <pre><code>// ЗАВДАННЯ 8
+// Є двовимірний масив додатніх і від'ємних чисел (об'явити,
+// проініціалізувати генератором випадкових чисел). Вивести у Console.
+// Створити два масиви: масив додатніх чисел і масив від'ємних чисел.
+// Третій елемент у додатньому масиві замінити на від'ємне значення,
+// яке буде введено за допомогою prompt. Вивести у Console браузера.
+// ---------------------------------------------------------------------
+function createRandomMatrix(rows, cols) {
+  const matrix = [];
+  for (let i = 0; i &lt; rows; i += 1) {
+    matrix.push(createRandomArray(cols, -50, 50));
+  }
+  return matrix;
+}
+
+function task8() {
+  console.log('===== Завдання 8 =====');
+  const matrix = createRandomMatrix(4, 5);
+  console.log('Двовимірний масив:');
+  console.table(matrix);
+
+  const positive = [];
+  const negative = [];
+  for (const row of matrix) {
+    for (const num of row) {
+      if (num &gt; 0) positive.push(num);
+      else if (num &lt; 0) negative.push(num);
+    }
+  }
+  console.log(`Додатні числа:   [${positive.join(', ')}]`);
+  console.log(`Від'ємні числа:  [${negative.join(', ')}]`);
+
+  const input = Number(prompt("Введіть від'ємне число для заміни 3-го елемента:", '-1'));
+  if (Number.isNaN(input) || input &gt;= 0) {
+    alert("Потрібно ввести від'ємне число");
+    return;
+  }
+  if (positive.length &lt; 3) {
+    console.log('У масиві додатніх чисел менше 3 елементів');
+    return;
+  }
+  positive[2] = input;
+  console.log(`Додатній масив після заміни 3-го елемента на ${input}: [${positive.join(', ')}]`);
+}</code></pre>
+        <h3>Результат (Console)</h3>
+        <img class="shot" src="img/lab4/task8.png" alt="Завдання 8">
+      </section>
+
+      <section id="t9">
+        <h2>ЗАВДАННЯ №9 (варіант 3). Калькулятор</h2>
+        <p>Жива сторінка: <a href="https://oneshotsss.github.io/LR_IK-43_Ivaniuk/#lr4" target="_blank">LR_IK-43_Ivaniuk</a>.
+           Операції +, −, ×, ÷, % (остача), √x, x<sup>y</sup>, а також ±, ⌫, C; підтримується введення з клавіатури,
+           обробляються ділення на 0 і корінь з від'ємного числа.</p>
+        <img class="shot" src="img/lab4/calc.png" alt="Калькулятор">
+        <h3>HTML-код калькулятора</h3>
+        <pre><code>&lt;div class="calc" id="calc"&gt;
+  &lt;div class="calc__display"&gt;
+    &lt;div class="calc__expr" id="calc-expr"&gt;&lt;/div&gt;
+    &lt;div class="calc__value" id="calc-value"&gt;0&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="calc__keys"&gt;
+    &lt;button data-action="clear" class="key key--fn"&gt;C&lt;/button&gt;
+    &lt;button data-action="back" class="key key--fn"&gt;⌫&lt;/button&gt;
+    &lt;button data-action="sqrt" class="key key--fn"&gt;√x&lt;/button&gt;
+    &lt;button data-op="/" class="key key--op"&gt;÷&lt;/button&gt;
+
+    &lt;button data-num="7" class="key"&gt;7&lt;/button&gt;
+    &lt;button data-num="8" class="key"&gt;8&lt;/button&gt;
+    &lt;button data-num="9" class="key"&gt;9&lt;/button&gt;
+    &lt;button data-op="*" class="key key--op"&gt;×&lt;/button&gt;
+
+    &lt;button data-num="4" class="key"&gt;4&lt;/button&gt;
+    &lt;button data-num="5" class="key"&gt;5&lt;/button&gt;
+    &lt;button data-num="6" class="key"&gt;6&lt;/button&gt;
+    &lt;button data-op="-" class="key key--op"&gt;−&lt;/button&gt;
+
+    &lt;button data-num="1" class="key"&gt;1&lt;/button&gt;
+    &lt;button data-num="2" class="key"&gt;2&lt;/button&gt;
+    &lt;button data-num="3" class="key"&gt;3&lt;/button&gt;
+    &lt;button data-op="+" class="key key--op"&gt;+&lt;/button&gt;
+
+    &lt;button data-op="%" class="key key--fn"&gt;%&lt;/button&gt;
+    &lt;button data-num="0" class="key"&gt;0&lt;/button&gt;
+    &lt;button data-num="." class="key"&gt;.&lt;/button&gt;
+    &lt;button data-op="^" class="key key--op"&gt;x&lt;sup&gt;y&lt;/sup&gt;&lt;/button&gt;
+
+    &lt;button data-action="sign" class="key key--fn"&gt;±&lt;/button&gt;
+    &lt;button data-action="equals" class="key key--eq"&gt;=&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <h3>JS-код (js/calculator.js)</h3>
+        <pre><code>// =====================================================================
+// ЗАВДАННЯ 9 (варіант 3). Калькулятор
+// Реалізувати калькулятор мовою JavaScript. Обов'язкові операції:
+// +, -, *, /, %, корінь квадратний, x^y. Кнопки з цифрами та знаками
+// операцій мають бути доступні у інтерфейсі вікна.
+// =====================================================================
+const calculator = {
+  current: '0',     // число, що вводиться зараз
+  previous: null,   // перший операнд
+  operator: null,   // обрана операція
+  fresh: false,     // наступна цифра почне нове число
+
+  symbols: { '+': '+', '-': '−', '*': '×', '/': '÷', '%': 'mod', '^': '^' },
+
+  compute(a, b, op) {
+    switch (op) {
+      case '+': return a + b;
+      case '-': return a - b;
+      case '*': return a * b;
+      case '/': return b === 0 ? 'Помилка: ділення на 0' : a / b;
+      case '%': return b === 0 ? 'Помилка: ділення на 0' : a % b;
+      case '^': return a ** b;
+      default: return b;
+    }
+  },
+
+  round(value) {
+    return typeof value === 'number' ? parseFloat(value.toPrecision(12)) : value;
+  },
+
+  inputDigit(d) {
+    if (this.fresh || this.current === '0' || this.isError()) {
+      this.current = d === '.' ? '0.' : d;
+      this.fresh = false;
+    } else if (d === '.' &amp;&amp; this.current.includes('.')) {
+      return;
+    } else if (this.current.length &lt; 15) {
+      this.current += d;
+    }
+  },
+
+  chooseOperator(op) {
+    if (this.isError()) return;
+    if (this.operator &amp;&amp; !this.fresh) this.equals();
+    this.previous = parseFloat(this.current);
+    this.operator = op;
+    this.fresh = true;
+  },
+
+  equals() {
+    if (this.operator === null || this.isError()) return;
+    const result = this.compute(this.previous, parseFloat(this.current), this.operator);
+    console.log(`Калькулятор: ${this.previous} ${this.symbols[this.operator]} ${this.current} = ${this.round(result)}`);
+    this.current = String(this.round(result));
+    this.previous = null;
+    this.operator = null;
+    this.fresh = true;
+  },
+
+  sqrt() {
+    const x = parseFloat(this.current);
+    const result = x &lt; 0 ? 'Помилка: √ від’ємного' : this.round(Math.sqrt(x));
+    console.log(`Калькулятор: √${x} = ${result}`);
+    this.current = String(result);
+    this.fresh = true;
+  },
+
+  toggleSign() {
+    if (this.current !== '0' &amp;&amp; !this.isError()) {
+      this.current = this.current.startsWith('-') ? this.current.slice(1) : `-${this.current}`;
+    }
+  },
+
+  backspace() {
+    if (this.fresh || this.isError()) return;
+    this.current = this.current.length &gt; 1 ? this.current.slice(0, -1) : '0';
+    if (this.current === '-') this.current = '0';
+  },
+
+  clear() {
+    this.current = '0';
+    this.previous = null;
+    this.operator = null;
+    this.fresh = false;
+  },
+
+  isError() {
+    return this.current.startsWith('Помилка');
+  },
+
+  expression() {
+    return this.operator ? `${this.previous} ${this.symbols[this.operator]}` : '';
+  },
+};
+
+// ----- зв'язок з інтерфейсом -----
+(function initCalculator() {
+  const root = document.getElementById('calc');
+  if (!root) return;
+  const valueEl = document.getElementById('calc-value');
+  const exprEl = document.getElementById('calc-expr');
+
+  const render = () =&gt; {
+    valueEl.textContent = calculator.current;
+    exprEl.textContent = calculator.expression();
+  };
+
+  root.addEventListener('click', (e) =&gt; {
+    const key = e.target.closest('button');
+    if (!key) return;
+    const { num, op, action } = key.dataset;
+    if (num !== undefined) calculator.inputDigit(num);
+    if (op) calculator.chooseOperator(op);
+    if (action === 'equals') calculator.equals();
+    if (action === 'clear') calculator.clear();
+    if (action === 'back') calculator.backspace();
+    if (action === 'sqrt') calculator.sqrt();
+    if (action === 'sign') calculator.toggleSign();
+    render();
+  });
+
+  // керування з клавіатури
+  document.addEventListener('keydown', (e) =&gt; {
+    if (e.target.matches('input, textarea')) return;
+    if (/^[0-9.]$/.test(e.key)) calculator.inputDigit(e.key);
+    else if (['+', '-', '*', '/', '%', '^'].includes(e.key)) calculator.chooseOperator(e.key);
+    else if (e.key === 'Enter' || e.key === '=') calculator.equals();
+    else if (e.key === 'Backspace') calculator.backspace();
+    else if (e.key === 'Escape') calculator.clear();
+    else return;
+    e.preventDefault();
+    render();
+  });
+
+  render();
+})();</code></pre>
+        <h3>CSS калькулятора</h3>
+        <pre><code>/* калькулятор */
+.calc {
+  width: 320px;
+  max-width: 100%;
+  padding: 1rem;
+  border-radius: 1.2rem;
+  background: #0f172a;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .4);
+}
+.calc__display {
+  padding: .8rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: .8rem;
+  background: #1e293b;
+  text-align: right;
+  color: #fff;
+}
+.calc__expr { min-height: 1.3rem; font-size: .9rem; color: #94a3b8; }
+.calc__value { font-size: 2.2rem; font-weight: 300; overflow-wrap: anywhere; }
+.calc__keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.key {
+  height: 3.4rem;
+  border: 0;
+  border-radius: .8rem;
+  background: #334155;
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: filter .15s, transform .1s;
+}
+.key:hover { filter: brightness(1.2); }
+.key:active { transform: scale(.95); }
+.key--fn { background: #64748b; }
+.key--op { background: #f59e0b; }
+.key--eq { grid-column: span 3; background: #2563eb; }</code></pre>
+      </section>
+
+      <section id="t10">
+        <h2>ЗАВДАННЯ №10. Вікно авторизації у власному WEB-застосунку</h2>
+        <p>У шапці сайту TableTime додано кнопку «Увійти», яка відкриває модальне вікно. Поля перевіряються під час
+           виходу з поля і при надсиланні форми:</p>
+        <ul>
+          <li><b>логін</b> — не порожній, коректний e-mail (<code>name@example.com</code>) або телефон <code>+380XXXXXXXXX</code>;</li>
+          <li><b>пароль</b> — не порожній, не менше 8 символів, містить літери і цифри.</li>
+        </ul>
+        <p>Невалідне поле підсвічується червоним із текстом помилки, валідне — зеленим. Після успішного входу ім'я
+           користувача з'являється на кнопці в шапці (опція «Запам'ятати мене» зберігає його в <code>localStorage</code>).
+           Вікно закривається хрестиком, кліком по затемненню або клавішею Esc.</p>
+        <h3>Невалідні дані</h3>
+        <img class="shot" src="img/lab4/auth_err.png" alt="Помилки валідації">
+        <h3>Успішний вхід</h3>
+        <img class="shot" src="img/lab4/auth_ok.png" alt="Успішний вхід">
+        <h3>HTML-код</h3>
+        <pre><code>&lt;div class="auth" id="auth" aria-hidden="true"&gt;
+  &lt;form class="auth__box" id="auth-form" novalidate&gt;
+    &lt;button type="button" class="auth__close" aria-label="Закрити"&gt;&amp;times;&lt;/button&gt;
+    &lt;h2 class="auth__title"&gt;Вхід у TableTime&lt;/h2&gt;
+    &lt;p class="auth__sub"&gt;Увійдіть, щоб керувати своїми бронюваннями&lt;/p&gt;
+
+    &lt;label class="auth__field"&gt;E-mail або телефон
+      &lt;input type="text" name="login" placeholder="name@example.com або +380..." autocomplete="username"&gt;
+      &lt;span class="auth__error"&gt;&lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;label class="auth__field"&gt;Пароль
+      &lt;span class="auth__pass"&gt;
+        &lt;input type="password" name="password" placeholder="Щонайменше 8 символів" autocomplete="current-password"&gt;
+        &lt;button type="button" class="auth__eye" aria-label="Показати пароль"&gt;👁&lt;/button&gt;
+      &lt;/span&gt;
+      &lt;span class="auth__error"&gt;&lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;label class="auth__check"&gt;&lt;input type="checkbox" name="remember"&gt; Запам'ятати мене&lt;/label&gt;
+    &lt;button type="submit" class="btn auth__submit"&gt;Увійти&lt;/button&gt;
+    &lt;p class="auth__status" role="status"&gt;&lt;/p&gt;
+  &lt;/form&gt;
+  &lt;/div&gt;</code></pre>
+        <h3>JS-код (js/auth.js)</h3>
+        <pre><code>// =====================================================================
+// ЛР №4, ЗАВДАННЯ 10
+// У власному вебзастосунку створити вікно авторизації з перевіркою
+// на валідність введених даних.
+// =====================================================================
+const authModal = document.getElementById('auth');
+const authForm = document.getElementById('auth-form');
+const openAuthBtn = document.getElementById('open-auth');
+const userBox = document.getElementById('user-box');
+
+// правила валідації для кожного поля
+const rules = {
+  login: [
+    { test: (v) =&gt; v.trim() !== '', message: "Введіть e-mail або телефон" },
+    {
+      test: (v) =&gt; /^[\w.+-]+@[\w-]+\.[a-z]{2,}$/i.test(v.trim()) || /^\+380\d{9}$/.test(v.trim()),
+      message: 'Формат: name@example.com або +380XXXXXXXXX',
+    },
+  ],
+  password: [
+    { test: (v) =&gt; v !== '', message: 'Введіть пароль' },
+    { test: (v) =&gt; v.length &gt;= 8, message: 'Пароль — щонайменше 8 символів' },
+    { test: (v) =&gt; /\d/.test(v) &amp;&amp; /[a-zа-яієї]/i.test(v), message: 'Пароль має містити літери та цифри' },
+  ],
+};
+
+function validateField(input) {
+  const fieldRules = rules[input.name] || [];
+  const failed = fieldRules.find((rule) =&gt; !rule.test(input.value));
+  const error = input.closest('.auth__field').querySelector('.auth__error');
+  input.classList.toggle('is-invalid', Boolean(failed));
+  input.classList.toggle('is-valid', !failed);
+  error.textContent = failed ? failed.message : '';
+  return !failed;
+}
+
+function openAuth() {
+  authModal.classList.add('is-open');
+  authModal.setAttribute('aria-hidden', 'false');
+  authForm.login.focus();
+}
+
+function closeAuth() {
+  authModal.classList.remove('is-open');
+  authModal.setAttribute('aria-hidden', 'true');
+}
+
+// перевірка «на льоту» після виходу з поля і під час введення
+authForm.querySelectorAll('.auth__field input').forEach((input) =&gt; {
+  input.addEventListener('blur', () =&gt; validateField(input));
+  input.addEventListener('input', () =&gt; {
+    if (input.classList.contains('is-invalid')) validateField(input);
+  });
+});
+
+// показати / сховати пароль
+authForm.querySelector('.auth__eye').addEventListener('click', (e) =&gt; {
+  const pass = authForm.password;
+  pass.type = pass.type === 'password' ? 'text' : 'password';
+  e.currentTarget.textContent = pass.type === 'password' ? '👁' : '🙈';
+});
+
+authForm.addEventListener('submit', (e) =&gt; {
+  e.preventDefault();
+  const inputs = [...authForm.querySelectorAll('.auth__field input')];
+  const allValid = inputs.map(validateField).every(Boolean);
+  const status = authForm.querySelector('.auth__status');
+
+  if (!allValid) {
+    status.textContent = 'Перевірте правильність заповнення полів';
+    status.className = 'auth__status auth__status--error';
+    return;
+  }
+
+  const login = authForm.login.value.trim();
+  status.textContent = `Вітаємо! Ви увійшли як ${login}`;
+  status.className = 'auth__status auth__status--ok';
+  if (userBox) userBox.textContent = login;
+  if (authForm.remember.checked) localStorage.setItem('tabletime-user', login);
+  setTimeout(closeAuth, 1200);
+});
+
+openAuthBtn.addEventListener('click', openAuth);
+authModal.querySelector('.auth__close').addEventListener('click', closeAuth);
+authModal.addEventListener('click', (e) =&gt; {
+  if (e.target === authModal) closeAuth();       // клік по затемненню
+});
+document.addEventListener('keydown', (e) =&gt; {
+  if (e.key === 'Escape') closeAuth();
+});
+
+// якщо користувач обрав «Запам'ятати мене»
+const savedUser = localStorage.getItem('tabletime-user');
+if (savedUser &amp;&amp; userBox) userBox.textContent = savedUser;</code></pre>
+        <h3>CSS-код</h3>
+        <pre><code>   ЛР №4, завдання 10: вікно авторизації
+   ========================================================= */
+.login-btn {
+  margin-left: 1.5rem;
+  padding: 0.45em 1em;
+  border: 2px solid var(--gold);
+  border-radius: 2em;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.login-btn:hover { background: var(--gold); color: var(--dark); }
+
+.auth {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(20, 12, 6, .65);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+.auth.is-open { opacity: 1; visibility: visible; }
+.auth__box {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .35);
+  transform: translateY(1.5rem) scale(.97);
+  transition: transform .3s;
+}
+.auth.is-open .auth__box { transform: none; }
+.auth__close {
+  position: absolute;
+  top: .6rem;
+  right: .9rem;
+  border: 0;
+  background: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: #8a7666;
+  cursor: pointer;
+}
+.auth__title { border: 0; padding: 0; margin-bottom: .2rem; font-size: 1.7rem; }
+.auth__sub { color: #8a7666; font-size: .9rem; margin-bottom: 1.2rem; }
+.auth__field { display: block; font-weight: 600; margin-bottom: .9rem; }
+.auth__field input {
+  display: block;
+  width: 100%;
+  margin-top: .3rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  font: inherit;
+  font-weight: 400;
+}
+.auth__field input:focus { outline: none; border-color: var(--brown); box-shadow: 0 0 0 3px rgba(246, 198, 107, .6); }
+.auth__field input.is-invalid { border-color: #c0392b; background: #fff6f5; }
+.auth__field input.is-valid { border-color: #2e7d32; }
+.auth__pass { position: relative; display: block; }
+.auth__pass input { padding-right: 2.6rem; }
+.auth__eye { position: absolute; right: .5rem; top: 50%; transform: translateY(-35%); border: 0; background: none; cursor: pointer; font-size: 1.1rem; }
+.auth__error { display: block; min-height: 1.1rem; margin-top: .2rem; color: #c0392b; font-size: .8rem; font-weight: 400; }
+.auth__check { display: flex; align-items: center; gap: .4rem; margin-bottom: 1rem; }
+.auth__submit { width: 100%; }
+.auth__status { margin: .8rem 0 0; text-align: center; font-weight: 600; min-height: 1.4rem; }
+.auth__status--error { color: #c0392b; }
+.auth__status--ok { color: #2e7d32; }
+
+@media (max-width: 768px) {
+  .login-btn { margin-left: auto; margin-right: 1rem; }
+  .login-btn span { display: none; }
+}</code></pre>
+      </section>
+
+      <section id="conclusions">
+        <h2>Висновки до ЛР №4</h2>
+        <p>У лабораторній роботі №4 я створив окремий репозиторій <code>LR_IK-43_Ivaniuk</code> для JS-завдань зі структурою
+           <code>index.html</code> + <code>style.css</code> + папка <code>js</code> і підключив сценарій <code>lesson-4.js</code> тегом <code>&lt;script&gt;</code>.</p>
+        <p>Виконав завдання на введення/виведення (<code>prompt</code>, <code>alert</code>, <code>console.log</code> з шаблонними рядками),
+           розгалуження (<code>if…else</code>, <code>switch-case</code>) з перевіркою некоректного введення та Cancel, функції з параметрами і
+           <code>return</code> (<code>makeTransaction</code>, <code>checkForSpam</code>, <code>filterArray</code>), роботу з одновимірними та
+           двовимірними масивами, генератором випадкових чисел, власне сортування вставкою.</p>
+        <p>Реалізував калькулятор (варіант 3) з обробкою подій миші та клавіатури, а у власному сайті TableTime — модальне
+           вікно авторизації з валідацією полів регулярними виразами. Навчився розбивати програму на функції та окремі
+           файли й перевіряти роботу на кількох наборах вхідних даних.</p>
+      </section>
+
+      <section id="questions">
+        <h2>Контрольні питання</h2>
+        <ol>
+          <li><b>Способи підключення JS:</b> внутрішній скрипт <code>&lt;script&gt;…&lt;/script&gt;</code>, зовнішній файл
+              <code>&lt;script src="js/file.js"&gt;</code> (з атрибутами <code>defer</code>/<code>async</code>), обробники в атрибутах (<code>onclick</code>).</li>
+          <li><b>Тег &lt;script&gt;</b> вбудовує або підключає JavaScript-код до сторінки.</li>
+          <li><b>Типи даних:</b> примітиви — number, bigint, string, boolean, undefined, null, symbol; та object (об'єкти, масиви, функції).</li>
+          <li><b>Змінна</b> — іменоване сховище значення; оголошується <code>let</code>, <code>const</code> (і застарілим <code>var</code>).</li>
+          <li><b>Шаблонні рядки</b> — рядки у зворотних лапках <code>`…`</code>, що підтримують підстановки і багаторядковість.</li>
+          <li><b>Зворотні лапки</b> дозволяють вставляти вирази <code>${…}</code> і переносити рядки без <code>\n</code>.</li>
+          <li><b>Підстановка:</b> <code>`Сума: ${a + b} грн`</code> — будь-який вираз у <code>${}</code> обчислюється і перетворюється на рядок.</li>
+          <li><b>Оператори</b> — символи дій над операндами: арифметичні, присвоєння, порівняння, логічні, тернарний, рядкові, <code>typeof</code>.</li>
+          <li><b>Пріоритет:</b> <code>**</code> → <code>* / %</code> → <code>+ -</code>; оператори однакового пріоритету виконуються зліва направо (<code>**</code> — справа наліво).</li>
+          <li><b>Круглі дужки</b> мають найвищий пріоритет і змінюють порядок обчислень: <code>(2 + 3) * 4 = 20</code>.</li>
+          <li><b>Масив</b> — впорядкована колекція значень: <code>const arr = [1, 2, 3];</code> або <code>new Array()</code>.</li>
+          <li><b>Доступ до елемента:</b> <code>arr[index]</code>, останній — <code>arr[arr.length - 1]</code> або <code>arr.at(-1)</code>.</li>
+          <li><b>Індексація</b> починається з <b>0</b>.</li>
+          <li><b>Кількість елементів</b> — властивість <code>arr.length</code>.</li>
+          <li><b>Додавання/видалення:</b> <code>push</code>, <code>pop</code>, <code>unshift</code>, <code>shift</code>, <code>splice</code>, присвоєння за індексом, <code>concat</code>/spread.</li>
+          <li><b>push()</b> додає елементи в кінець (повертає нову довжину), <b>pop()</b> видаляє і повертає останній.</li>
+          <li><b>shift()</b> видаляє перший елемент, <b>unshift()</b> додає елементи на початок.</li>
+          <li><b>slice(start, end)</b> повертає копію частини масиву, не змінюючи його; <b>splice(start, count, …items)</b> змінює масив — видаляє/вставляє елементи.</li>
+          <li><b>indexOf()</b> повертає індекс елемента або −1; <b>includes()</b> повертає true/false.</li>
+          <li><b>Функція</b> — іменований блок коду для повторного використання, що приймає параметри і може повертати результат.</li>
+          <li><b>Способи оголошення:</b> Function Declaration, Function Expression, стрілкова функція, метод об'єкта, <code>new Function</code>.</li>
+          <li><b>Параметри</b> — змінні в оголошенні функції; <b>аргументи</b> — фактичні значення, передані під час виклику.</li>
+          <li><b>return</b> завершує функцію і повертає значення в місце виклику (без нього — <code>undefined</code>).</li>
+          <li><b>Стрілкова функція:</b> <code>const sum = (a, b) =&gt; a + b;</code> — коротший запис, неявне повернення, немає власного <code>this</code> і <code>arguments</code>.</li>
+          <li><b>Область видимості</b> — частина коду, де доступна змінна: глобальна, функціональна, блокова (<code>let</code>/<code>const</code> у <code>{}</code>).</li>
+          <li><b>Function Declaration</b> «спливає» (hoisting) — її можна викликати до оголошення; <b>Function Expression</b> доступна лише після присвоєння.</li>
+          <li><b>Callback</b> — функція, передана як аргумент іншій функції для пізнішого виклику (обробники подій, <code>forEach</code>, <code>setTimeout</code>).</li>
+          <li><b>Переваги функцій і методів масивів:</b> менше дублювання, читабельність, простіше тестування, готові оптимізовані операції (<code>map</code>, <code>filter</code>, <code>sort</code>…).</li>
+        </ol>
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Іванюк Владислав, ІК-43, ФІОТ</p>
+  </footer>
+
+</body>
+</html>
