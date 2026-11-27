@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Іванюк Владислав, ІК-43">
+  <title>ЛР №3 — Звіти з лабораторних робіт — Іванюк Владислав, ІК-43</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header">
+    <div class="header__text">
+      <h1>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>З ДИСЦИПЛІНИ «WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. FRONTEND РОЗРОБКИ»</h1>
+      <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Іванюк Владислав</b></p>
+    </div>
+    <img class="photo" src="img/photo.svg" alt="Фото студента" width="120" height="150">
+  </header>
+
+  <!-- ===== Навігація по лабораторних ===== -->
+  <nav class="labs">
+    <a href="index.html" class="lab">Лабораторна робота №1</a>
+    <a href="lab2.html" class="lab">Лабораторна робота №2</a>
+    <a href="lab3.html" class="lab active">Лабораторна робота №3</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №4</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №5</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №6</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №7</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №8</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №9</a>
+  </nav>
+
+  <div class="layout">
+    <!-- ===== Бокове меню ЛР №3 ===== -->
+    <aside class="side">
+      <a href="#topic" class="btn">Тема, мета ЛР №3. Місце розташування сайту, звіту</a>
+      <a href="#task1" class="btn">Завдання №1. Макет власного сайту</a>
+      <a href="#structure" class="btn sub">Семантика і файлова структура</a>
+      <a href="#mainpage" class="btn sub">Скріншоти головної сторінки</a>
+      <a href="#maincode" class="btn sub">HTML та CSS код</a>
+      <a href="#adaptive" class="btn">Адаптивна верстка. Медіа-запити</a>
+      <a href="#task2" class="btn">Завдання №2. Таблична та блокова верстка</a>
+      <a href="#task3" class="btn">Завдання №3. FLEXBOX</a>
+      <a href="#conclusions" class="btn">ВИСНОВКИ до ЛР №3</a>
+      <a href="#questions" class="btn">Контрольні питання</a>
+    </aside>
+
+    <main class="content">
+
+      <section id="topic">
+        <h2>Лабораторна робота №3</h2>
+        <h3>Тема</h3>
+        <p>Верстка HTML-документу. Блокова верстка. Верстка засобами CSS та FLEXBOX. Адаптивна верстка.
+           Медіа-запити. Метатег viewport.</p>
+        <h3>Мета</h3>
+        <ul>
+          <li>придбати практичні навички верстки сторінок засобами CSS, верстки на основі плаваючих елементів,
+              з'ясувати переваги та недоліки типів макетів веб-сторінок;</li>
+          <li>придбати практичні навички верстки сторінок засобами CSS та FLEXBOX.</li>
+        </ul>
+        <h3>Місце розташування</h3>
+        <table class="links">
+          <tr><th>Що</th><th>Посилання</th></tr>
+          <tr><td>Репозиторій власного сайту</td><td><a href="https://github.com/oneshotsss/IK-43_appWEB-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_appWEB-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка власного сайту</td><td><a href="https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/" target="_blank">https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/</a></td></tr>
+          <tr><td>Репозиторій звітного HTML-документа</td><td><a href="https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка звітного HTML-документа</td><td><a href="https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/lab3.html" target="_blank">https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/lab3.html</a></td></tr>
+          <tr><td>Репозиторій самостійних робіт</td><td><a href="https://github.com/oneshotsss/IK-43_INDEPENDENT-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_INDEPENDENT-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка самостійних робіт</td><td><a href="https://oneshotsss.github.io/IK-43_INDEPENDENT-IvaniukVladyslav-FIOT-2026/" target="_blank">https://oneshotsss.github.io/IK-43_INDEPENDENT-IvaniukVladyslav-FIOT-2026/</a></td></tr>
+        </table>
+      </section>
+
+      <section id="task1">
+        <h2>Завдання №1. Удосконалений макет власного сайту</h2>
+        <p>Тип макету — <b>адаптивний (комбінований)</b>: основа гумова (контейнер <code>width: 90%</code> з
+           <code>max-width: 1200px</code>, колонки у відсотках та <code>flex</code>), а за допомогою медіа-запитів для
+           трьох брейкпоінтів змінюється розташування блоків. Розміри задано відносними одиницями
+           (<code>rem</code>, <code>em</code>, <code>%</code>, <code>vw</code>, <code>vh</code>, <code>clamp()</code>).</p>
+        <h3>Структура макета</h3>
+        <ol>
+          <li><b>Шапка</b> (<code>header</code>, sticky): логотип + навігаційне меню; на смартфоні меню ховається в «бургер».</li>
+          <li><b>Банер</b>: заголовок, кнопки й зображення — дві flex-колонки (на мобільному — одна).</li>
+          <li><b>Інформаційні картки ресторанів</b>: flex-контейнер з <code>flex-wrap</code> — 4 / 2 / 1 картки в ряд.</li>
+          <li><b>Тарифи</b>: CSS Grid з трьох колонок → одна на смартфоні.</li>
+          <li><b>Як забронювати</b>: дві flex-колонки (нумерований список з лічильником, переваги, статуси).</li>
+          <li><b>Форма бронювання</b>: Grid з двох колонок → одна на смартфоні.</li>
+          <li><b>Підвал</b> (<code>footer</code>): три колонки з контактами та довідковою інформацією.</li>
+        </ol>
+      </section>
+
+      <section id="structure">
+        <h2>Семантичні компоненти та файлова структура</h2>
+        <pre><code>IK-43_appWEB-IvaniukVladyslav-FIOT-2026/
+├── index.html        — головна сторінка
+├── about.html        — опис предметної галузі та бізнес-логіки
+├── css/
+│   └── style.css     — усі стилі, медіа-запити, анімації
+├── js/
+│   └── main.js       — бургер-меню, поява контенту при прокрутці
+└── img/
+    ├── logo.svg
+    └── hero.svg</code></pre>
+        <p>Семантичні теги: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>,
+           <code>article</code> (картка ресторану), <code>form</code>/<code>fieldset</code>, <code>footer</code>.</p>
+        <h3>Візуальні ефекти та анімації</h3>
+        <ul>
+          <li>плавне відкриття бургер-меню (<code>transform: translateX</code> + <code>transition</code>), бургер перетворюється на хрестик;</li>
+          <li>поява блоків при прокрутці (<code>@keyframes fadeUp</code> + <code>IntersectionObserver</code> у JS);</li>
+          <li>підняття карток, тарифів і кнопок при наведенні, «виростаюче» підкреслення пунктів меню (<code>::after</code>);</li>
+          <li>підсвічування поля форми при фокусі; врахування <code>prefers-reduced-motion</code>.</li>
+        </ul>
+        <h3>JavaScript (js/main.js)</h3>
+        <pre><code>// ===== Бургер-меню =====
+const burger = document.getElementById('burger');
+const nav = document.getElementById('nav');
+
+burger.addEventListener('click', () =&gt; {
+  const open = nav.classList.toggle('is-open');
+  burger.classList.toggle('is-open', open);
+  burger.setAttribute('aria-expanded', open);
+});
+
+// закрити меню після вибору пункту
+nav.querySelectorAll('a').forEach((link) =&gt;
+  link.addEventListener('click', () =&gt; {
+    nav.classList.remove('is-open');
+    burger.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', false);
+  })
+);
+
+// ===== Поява контенту при прокрутці =====
+const items = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) =&gt; {
+    entries.forEach((entry) =&gt; {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach((el) =&gt; observer.observe(el));
+} else {
+  items.forEach((el) =&gt; el.classList.add('is-visible'));
+}</code></pre>
+      </section>
+
+      <section id="mainpage">
+        <h2>Скріншоти головної сторінки</h2>
+        <h3>Десктопна версія (1366px)</h3>
+        <img class="shot" src="img/lab3/desktop.png" alt="Десктоп">
+        <h3>Планшетна версія (820px)</h3>
+        <img class="shot" src="img/lab3/tablet.png" alt="Планшет" style="max-width:420px">
+        <h3>Мобільна версія (375px) та відкрите бургер-меню</h3>
+        <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+          <img class="shot" src="img/lab3/mobile.png" alt="Смартфон" style="width:260px">
+          <img class="shot" src="img/lab3/mobile_menu.png" alt="Бургер-меню" style="width:260px">
+        </div>
+      </section>
+
+      <section id="maincode">
+        <h2>HTML та CSS код головної сторінки</h2>
+        <h3>index.html</h3>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="TableTime — WEB-застосунок для бронювання столиків у ресторанах"&gt;
+  &lt;meta name="author" content="Іванюк Владислав, ІК-43"&gt;
+  &lt;title&gt;TableTime — бронювання столиків&lt;/title&gt;
+  &lt;link rel="icon" href="img/logo.svg" type="image/svg+xml"&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&amp;family=Playfair+Display:ital,wght@0,700;1,400&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- ===== 1. Шапка: логотип + навігація ===== --&gt;
+  &lt;header class="header"&gt;
+    &lt;div class="container header__inner"&gt;
+      &lt;a href="index.html" class="logo"&gt;
+        &lt;img src="img/logo.svg" alt="Логотип TableTime" width="44" height="44"&gt;
+        &lt;span&gt;TableTime&lt;/span&gt;
+      &lt;/a&gt;
+
+      &lt;!-- кнопка бургер-меню (видно лише на малих екранах) --&gt;
+      &lt;button class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false"&gt;
+        &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+
+      &lt;nav class="nav" id="nav"&gt;
+        &lt;ul class="menu"&gt;
+          &lt;li&gt;&lt;a href="#restaurants"&gt;Ресторани&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#prices"&gt;Тарифи&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#how"&gt;Як забронювати&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#booking"&gt;Бронювання&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="about.html" title="Опис предметної галузі та бізнес-логіки"&gt;Про проєкт&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+
+    &lt;!-- ===== 2. Головний банер ===== --&gt;
+    &lt;section class="hero"&gt;
+      &lt;div class="container hero__inner"&gt;
+        &lt;div class="hero__text reveal"&gt;
+          &lt;h1 id="main-title"&gt;Забронюй столик за 1 хвилину&lt;/h1&gt;
+          &lt;p&gt;Обирай ресторан, дату й час — ми збережемо для тебе місце.&lt;/p&gt;
+          &lt;a href="#booking" class="btn"&gt;Забронювати&lt;/a&gt;
+          &lt;a href="#restaurants" class="btn btn--ghost"&gt;Переглянути ресторани&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;img class="hero__img reveal" src="img/hero.svg" alt="Зал ресторану зі столиками"
+             title="TableTime — бронювання столиків онлайн" width="800" height="420"&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== 3. Інформаційні картки: ресторани ===== --&gt;
+    &lt;section id="restaurants" class="section"&gt;
+      &lt;div class="container"&gt;
+        &lt;h2&gt;Популярні ресторани&lt;/h2&gt;
+        &lt;p&gt;Ресторани-партнери у Києві з вільними столиками на сьогодні.&lt;/p&gt;
+
+        &lt;div class="cards"&gt;
+          &lt;article class="card reveal"&gt;
+            &lt;div class="card__img card__img--ua"&gt;🥟&lt;/div&gt;
+            &lt;div class="card__body"&gt;
+              &lt;h3&gt;Old Oak&lt;/h3&gt;
+              &lt;p class="card__meta"&gt;Українська кухня · вул. Хрещатик, 15&lt;/p&gt;
+              &lt;p&gt;Борщ, вареники та деруни у затишному залі з дерев'яними столами.&lt;/p&gt;
+              &lt;span class="badge"&gt;6 вільних столиків&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+          &lt;article class="card reveal"&gt;
+            &lt;div class="card__img card__img--it"&gt;🍝&lt;/div&gt;
+            &lt;div class="card__body"&gt;
+              &lt;h3&gt;Pasta Bella&lt;/h3&gt;
+              &lt;p class="card__meta"&gt;Італійська кухня · вул. Саксаганського, 40&lt;/p&gt;
+              &lt;p&gt;Свіжа паста ручної роботи та піца з дров'яної печі.&lt;/p&gt;
+              &lt;span class="badge"&gt;3 вільних столики&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+          &lt;article class="card reveal"&gt;
+            &lt;div class="card__img card__img--jp"&gt;🍣&lt;/div&gt;
+            &lt;div class="card__body"&gt;
+              &lt;h3&gt;Sushi Wave&lt;/h3&gt;
+              &lt;p class="card__meta"&gt;Японська кухня · просп. Берестейський, 37&lt;/p&gt;
+              &lt;p&gt;Суші, роли та рамен, відкрита кухня і тераса.&lt;/p&gt;
+              &lt;span class="badge"&gt;9 вільних столиків&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+          &lt;article class="card reveal"&gt;
+            &lt;div class="card__img card__img--ge"&gt;🫓&lt;/div&gt;
+            &lt;div class="card__body"&gt;
+              &lt;h3&gt;Mtsvane&lt;/h3&gt;
+              &lt;p class="card__meta"&gt;Грузинська кухня · вул. Велика Васильківська, 72&lt;/p&gt;
+              &lt;p&gt;Хачапурі, хінкалі та живий спів по п'ятницях.&lt;/p&gt;
+              &lt;span class="badge badge--low"&gt;1 вільний столик&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+        &lt;/div&gt;
+
+        &lt;div class="table-wrap reveal"&gt;
+          &lt;table class="table"&gt;
+            &lt;caption&gt;Ресторани-партнери (Київ)&lt;/caption&gt;
+            &lt;thead&gt;
+              &lt;tr&gt;&lt;th&gt;№&lt;/th&gt;&lt;th&gt;Назва&lt;/th&gt;&lt;th&gt;Кухня&lt;/th&gt;&lt;th&gt;Адреса&lt;/th&gt;&lt;th&gt;Вільних столиків&lt;/th&gt;&lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;Old Oak&lt;/td&gt;&lt;td&gt;Українська&lt;/td&gt;&lt;td&gt;вул. Хрещатик, 15&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;Pasta Bella&lt;/td&gt;&lt;td&gt;Італійська&lt;/td&gt;&lt;td&gt;вул. Саксаганського, 40&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;Sushi Wave&lt;/td&gt;&lt;td&gt;Японська&lt;/td&gt;&lt;td&gt;просп. Берестейський, 37&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;Mtsvane&lt;/td&gt;&lt;td&gt;Грузинська&lt;/td&gt;&lt;td&gt;вул. Велика Васильківська, 72&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+            &lt;tfoot&gt;
+              &lt;tr&gt;&lt;td colspan="4"&gt;Усього вільних столиків:&lt;/td&gt;&lt;td&gt;19&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tfoot&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== 4. Тарифи (картки) ===== --&gt;
+    &lt;section id="prices" class="section section--alt"&gt;
+      &lt;div class="container"&gt;
+        &lt;h2&gt;Тарифи для ресторанів&lt;/h2&gt;
+        &lt;div class="plans"&gt;
+          &lt;div class="plan reveal"&gt;
+            &lt;h3&gt;Старт&lt;/h3&gt;
+            &lt;p class="plan__price"&gt;0 &lt;small&gt;грн/міс&lt;/small&gt;&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;до 10 столиків&lt;/li&gt;&lt;li&gt;онлайн-бронювання&lt;/li&gt;&lt;li class="no"&gt;SMS-нагадування&lt;/li&gt;&lt;/ul&gt;
+          &lt;/div&gt;
+          &lt;div class="plan plan--best reveal"&gt;
+            &lt;h3&gt;Бізнес&lt;/h3&gt;
+            &lt;p class="plan__price"&gt;499 &lt;small&gt;грн/міс&lt;/small&gt;&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;до 50 столиків&lt;/li&gt;&lt;li&gt;онлайн-бронювання&lt;/li&gt;&lt;li&gt;SMS-нагадування&lt;/li&gt;&lt;/ul&gt;
+          &lt;/div&gt;
+          &lt;div class="plan reveal"&gt;
+            &lt;h3&gt;Преміум&lt;/h3&gt;
+            &lt;p class="plan__price"&gt;999 &lt;small&gt;грн/міс&lt;/small&gt;&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;без обмежень&lt;/li&gt;&lt;li&gt;онлайн-бронювання&lt;/li&gt;&lt;li&gt;SMS-нагадування&lt;/li&gt;&lt;/ul&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== 5. Як забронювати (списки) ===== --&gt;
+    &lt;section id="how" class="section"&gt;
+      &lt;div class="container how"&gt;
+        &lt;div class="how__col reveal"&gt;
+          &lt;h2&gt;Як забронювати столик&lt;/h2&gt;
+          &lt;ol class="steps"&gt;
+            &lt;li&gt;Оберіть ресторан зі списку.&lt;/li&gt;
+            &lt;li&gt;Вкажіть дату, час і кількість гостей.&lt;/li&gt;
+            &lt;li&gt;Виберіть вільний столик на схемі залу.&lt;/li&gt;
+            &lt;li&gt;Підтвердіть бронювання — отримайте SMS із кодом.&lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/div&gt;
+        &lt;div class="how__col reveal"&gt;
+          &lt;h3&gt;Переваги сервісу&lt;/h3&gt;
+          &lt;ul class="features"&gt;
+            &lt;li&gt;Бронювання 24/7 без дзвінків&lt;/li&gt;
+            &lt;li&gt;Безкоштовне скасування за 2 години&lt;/li&gt;
+            &lt;li&gt;Нагадування про візит&lt;/li&gt;
+            &lt;li&gt;Відгуки та рейтинги закладів
+              &lt;ul&gt;&lt;li&gt;оцінка кухні&lt;/li&gt;&lt;li&gt;оцінка обслуговування&lt;/li&gt;&lt;/ul&gt;
+            &lt;/li&gt;
+          &lt;/ul&gt;
+          &lt;h3&gt;Статуси бронювання&lt;/h3&gt;
+          &lt;dl&gt;
+            &lt;dt&gt;Очікує&lt;/dt&gt;&lt;dd&gt;заявку створено, ресторан ще не підтвердив&lt;/dd&gt;
+            &lt;dt&gt;Підтверджено&lt;/dt&gt;&lt;dd&gt;столик закріплено за клієнтом&lt;/dd&gt;
+            &lt;dt&gt;Скасовано&lt;/dt&gt;&lt;dd&gt;бронювання скасував клієнт або ресторан&lt;/dd&gt;
+          &lt;/dl&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== 6. Форма бронювання ===== --&gt;
+    &lt;section id="booking" class="section section--alt"&gt;
+      &lt;div class="container"&gt;
+        &lt;h2&gt;Форма бронювання&lt;/h2&gt;
+        &lt;form action="#" method="post" class="form reveal"&gt;
+          &lt;div class="form__grid"&gt;
+            &lt;label&gt;Ім'я*&lt;input type="text" name="name" placeholder="Ваше ім'я" required&gt;&lt;/label&gt;
+            &lt;label&gt;Телефон*&lt;input type="tel" name="phone" placeholder="+380..." pattern="\+380[0-9]{9}" required&gt;&lt;/label&gt;
+            &lt;label&gt;E-mail&lt;input type="email" name="email" placeholder="name@example.com"&gt;&lt;/label&gt;
+            &lt;label&gt;Ресторан
+              &lt;select name="restaurant"&gt;
+                &lt;option&gt;Old Oak&lt;/option&gt;&lt;option&gt;Pasta Bella&lt;/option&gt;&lt;option&gt;Sushi Wave&lt;/option&gt;&lt;option&gt;Mtsvane&lt;/option&gt;
+              &lt;/select&gt;
+            &lt;/label&gt;
+            &lt;label&gt;Дата*&lt;input type="date" name="date" required&gt;&lt;/label&gt;
+            &lt;label&gt;Час*&lt;input type="time" name="time" min="10:00" max="22:00" required&gt;&lt;/label&gt;
+            &lt;label&gt;Кількість гостей&lt;input type="number" name="guests" min="1" max="12" value="2"&gt;&lt;/label&gt;
+            &lt;fieldset class="form__zone"&gt;
+              &lt;legend&gt;Зона&lt;/legend&gt;
+              &lt;label class="inline"&gt;&lt;input type="radio" name="zone" value="hall" checked&gt; Зал&lt;/label&gt;
+              &lt;label class="inline"&gt;&lt;input type="radio" name="zone" value="terrace"&gt; Тераса&lt;/label&gt;
+            &lt;/fieldset&gt;
+          &lt;/div&gt;
+          &lt;label&gt;Побажання&lt;textarea name="comment" rows="3" placeholder="Наприклад: столик біля вікна"&gt;&lt;/textarea&gt;&lt;/label&gt;
+          &lt;label class="inline"&gt;&lt;input type="checkbox" name="reminder" checked&gt; Надіслати SMS-нагадування&lt;/label&gt;
+          &lt;div class="form__actions"&gt;
+            &lt;button type="submit" class="btn"&gt;Забронювати&lt;/button&gt;
+            &lt;button type="reset" class="btn btn--ghost"&gt;Очистити&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+  &lt;/main&gt;
+
+  &lt;!-- ===== 7. Підвал ===== --&gt;
+  &lt;footer class="footer"&gt;
+    &lt;div class="container footer__inner"&gt;
+      &lt;div&gt;
+        &lt;h4&gt;TableTime &amp;copy; 2026&lt;/h4&gt;
+        &lt;p&gt;Онлайн-бронювання столиків у ресторанах Києва.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;h4&gt;Контакти&lt;/h4&gt;
+        &lt;p&gt;&lt;a href="mailto:support@tabletime.ua"&gt;support@tabletime.ua&lt;/a&gt;&lt;br&gt;
+           &lt;a href="tel:+380441234567"&gt;+38 (044) 123-45-67&lt;/a&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;h4&gt;Інформація&lt;/h4&gt;
+        &lt;p&gt;&lt;a href="about.html"&gt;Опис предметної галузі та бізнес-логіки&lt;/a&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class="footer__copy"&gt;&lt;small&gt;Розробник: Іванюк Владислав, група ІК-43, ФІОТ&lt;/small&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+
+  &lt;script src="js/main.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <h3>css/style.css</h3>
+        <pre><code>/* =========================================================
+   TableTime — стилі (ЛР №3: Flexbox, Grid, адаптивна верстка)
+   Підхід: desktop-first, брейкпоінти 1024px (планшет), 768px і 480px (смартфон)
+   ========================================================= */
+
+:root {
+  --dark: #2b1d14;
+  --brown: #6b3e26;
+  --gold: #f6c66b;
+  --cream: #faf6f1;
+  --beige: #f3ebe2;
+  --line: #c9b49c;
+  --radius: 0.75rem;
+  --shadow: 0 0.4rem 1.2rem rgba(43, 29, 20, .15);
+  --header-h: 4.5rem;
+}
+
+/* ---------- Скидання ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+img { max-width: 100%; height: auto; display: block; }
+
+body {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--dark);
+  background: var(--cream);
+}
+
+h1, h2, h3, h4 { font-family: "Playfair Display", Georgia, serif; line-height: 1.2; }
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1rem;
+  padding-left: 0.75rem;
+  border-left: 0.4rem solid var(--gold);
+}
+h3 { font-size: 1.3rem; margin: 1rem 0 0.5rem; color: var(--brown); }
+p { margin-bottom: 0.6rem; }
+a { color: var(--brown); }
+
+/* ---------- Контейнер (гумовий, з максимальною шириною) ---------- */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section { padding: 4rem 0; }
+.section--alt { background: var(--beige); }
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.75em 1.6em;
+  border: 2px solid var(--brown);
+  border-radius: 2em;
+  background: var(--brown);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s, background .25s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); background: #8a4f30; }
+.btn--ghost { background: transparent; color: var(--brown); }
+.btn--ghost:hover { background: var(--brown); color: #fff; }
+
+/* =========================================================
+   1. ШАПКА (flexbox)
+   ========================================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--dark);
+  box-shadow: var(--shadow);
+}
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--header-h);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gold);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.menu {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+.menu a {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.3rem 0;
+}
+/* підкреслення, що «виростає» при наведенні */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width .3s;
+}
+.menu a:hover { color: var(--gold); }
+.menu a:hover::after { width: 100%; }
+
+/* бургер (за замовчуванням прихований) */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 2rem;
+  height: 1.4rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.burger span {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--gold);
+  transition: transform .3s, opacity .3s;
+}
+/* перетворення бургера на хрестик */
+.burger.is-open span:nth-child(1) { transform: translateY(0.55rem) rotate(45deg); }
+.burger.is-open span:nth-child(2) { opacity: 0; }
+.burger.is-open span:nth-child(3) { transform: translateY(-0.55rem) rotate(-45deg); }
+
+/* =========================================================
+   2. БАНЕР (flexbox, дві колонки)
+   ========================================================= */
+.hero {
+  min-height: min(calc(80vh - var(--header-h)), 36rem);
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #fff 0%, var(--beige) 100%);
+}
+.hero__inner {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding: 3rem 0;
+}
+.hero__text { flex: 1 1 45%; }
+.hero__img  { flex: 1 1 55%; border-radius: var(--radius); box-shadow: var(--shadow); }
+#main-title {
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  color: var(--brown);
+  text-shadow: 2px 2px 0 var(--gold);
+  margin-bottom: 1rem;
+}
+.hero__text p { font-size: 1.15rem; margin-bottom: 1.5rem; }
+.hero__text .btn { margin: 0 0.5rem 0.5rem 0; }
+
+/* =========================================================
+   3. КАРТКИ (flexbox з переносом)
+   ========================================================= */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.card {
+  flex: 1 1 calc(25% - 1.5rem);    /* 4 у ряд на десктопі */
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .3s, box-shadow .3s;
+}
+.card:hover { transform: translateY(-0.4rem); box-shadow: 0 1rem 2rem rgba(43, 29, 20, .25); }
+.card__img {
+  height: 9rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 4rem;
+  transition: font-size .3s;
+}
+.card:hover .card__img { font-size: 4.8rem; }
+.card__img--ua { background: linear-gradient(135deg, #ffd56b, #f6a54c); }
+.card__img--it { background: linear-gradient(135deg, #a8e063, #56ab2f); }
+.card__img--jp { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+.card__img--ge { background: linear-gradient(135deg, #c79081, #dfa579); }
+.card__body { flex: 1; display: flex; flex-direction: column; padding: 1.2rem; }
+.card__body h3 { margin-top: 0; }
+.card__meta { font-size: 0.85rem; color: #8a7666; }
+.badge {
+  align-self: flex-start;
+  margin-top: auto;               /* притискає бейдж до низу картки */
+  padding: 0.25em 0.8em;
+  border-radius: 1em;
+  background: #e3f4e1;
+  color: #2e7d32;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.badge--low { background: #fde3e1; color: #c0392b; }
+
+/* таблиця з горизонтальною прокруткою на вузьких екранах */
+.table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+.table { width: 100%; min-width: 600px; border-collapse: collapse; background: #fff; }
+.table caption { padding: 0.8rem; font-weight: 700; color: var(--brown); background: #fff; }
+.table th, .table td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); text-align: left; }
+.table th { background: var(--brown); color: #fff; font-size: 0.8rem; text-transform: uppercase; }
+.table tbody tr:nth-child(even) { background: var(--beige); }
+.table tbody tr:hover { background: #ffe9b8; }
+.table td:last-child { text-align: center; }
+.table tfoot td { font-weight: 700; background: #fff4dc; }
+
+/* =========================================================
+   4. ТАРИФИ (CSS Grid)
+   ========================================================= */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.plan {
+  padding: 2rem 1.5rem;
+  background: #fff;
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform .3s;
+}
+.plan:hover { transform: scale(1.03); }
+.plan--best { border: 3px solid var(--gold); }
+.plan__price { font-size: 2.5rem; font-weight: 800; color: var(--brown); }
+.plan__price small { font-size: 0.9rem; font-weight: 400; }
+.plan ul { list-style: none; }
+.plan li { padding: 0.4rem 0; border-bottom: 1px dashed var(--line); }
+.plan li::before { content: "✔ "; color: #2e7d32; }
+.plan li.no { color: #aaa; text-decoration: line-through; }
+.plan li.no::before { content: "✖ "; color: #c0392b; }
+
+/* =========================================================
+   5. ЯК ЗАБРОНЮВАТИ (flexbox, дві колонки)
+   ========================================================= */
+.how { display: flex; gap: 3rem; }
+.how__col { flex: 1; }
+.steps { list-style: none; counter-reset: step; }
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0.6rem 0 0.6rem 3rem;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.35rem;
+  width: 2.2rem; height: 2.2rem;
+  line-height: 2.2rem;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--gold);
+  font-weight: 700;
+}
+.features { list-style: square; padding-left: 1.5rem; }
+.features ul { list-style: circle; padding-left: 1.5rem; font-size: 0.9rem; }
+dt { font-weight: 700; color: var(--brown); }
+dd { margin: 0 0 0.5rem 1.2rem; font-style: italic; }
+
+/* =========================================================
+   6. ФОРМА (Grid)
+   ========================================================= */
+.form {
+  padding: 2rem;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.5rem;
+}
+.form label { display: block; font-weight: 600; margin-bottom: 0.8rem; }
+.form label.inline { display: inline-flex; align-items: center; gap: 0.4rem; margin-right: 1rem; font-weight: 400; }
+.form input:not([type="radio"]):not([type="checkbox"]), .form select, .form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  font: inherit;
+  font-weight: 400;
+  transition: border-color .2s, box-shadow .2s;
+}
+.form input:focus, .form select:focus, .form textarea:focus {
+  outline: none;
+  border-color: var(--brown);
+  box-shadow: 0 0 0 3px rgba(246, 198, 107, .6);
+}
+.form__zone { border: 0; }
+.form__zone legend { font-weight: 600; margin-bottom: 0.3rem; }
+.form__actions { display: flex; gap: 1rem; margin-top: 1rem; }
+
+/* =========================================================
+   7. ПІДВАЛ (flexbox)
+   ========================================================= */
+.footer { background: var(--dark); color: #fff; padding: 3rem 0 1rem; }
+.footer__inner { display: flex; justify-content: space-between; gap: 2rem; }
+.footer__inner &gt; div { flex: 1; }
+.footer h4 { color: var(--gold); margin-bottom: 0.5rem; }
+.footer a { color: #fff; }
+.footer a:hover { color: var(--gold); }
+.footer__copy { text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #4a3528; color: #bbb; }
+
+/* сторінка «Про проєкт» */
+.doc { padding: 3rem 0; }
+.doc .container { background: #fff; padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); }
+.doc ul, .doc ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+
+/* =========================================================
+   АНІМАЦІЇ: поява контенту при прокрутці
+   ========================================================= */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; }
+.reveal.is-visible { animation: fadeUp .7s ease forwards; }
+
+/* користувачі, які вимкнули анімації в ОС */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; }
+  .reveal.is-visible { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* =========================================================
+   МЕДІА-ЗАПИТИ
+   ========================================================= */
+
+/* ---------- Планшет: 768px – 1024px (логічний оператор and) ---------- */
+@media screen and (max-width: 1024px) {
+  .card { flex-basis: calc(50% - 1.5rem); }        /* 2 картки в ряд */
+  .hero__inner { gap: 2rem; }
+  .menu { gap: 1rem; font-size: 0.95rem; }
+}
+
+/* ---------- Планшет у портретній орієнтації ---------- */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
+  .hero__inner { flex-direction: column; text-align: center; }
+  .plans { grid-template-columns: repeat(2, 1fr); }
+  .plans .plan:last-child { grid-column: span 2; }
+}
+
+/* ---------- Смартфон і малий планшет: до 768px — бургер-меню ---------- */
+@media (max-width: 768px) {
+  html { font-size: 15px; }
+  .burger { display: flex; }
+
+  .nav {
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    width: min(75vw, 300px);
+    height: calc(100vh - var(--header-h));
+    background: var(--dark);
+    transform: translateX(100%);             /* сховане за правим краєм */
+    transition: transform .35s ease;
+  }
+  .nav.is-open {                             /* плавне відкриття */
+    transform: translateX(0);
+    box-shadow: -0.5rem 0 1rem rgba(0, 0, 0, .3);
+  }
+  .menu { flex-direction: column; gap: 0; padding: 1rem 0; }
+  .menu a { display: block; padding: 1rem 1.5rem; border-bottom: 1px solid #4a3528; }
+  .menu a::after { display: none; }
+
+  .hero__inner { flex-direction: column-reverse; text-align: center; }
+  .how { flex-direction: column; gap: 1rem; }
+  .plans { grid-template-columns: 1fr; }
+  .form__grid { grid-template-columns: 1fr; }
+  .footer__inner { flex-direction: column; text-align: center; }
+  .section { padding: 2.5rem 0; }
+}
+
+/* ---------- Смартфон: до 480px ---------- */
+@media (max-width: 480px) {
+  .card { flex-basis: 100%; }                 /* 1 картка в ряд */
+  .logo span { display: none; }               /* лише іконка логотипу */
+  .hero__text .btn { display: block; margin: 0 0 0.6rem; }
+  .form { padding: 1.2rem; }
+  .form__actions { flex-direction: column; }
+}
+
+/* ---------- Смартфон у горизонтальній орієнтації (оператор ",") ---------- */
+@media (max-height: 500px) and (orientation: landscape), (max-width: 360px) {
+  .hero { min-height: auto; }
+  .card__img { height: 6rem; font-size: 3rem; }
+}
+
+/* ---------- Друк (оператор not) ---------- */
+@media not screen {
+  .header, .burger, .form, .footer { display: none; }
+  .reveal { opacity: 1; }
+}</code></pre>
+      </section>
+
+      <section id="adaptive">
+        <h2>Адаптивна верстка. Медіа-запити</h2>
+        <p>Метатег <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> вказує мобільному
+           браузеру брати ширину сторінки рівною ширині екрана пристрою, без масштабування.</p>
+        <table class="theory">
+          <tr><th>Версія</th><th>Брейкпоінт</th><th>Що змінюється</th></tr>
+          <tr><td>Десктопна</td><td>&gt; 1024px</td><td>горизонтальне меню, банер у 2 колонки, 4 картки в ряд, тарифи 3 колонки, форма 2 колонки</td></tr>
+          <tr><td>Планшетна</td><td>769–1024px</td><td>2 картки в ряд, менші відступи меню; у портретній орієнтації банер в одну колонку, тарифи 2+1</td></tr>
+          <tr><td>Мобільна</td><td>≤ 768px / ≤ 480px</td><td>бургер-меню, що виїжджає справа; усі блоки в одну колонку; таблиця з горизонтальною прокруткою; на ≤480px ховається текст логотипу, кнопки на всю ширину</td></tr>
+        </table>
+        <h3>Логічні оператори в медіа-запитах</h3>
+        <ul>
+          <li><code>and</code> — усі умови мають виконуватися: <code>screen and (max-width: 1024px)</code>;</li>
+          <li><code>,</code> (або) — достатньо однієї: <code>(max-height: 500px) and (orientation: landscape), (max-width: 360px)</code>;</li>
+          <li><code>not</code> — заперечення: <code>not screen</code> (стилі для друку);</li>
+          <li>медіа-функції: <code>orientation</code>, <code>prefers-reduced-motion</code>.</li>
+        </ul>
+        <h3>Медіа-запити та CSS-правила</h3>
+        <pre><code>   МЕДІА-ЗАПИТИ
+   ========================================================= */
+
+/* ---------- Планшет: 768px – 1024px (логічний оператор and) ---------- */
+@media screen and (max-width: 1024px) {
+  .card { flex-basis: calc(50% - 1.5rem); }        /* 2 картки в ряд */
+  .hero__inner { gap: 2rem; }
+  .menu { gap: 1rem; font-size: 0.95rem; }
+}
+
+/* ---------- Планшет у портретній орієнтації ---------- */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
+  .hero__inner { flex-direction: column; text-align: center; }
+  .plans { grid-template-columns: repeat(2, 1fr); }
+  .plans .plan:last-child { grid-column: span 2; }
+}
+
+/* ---------- Смартфон і малий планшет: до 768px — бургер-меню ---------- */
+@media (max-width: 768px) {
+  html { font-size: 15px; }
+  .burger { display: flex; }
+
+  .nav {
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    width: min(75vw, 300px);
+    height: calc(100vh - var(--header-h));
+    background: var(--dark);
+    transform: translateX(100%);             /* сховане за правим краєм */
+    transition: transform .35s ease;
+  }
+  .nav.is-open {                             /* плавне відкриття */
+    transform: translateX(0);
+    box-shadow: -0.5rem 0 1rem rgba(0, 0, 0, .3);
+  }
+  .menu { flex-direction: column; gap: 0; padding: 1rem 0; }
+  .menu a { display: block; padding: 1rem 1.5rem; border-bottom: 1px solid #4a3528; }
+  .menu a::after { display: none; }
+
+  .hero__inner { flex-direction: column-reverse; text-align: center; }
+  .how { flex-direction: column; gap: 1rem; }
+  .plans { grid-template-columns: 1fr; }
+  .form__grid { grid-template-columns: 1fr; }
+  .footer__inner { flex-direction: column; text-align: center; }
+  .section { padding: 2.5rem 0; }
+}
+
+/* ---------- Смартфон: до 480px ---------- */
+@media (max-width: 480px) {
+  .card { flex-basis: 100%; }                 /* 1 картка в ряд */
+  .logo span { display: none; }               /* лише іконка логотипу */
+  .hero__text .btn { display: block; margin: 0 0 0.6rem; }
+  .form { padding: 1.2rem; }
+  .form__actions { flex-direction: column; }
+}
+
+/* ---------- Смартфон у горизонтальній орієнтації (оператор ",") ---------- */
+@media (max-height: 500px) and (orientation: landscape), (max-width: 360px) {
+  .hero { min-height: auto; }
+  .card__img { height: 6rem; font-size: 3rem; }
+}
+
+/* ---------- Друк (оператор not) ---------- */
+@media not screen {
+  .header, .burger, .form, .footer { display: none; }
+  .reveal { opacity: 1; }
+}</code></pre>
+        <h3>Медіа-запити звітного HTML-документа</h3>
+        <pre><code>/* ===== ЛР №3: адаптивність звітного документа ===== */
+@media (max-width: 1024px) {
+  .side { flex-basis: 230px; }
+  .btn.sub { margin-left: 30px; }
+  .content { padding: 16px 20px; }
+}
+@media (max-width: 768px) {
+  .header { flex-direction: column-reverse; gap: 12px; text-align: center; }
+  .header h1 { font-size: 18px; }
+  .layout { flex-direction: column; padding: 0 10px 10px; }
+  .side { position: static; flex-basis: auto; width: 100%; }
+  .btn.sub { margin-left: 20px; }
+  .lab { width: calc(33% - 10px); }
+  .content { padding: 12px; font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .lab { width: calc(50% - 10px); font-size: 13px; }
+  pre { font-size: 11px; }
+}
+@media print {
+  .labs, .side, .footer { display: none; }
+  .content section { display: block !important; }
+  pre { white-space: pre-wrap; }
+}</code></pre>
+      </section>
+
+      <section id="task2">
+        <h2>Завдання №2. Таблична та блокова верстка</h2>
+        <p>Номер у списку групи — 3: таблична верстка — <b>варіант 3</b>, блокова (плаваючі елементи) — <b>варіант 4</b>.</p>
+
+        <h3>Таблична верстка, варіант 3 — фіксована (<a href="lab3/table-fixed.html" target="_blank">відкрити</a>)</h3>
+        <p>Ширина таблиці задана в пікселях (<code>width="960"</code>), бокові колонки 180px і 200px.
+           Об'єднання комірок: <code>colspan="3"</code> для шапки/підвалу, <code>rowspan</code> для бокових колонок.</p>
+        <img class="shot" src="img/lab3/table-fixed.png" alt="Таблична фіксована">
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Фіксована таблична верстка — варіант 3&lt;/title&gt;
+  &lt;style&gt;
+    body { margin: 0; padding: 10px; font-family: Arial, sans-serif; background: #eee; }
+    table.layout { border-collapse: collapse; margin: 0 auto; background: #fff; }
+    .b1 { background: #ffcc00; height: 70px; }
+    .b2 { background: #3366ff; color: #fff; vertical-align: top; }
+    .menu { background: #ff4d4d; height: 40px; text-align: center; color: #fff; }
+    .b3 { vertical-align: top; padding: 15px; }
+    .b3-bottom { background: #ff4d4d; height: 40px; color: #fff; text-align: center; }
+    .b4 { background: #3366ff; color: #fff; vertical-align: top; }
+    .b5 { background: #ffcc00; height: 60px; text-align: center; }
+    .logo { display: inline-block; width: 160px; height: 30px; background: #fff; border: 1px solid #333;
+            line-height: 30px; text-align: center; margin-left: 15px; }
+    .num { font-size: 26px; font-weight: bold; padding: 10px; }
+    .menu a { color: #fff; margin: 0 12px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Фіксована таблична верстка, варіант 3: шапка(1), ліва колонка(2), меню, контент(3) з нижнім блоком, права колонка(4), підвал(5) --&gt;
+  &lt;table class="layout" width="960" border="0" cellpadding="0" cellspacing="0"&gt;
+    &lt;tr&gt;
+      &lt;td class="b1" colspan="3"&gt;&lt;span class="logo"&gt;LOGO TableTime&lt;/span&gt; &lt;span class="num" style="float:right"&gt;1&lt;/span&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td class="b2" rowspan="3" width="180"&gt;&lt;div class="num"&gt;2&lt;/div&gt;&lt;p style="padding:0 10px"&gt;Ліве меню:&lt;br&gt;Ресторани&lt;br&gt;Тарифи&lt;br&gt;Бронювання&lt;/p&gt;&lt;/td&gt;
+      &lt;td class="menu" colspan="2"&gt;&lt;a href="#"&gt;Головна&lt;/a&gt;&lt;a href="#"&gt;Ресторани&lt;/a&gt;&lt;a href="#"&gt;Контакти&lt;/a&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td class="b3"&gt;&lt;div class="num" style="padding:0"&gt;3&lt;/div&gt;&lt;p&gt;Ресторан TableTime — сервіс онлайн-бронювання столиків. Обирайте заклад, дату, час і кількість гостей. Система перевіряє вільні столики та надсилає SMS-підтвердження. Ресторан TableTime — сервіс онлайн-бронювання столиків. Обирайте заклад, дату, час і кількість гостей. Система перевіряє вільні столики та надсилає SMS-підтвердження. Ресторан TableTime — сервіс онлайн-бронювання столиків. Обирайте заклад, дату, час і кількість гостей. Система перевіряє вільні столики та надсилає SMS-підтвердження. &lt;/p&gt;&lt;/td&gt;
+      &lt;td class="b4" rowspan="2" width="200"&gt;&lt;div class="num"&gt;4&lt;/div&gt;&lt;p style="padding:0 10px"&gt;Реклама / новини&lt;/p&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td class="b3-bottom"&gt;Блок під контентом&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td class="b5" colspan="3"&gt;&lt;span class="num"&gt;5&lt;/span&gt; © 2026 TableTime&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>Таблична верстка, варіант 3 — гумова (<a href="lab3/table-rubber.html" target="_blank">відкрити</a>)</h3>
+        <p>Відрізняється лише відсотковими ширинами: таблиця <code>width="100%"</code>, колонки 18% і 20% — макет
+           розтягується разом із вікном (скріншот при ширині 800px):</p>
+        <img class="shot" src="img/lab3/table-rubber-narrow.png" alt="Таблична гумова" style="max-width:500px">
+        <pre><code>&lt;table class="layout" width="100%" border="0" cellpadding="0" cellspacing="0"&gt;
+  &lt;tr&gt;
+    &lt;td class="b1" colspan="3"&gt;&lt;span class="logo"&gt;LOGO TableTime&lt;/span&gt; &lt;span class="num" style="float:right"&gt;1&lt;/span&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="b2" rowspan="3" width="18%"&gt;&lt;div class="num"&gt;2&lt;/div&gt;&lt;p style="padding:0 10px"&gt;Ліве меню:&lt;br&gt;Ресторани&lt;br&gt;Тарифи&lt;br&gt;Бронювання&lt;/p&gt;&lt;/td&gt;
+    &lt;td class="menu" colspan="2"&gt;&lt;a href="#"&gt;Головна&lt;/a&gt;&lt;a href="#"&gt;Ресторани&lt;/a&gt;&lt;a href="#"&gt;Контакти&lt;/a&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="b3"&gt;&lt;div class="num" style="padding:0"&gt;3&lt;/div&gt;&lt;p&gt;Ресторан TableTime — сервіс онлайн-бронювання столиків. Обирайте заклад, дату, час і кількість гостей. Система перевіряє вільні столики та надсилає SMS-підтвердження. Ресторан TableTime — сервіс онлайн-бронювання столиків. Обирайте заклад, дату, час і кількість гостей. Система перевіряє вільні столики та надсилає SMS-підтвердження. Ресторан TableTime — сервіс онлайн-бронювання столиків. Обирайте заклад, дату, час і кількість гостей. Система перевіряє вільні столики та надсилає SMS-підтвердження. &lt;/p&gt;&lt;/td&gt;
+    &lt;td class="b4" rowspan="2" width="20%"&gt;&lt;div class="num"&gt;4&lt;/div&gt;&lt;p style="padding:0 10px"&gt;Реклама / новини&lt;/p&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="b3-bottom"&gt;Блок під контентом&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="b5" colspan="3"&gt;&lt;span class="num"&gt;5&lt;/span&gt; © 2026 TableTime&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+        <h3>Блокова верстка, варіант 4 — фіксована (<a href="lab3/block-fixed.html" target="_blank">відкрити</a>)</h3>
+        <p>Бокові колонки — плаваючі блоки (<code>float: left</code> / <code>float: right</code>), центральний блок
+           відсунутий зовнішніми відступами, підвал очищує обтікання (<code>clear: both</code>). Обгортка — 960px.</p>
+        <img class="shot" src="img/lab3/block-fixed.png" alt="Блокова фіксована">
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Фіксована блокова верстка — варіант 4&lt;/title&gt;
+  &lt;style&gt;
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 10px; font-family: Arial, sans-serif; background: #eee; }
+    #wrapper { width: 960px; margin: 0 auto; background: #fff; }
+    #header { height: 70px; background: #ffcc00; padding: 20px 15px; }
+    .logo { float: left; width: 160px; height: 30px; background: #fff; border: 1px solid #333; text-align: center; line-height: 28px; }
+    #left { float: left; width: 180px; min-height: 380px; background: #3366ff; color: #fff; padding: 10px; }
+    #right { float: right; width: 200px; min-height: 380px; background: #3366ff; color: #fff; padding: 10px; }
+    #content { margin-left: 180px; margin-right: 200px; min-height: 380px; padding: 15px; position: relative; padding-bottom: 60px; }
+    #content .bottom { position: absolute; left: 15px; bottom: 10px; width: 40%; height: 35px; background: #ff4d4d; color: #fff; text-align: center; line-height: 35px; }
+    #footer { clear: both; height: 60px; background: #ffcc00; text-align: center; line-height: 60px; }
+    .num { font-size: 26px; font-weight: bold; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Фіксована блокова верстка (плаваючі блоки float), варіант 4 --&gt;
+  &lt;div id="wrapper"&gt;
+    &lt;div id="header"&gt;&lt;div class="logo"&gt;LOGO TableTime&lt;/div&gt;&lt;span class="num" style="float:right"&gt;1&lt;/span&gt;&lt;/div&gt;
+    &lt;div id="left"&gt;&lt;div class="num"&gt;2&lt;/div&gt;&lt;p&gt;Ліве меню:&lt;br&gt;Ресторани&lt;br&gt;Тарифи&lt;br&gt;Бронювання&lt;/p&gt;&lt;/div&gt;
+    &lt;div id="right"&gt;&lt;div class="num"&gt;4&lt;/div&gt;&lt;p&gt;Реклама / новини&lt;/p&gt;&lt;/div&gt;
+    &lt;div id="content"&gt;
+      &lt;div class="num"&gt;3&lt;/div&gt;
+      &lt;p&gt;Ресторан TableTime — сервіс онлайн-бронювання столиків. Обирайте заклад, дату, час і кількість гостей. Система перевіряє вільні столики та надсилає SMS-підтвердження. Ресторан TableTime — сервіс онлайн-бронювання столиків. Обирайте заклад, дату, час і кількість гостей. Система перевіряє вільні столики та надсилає SMS-підтвердження. Ресторан TableTime — сервіс онлайн-бронювання столиків. Обирайте заклад, дату, час і кількість гостей. Система перевіряє вільні столики та надсилає SMS-підтвердження. &lt;/p&gt;
+      &lt;div class="bottom"&gt;Блок під контентом&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div id="footer"&gt;&lt;span class="num"&gt;5&lt;/span&gt; © 2026 TableTime&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>Блокова верстка, варіант 4 — гумова (<a href="lab3/block-rubber.html" target="_blank">відкрити</a>)</h3>
+        <p>Обгортка <code>width: 95%</code>, колонки 18% і 20%, центральні відступи — теж у відсотках:</p>
+        <img class="shot" src="img/lab3/block-rubber.png" alt="Блокова гумова">
+        <img class="shot" src="img/lab3/block-rubber-narrow.png" alt="Блокова гумова вузька" style="max-width:500px">
+        <pre><code>&lt;style&gt;
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 10px; font-family: Arial, sans-serif; background: #eee; }
+  #wrapper { width: 95%; min-width: 320px; margin: 0 auto; background: #fff; }
+  #header { height: 70px; background: #ffcc00; padding: 20px 15px; }
+  .logo { float: left; width: 160px; height: 30px; background: #fff; border: 1px solid #333; text-align: center; line-height: 28px; }
+  #left { float: left; width: 18%; min-height: 380px; background: #3366ff; color: #fff; padding: 10px; }
+  #right { float: right; width: 20%; min-height: 380px; background: #3366ff; color: #fff; padding: 10px; }
+  #content { margin-left: 18%; margin-right: 20%; min-height: 380px; padding: 15px; position: relative; padding-bottom: 60px; }
+  #content .bottom { position: absolute; left: 15px; bottom: 10px; width: 40%; height: 35px; background: #ff4d4d; color: #fff; text-align: center; line-height: 35px; }
+  #footer { clear: both; height: 60px; background: #ffcc00; text-align: center; line-height: 60px; }
+  .num { font-size: 26px; font-weight: bold; }
+&lt;/style&gt;</code></pre>
+
+        <h3>Висновки до завдання №2</h3>
+        <p>Таблична верстка проста й дає рівні за висотою колонки, але змішує структуру з оформленням, погано
+           адаптується і застаріла. Блокова верстка на float гнучкіша й семантична, але потребує очищення обтікання
+           і не вирівнює висоту колонок автоматично. Фіксований макет передбачуваний, але з'являється горизонтальна
+           прокрутка на малих екранах; гумовий заповнює екран, але на дуже широких моніторах рядки тексту стають задовгими.</p>
+      </section>
+
+      <section id="task3">
+        <h2>Завдання №3. FLEXBOX — варіант 2 «Професія Java-розробник»</h2>
+        <p>Остання цифра студентського квитка — 2. Сторінка: <a href="lab3/flex/index.html" target="_blank">відкрити</a>.</p>
+        <img class="shot" src="img/lab3/flex.png" alt="FLEXBOX сторінка">
+        <h3>Мобільна версія</h3>
+        <img class="shot" src="img/lab3/flex_mobile.png" alt="FLEXBOX мобільна" style="width:260px">
+        <h3>Особливості макету</h3>
+        <ul>
+          <li><code>.perks</code> — flex-рядок із 4 переваг, <code>justify-content: space-between</code>;</li>
+          <li><code>.steps</code> — 4 картки <code>flex: 1 1 200px</code> з переносом; усередині картки
+              <code>flex-direction: column</code>, а текст <code>flex: 1</code> — тому картинки всіх карток вирівняні по низу;</li>
+          <li><code>.level__row</code> — зображення <code>flex: 0 0 55%</code> і текст <code>flex: 1</code>; на планшеті
+              <code>flex-direction: column</code>;</li>
+          <li>підвал і соцмережі — <code>display: flex</code> з <code>align-items: center</code>; іконки центровані flex-ом.</li>
+        </ul>
+        <h3>HTML-код</h3>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Професія Java-розробник — FLEXBOX, варіант 2&lt;/title&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="top"&gt;
+    &lt;h1 class="title"&gt;Професія Java-розробник&lt;/h1&gt;
+    &lt;ul class="perks"&gt;
+      &lt;li&gt;Портфоліо для старту кар'єри&lt;/li&gt;
+      &lt;li&gt;Навчання на реальних кейсах&lt;/li&gt;
+      &lt;li&gt;Заробіток після 4 місяців навчання&lt;/li&gt;
+      &lt;li&gt;Можна працювати віддалено&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section class="how"&gt;
+      &lt;h2&gt;Як проходить навчання&lt;/h2&gt;
+      &lt;div class="steps"&gt;
+        &lt;article class="step"&gt;
+          &lt;div class="step__text"&gt;
+            &lt;span class="step__num"&gt;1&lt;/span&gt;
+            &lt;h3&gt;Дивіться відеолекції&lt;/h3&gt;
+            &lt;p&gt;Якісне відео з зрозумілим поясненням теорії.&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;img src="img/step.svg" alt="Відеолекція"&gt;
+        &lt;/article&gt;
+        &lt;article class="step"&gt;
+          &lt;div class="step__text"&gt;
+            &lt;span class="step__num"&gt;2&lt;/span&gt;
+            &lt;h3&gt;Робите завдання і відправляєте на перевірку&lt;/h3&gt;
+            &lt;p&gt;Поспішати не треба, вибирайте зручний режим навчання.&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;img src="img/step.svg" alt="Завдання"&gt;
+        &lt;/article&gt;
+        &lt;article class="step"&gt;
+          &lt;div class="step__text"&gt;
+            &lt;span class="step__num"&gt;3&lt;/span&gt;
+            &lt;h3&gt;Чи отримуєте розбір вашої роботи&lt;/h3&gt;
+            &lt;p&gt;Ваш куратор розповість про помилки і про те, як їх виправити.&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;img src="img/step.svg" alt="Розбір роботи"&gt;
+        &lt;/article&gt;
+        &lt;article class="step"&gt;
+          &lt;div class="step__text"&gt;
+            &lt;span class="step__num"&gt;4&lt;/span&gt;
+            &lt;h3&gt;Чи працюєте над помилками&lt;/h3&gt;
+            &lt;p&gt;Проходьте перевірку ще раз, щоб переконатися, що в цей раз все правильно.&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;img src="img/step.svg" alt="Робота над помилками"&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section class="level"&gt;
+      &lt;h2&gt;рівні навчання&lt;/h2&gt;
+      &lt;div class="level__row"&gt;
+        &lt;img src="img/laptop1.svg" alt="Перший рівень" class="level__img"&gt;
+        &lt;div class="level__text"&gt;
+          &lt;h3&gt;Перший рівень: чітка і зрозуміла теорія&lt;/h3&gt;
+          &lt;p&gt;За 4 місяці вам необхідно буде пройти 16 тем. Ви самостійно вивчите базові навички, з якими зможете
+             створювати справжні проєкти. Ви створите дипломний проєкт — движок блогу у веб-інтерфейсі. Захист проєкту
+             проходить у відкритому режимі — на нашому майданчику або по відеозв'язку.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section class="level"&gt;
+      &lt;h2&gt;рівні навчання&lt;/h2&gt;
+      &lt;div class="level__row"&gt;
+        &lt;img src="img/laptop2.svg" alt="Другий рівень" class="level__img"&gt;
+        &lt;div class="level__text"&gt;
+          &lt;h3&gt;Другий рівень: інтенсивна практика&lt;/h3&gt;
+          &lt;p&gt;Під керівництвом наставника ви в складі команди створите власну соціальну мережу. Фактично ця частина
+             програми прирівнюється до стажування. Вам видадуть ТЗ і дизайн проєкту. Усі процеси, через які ви пройдете,
+             максимально наближені до бойових умов. Саме так створюється комерційне програмне забезпечення
+             у фірмах-роботодавців.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer class="footer"&gt;
+    &lt;span&gt;© 2026&lt;/span&gt;
+    &lt;ul class="social"&gt;
+      &lt;li&gt;&lt;a href="#" title="Facebook"&gt;f&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#" title="VK"&gt;vk&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#" title="YouTube"&gt;▶&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#" title="Telegram"&gt;✈&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#" title="Instagram"&gt;◎&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <h3>CSS-код</h3>
+        <pre><code>/* ===== FLEXBOX, варіант 2: «Професія Java-розробник» ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Inter", Arial, sans-serif; color: #111; background: #fff; }
+.top, main, .footer { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* --- шапка: заголовок + 4 переваги в ряд --- */
+.top { padding-top: 30px; }
+.title {
+  background: #ffc25c;
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 800;
+  padding: 4px 16px;
+}
+.perks {
+  display: flex;                    /* flex-контейнер */
+  justify-content: space-between;   /* рівномірно по ширині */
+  gap: 20px;
+  list-style: none;
+  margin-top: 16px;
+}
+.perks li {
+  flex: 0 1 220px;
+  background: #ffc25c;
+  padding: 6px 12px 6px 26px;
+  font-weight: 600;
+  font-size: 14px;
+  position: relative;
+}
+.perks li::before { content: "•"; position: absolute; left: 12px; }
+
+h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; margin: 50px 0 30px; }
+
+/* --- картки кроків: 4 в ряд, однакова висота --- */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: stretch;
+}
+.step {
+  flex: 1 1 200px;                  /* grow shrink basis */
+  display: flex;
+  flex-direction: column;           /* вертикальна головна вісь у картці */
+  border: 1px solid #111;
+  transition: transform .3s, box-shadow .3s;
+}
+.step:hover { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(0, 0, 0, .15); }
+.step__text { flex: 1; padding: 20px 16px; }   /* текст займає вільне місце — картинка притиснута донизу */
+.step img { width: 100%; display: block; }
+.step__num {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffc25c;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.step h3 { font-size: 17px; margin-bottom: 10px; }
+.step p { font-size: 14px; color: #444; }
+
+/* --- рівні навчання: картинка + текст в ряд --- */
+.level__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+.level__img { flex: 0 0 55%; max-width: 55%; }
+.level__text { flex: 1; }
+.level__text h3 { font-size: 17px; margin-bottom: 10px; }
+.level__text p { font-size: 14px; line-height: 1.6; color: #333; }
+
+/* --- підвал --- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 50px;
+  padding: 10px 20px;
+  background: #000;
+  color: #fff;
+}
+.social { display: flex; gap: 10px; list-style: none; }
+.social a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  background: #fff;
+  color: #000;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .2s;
+}
+.social a:hover { background: #ffc25c; }
+
+/* --- адаптивність --- */
+@media (max-width: 900px) {
+  .perks { flex-wrap: wrap; }
+  .perks li { flex: 1 1 45%; }
+  .step { flex-basis: calc(50% - 20px); }
+  .level__row { flex-direction: column; }
+  .level__img { max-width: 100%; }
+}
+@media (max-width: 520px) {
+  .perks li, .step { flex-basis: 100%; }
+  .footer { flex-direction: column; gap: 10px; }
+}</code></pre>
+        <h3>Висновки до завдання №3</h3>
+        <p>Flexbox дозволяє вирівнювати елементи вздовж головної та поперечної осей, рівномірно розподіляти вільне місце
+           і змінювати порядок/напрямок без зміни HTML. Макет будується значно коротшим кодом, ніж на float, і легко
+           адаптується медіа-запитами.</p>
+      </section>
+
+      <section id="conclusions">
+        <h2>Висновки до ЛР №3</h2>
+        <p>У лабораторній роботі №3 я вдосконалив макет власного сайту TableTime і зверстав його як адаптивний:
+           шапка з логотипом і бургер-меню, інформаційні картки на Flexbox, тарифи та форма на CSS Grid, підвал з контактами.
+           Застосував медіа-запити для десктопної, планшетної й мобільної версій з логічними операторами <code>and</code>,
+           <code>,</code>, <code>not</code> та функцією <code>orientation</code>, відносні одиниці (<code>rem</code>, <code>em</code>,
+           <code>%</code>, <code>vw</code>, <code>vh</code>) і анімації (плавне меню, поява контенту, ефекти наведення).
+           Організував файлову структуру: окремі папки <code>css</code>, <code>js</code>, <code>img</code>.</p>
+        <p>Виконав табличну (варіант 3) та блокову (варіант 4) верстку у фіксованому та гумовому варіантах і порівняв їх,
+           а також зверстав сторінку варіанта 2 засобами Flexbox. Переконався, що Flexbox/Grid разом із медіа-запитами —
+           найзручніший сучасний спосіб створення адаптивних макетів.</p>
+      </section>
+
+      <section id="questions">
+        <h2>Контрольні питання</h2>
+        <h3>1. На яких трьох базових концепціях засновані всі методики верстки засобами CSS?</h3>
+        <p>Блокова модель (box model: content, padding, border, margin), потік документа (блочні/рядкові елементи)
+           та позиціонування елементів (<code>float</code>, <code>position</code>, а в сучасному CSS — flex/grid).</p>
+        <h3>2. Фіксований макет</h3>
+        <p>Ширина задається в пікселях і не залежить від вікна. <b>+</b> передбачуваний вигляд, простота.
+           <b>−</b> горизонтальна прокрутка на малих екранах, порожні поля на великих.</p>
+        <h3>3. Гумовий макет</h3>
+        <p>Ширини у відсотках, макет розтягується разом із вікном. <b>+</b> використовує всю ширину екрана.
+           <b>−</b> на широких екранах задовгі рядки, на вузьких — «злипання» колонок.</p>
+        <h3>4. Еластичний макет</h3>
+        <p>Розміри в <code>em</code>/<code>rem</code>, макет масштабується разом із розміром шрифту. <b>+</b> зручний при
+           збільшенні тексту (доступність). <b>−</b> може не поміститися у вікно, складніше розрахувати.</p>
+        <h3>5. Адаптивний макет</h3>
+        <p>Під різні ширини екрана медіа-запитами задаються різні стилі/розташування. <b>+</b> зручний на всіх пристроях.
+           <b>−</b> більше коду й тестування.</p>
+        <h3>6. Комбінований макет</h3>
+        <p>Поєднання підходів, напр. фіксована бокова колонка і гумовий контент, або гумовий контейнер з <code>max-width</code>.
+           <b>+</b> переваги кількох типів. <b>−</b> складніший у розробці.</p>
+        <h3>7. Як створити сторінку з розміткою таблицею?</h3>
+        <p>Сторінку розбивають на комірки <code>table</code> з <code>border="0"</code>; рядки <code>tr</code> — це шапка,
+           основна частина, підвал; колонки — <code>td</code> із заданою шириною; блоки, що займають кілька колонок/рядків,
+           об'єднуються <code>colspan</code>/<code>rowspan</code>. Фон і відступи задаються CSS.</p>
+        <h3>8. Як створити сторінку з розміткою плаваючими блоками?</h3>
+        <p>Кожен блок — <code>div</code> (або семантичний тег) з id/класом. Колонки отримують ширину і <code>float: left/right</code>,
+           контент — відступи <code>margin</code> на ширину колонок, підвал — <code>clear: both</code>. Обгортка задає
+           загальну ширину (пікселі — фіксований, відсотки — гумовий макет).</p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Іванюк Владислав, ІК-43, ФІОТ</p>
+  </footer>
+
+</body>
+</html>

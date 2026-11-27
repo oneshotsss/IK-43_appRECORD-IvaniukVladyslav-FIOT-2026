@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Гумова блокова верстка — варіант 4</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 10px; font-family: Arial, sans-serif; background: #eee; }
+    #wrapper { width: 95%; min-width: 320px; margin: 0 auto; background: #fff; }
+    #header { height: 70px; background: #ffcc00; padding: 20px 15px; }
+    .logo { float: left; width: 160px; height: 30px; background: #fff; border: 1px solid #333; text-align: center; line-height: 28px; }
+    #left { float: left; width: 18%; min-height: 380px; background: #3366ff; color: #fff; padding: 10px; }
+    #right { float: right; width: 20%; min-height: 380px; background: #3366ff; color: #fff; padding: 10px; }
+    #content { margin-left: 18%; margin-right: 20%; min-height: 380px; padding: 15px; position: relative; padding-bottom: 60px; }
+    #content .bottom { position: absolute; left: 15px; bottom: 10px; width: 40%; height: 35px; background: #ff4d4d; color: #fff; text-align: center; line-height: 35px; }
+    #footer { clear: both; height: 60px; background: #ffcc00; text-align: center; line-height: 60px; }
+    .num { font-size: 26px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <!-- Гумова блокова верстка (плаваючі блоки float), варіант 4 -->
+  <div id="wrapper">
+    <div id="header"><div class="logo">LOGO TableTime</div><span class="num" style="float:right">1</span></div>
+    <div id="left"><div class="num">2</div><p>Ліве меню:<br>Ресторани<br>Тарифи<br>Бронювання</p></div>
+    <div id="right"><div class="num">4</div><p>Реклама / новини</p></div>
+    <div id="content">
+      <div class="num">3</div>
+      <p>Ресторан TableTime — сервіс онлайн-бронювання столиків. Обирайте заклад, дату, час і кількість гостей. Система перевіряє вільні столики та надсилає SMS-підтвердження. Ресторан TableTime — сервіс онлайн-бронювання столиків. Обирайте заклад, дату, час і кількість гостей. Система перевіряє вільні столики та надсилає SMS-підтвердження. Ресторан TableTime — сервіс онлайн-бронювання столиків. Обирайте заклад, дату, час і кількість гостей. Система перевіряє вільні столики та надсилає SMS-підтвердження. </p>
+      <div class="bottom">Блок під контентом</div>
+    </div>
+    <div id="footer"><span class="num">5</span> © 2026 TableTime</div>
+  </div>
+</body>
+</html>

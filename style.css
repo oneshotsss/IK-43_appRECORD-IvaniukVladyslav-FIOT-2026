@@ -43,3 +43,28 @@ p code, li code, td code { background: #eef2f7; padding: 0 4px; border-radius: 3
 .links a { word-break: break-all; }
 
 .footer { text-align: center; padding: 14px; background: #1f4e79; color: #fff; }
+
+/* ===== ЛР №3: адаптивність звітного документа ===== */
+@media (max-width: 1024px) {
+  .side { flex-basis: 230px; }
+  .btn.sub { margin-left: 30px; }
+  .content { padding: 16px 20px; }
+}
+@media (max-width: 768px) {
+  .header { flex-direction: column-reverse; gap: 12px; text-align: center; }
+  .header h1 { font-size: 18px; }
+  .layout { flex-direction: column; padding: 0 10px 10px; }
+  .side { position: static; flex-basis: auto; width: 100%; }
+  .btn.sub { margin-left: 20px; }
+  .lab { width: calc(33% - 10px); }
+  .content { padding: 12px; font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .lab { width: calc(50% - 10px); font-size: 13px; }
+  pre { font-size: 11px; }
+}
+@media print {
+  .labs, .side, .footer { display: none; }
+  .content section { display: block !important; }
+  pre { white-space: pre-wrap; }
+}

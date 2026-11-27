@@ -1,0 +1,111 @@
+/* ===== FLEXBOX, варіант 2: «Професія Java-розробник» ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Inter", Arial, sans-serif; color: #111; background: #fff; }
+.top, main, .footer { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* --- шапка: заголовок + 4 переваги в ряд --- */
+.top { padding-top: 30px; }
+.title {
+  background: #ffc25c;
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 800;
+  padding: 4px 16px;
+}
+.perks {
+  display: flex;                    /* flex-контейнер */
+  justify-content: space-between;   /* рівномірно по ширині */
+  gap: 20px;
+  list-style: none;
+  margin-top: 16px;
+}
+.perks li {
+  flex: 0 1 220px;
+  background: #ffc25c;
+  padding: 6px 12px 6px 26px;
+  font-weight: 600;
+  font-size: 14px;
+  position: relative;
+}
+.perks li::before { content: "•"; position: absolute; left: 12px; }
+
+h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; margin: 50px 0 30px; }
+
+/* --- картки кроків: 4 в ряд, однакова висота --- */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: stretch;
+}
+.step {
+  flex: 1 1 200px;                  /* grow shrink basis */
+  display: flex;
+  flex-direction: column;           /* вертикальна головна вісь у картці */
+  border: 1px solid #111;
+  transition: transform .3s, box-shadow .3s;
+}
+.step:hover { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(0, 0, 0, .15); }
+.step__text { flex: 1; padding: 20px 16px; }   /* текст займає вільне місце — картинка притиснута донизу */
+.step img { width: 100%; display: block; }
+.step__num {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffc25c;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.step h3 { font-size: 17px; margin-bottom: 10px; }
+.step p { font-size: 14px; color: #444; }
+
+/* --- рівні навчання: картинка + текст в ряд --- */
+.level__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+.level__img { flex: 0 0 55%; max-width: 55%; }
+.level__text { flex: 1; }
+.level__text h3 { font-size: 17px; margin-bottom: 10px; }
+.level__text p { font-size: 14px; line-height: 1.6; color: #333; }
+
+/* --- підвал --- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 50px;
+  padding: 10px 20px;
+  background: #000;
+  color: #fff;
+}
+.social { display: flex; gap: 10px; list-style: none; }
+.social a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  background: #fff;
+  color: #000;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .2s;
+}
+.social a:hover { background: #ffc25c; }
+
+/* --- адаптивність --- */
+@media (max-width: 900px) {
+  .perks { flex-wrap: wrap; }
+  .perks li { flex: 1 1 45%; }
+  .step { flex-basis: calc(50% - 20px); }
+  .level__row { flex-direction: column; }
+  .level__img { max-width: 100%; }
+}
+@media (max-width: 520px) {
+  .perks li, .step { flex-basis: 100%; }
+  .footer { flex-direction: column; gap: 10px; }
+}
