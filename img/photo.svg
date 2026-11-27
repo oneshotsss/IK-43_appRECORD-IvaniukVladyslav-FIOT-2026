@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="150" viewBox="0 0 120 150">
+  <rect width="120" height="150" fill="#e8eef5" stroke="#1f4e79" stroke-width="2"/>
+  <circle cx="60" cy="55" r="25" fill="#9fb3c8"/>
+  <path d="M20 135 q40 -60 80 0" fill="#9fb3c8"/>
+  <text x="60" y="146" font-family="Arial" font-size="11" text-anchor="middle" fill="#1f4e79">ФОТО студента</text>
+</svg>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Іванюк Владислав, ІК-43">
+  <title>Звіти з лабораторних робіт — Іванюк Владислав, ІК-43</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header">
+    <div class="header__text">
+      <h1>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>З ДИСЦИПЛІНИ «WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. FRONTEND РОЗРОБКИ»</h1>
+      <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Іванюк Владислав</b></p>
+    </div>
+    <img class="photo" src="img/photo.svg" alt="Фото студента" width="120" height="150">
+  </header>
+
+  <!-- ===== Навігація по лабораторних ===== -->
+  <nav class="labs">
+    <a href="#topic" class="lab active">Лабораторна робота №1</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №2</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №3</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №4</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №5</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №6</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №7</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №8</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №9</a>
+  </nav>
+
+  <div class="layout">
+
+    <!-- ===== Бокове меню ЛР №1 ===== -->
+    <aside class="side">
+      <a href="#topic" class="btn">Тема, мета, місце розташування сайту, звіту</a>
+      <a href="#domain" class="btn">Опис предметного середовища. Опис бізнес-логіки</a>
+      <a href="#structure" class="btn">Структура документа</a>
+      <a href="#table" class="btn sub">HTML-код ТАБЛИЦІ</a>
+      <a href="#image" class="btn sub">HTML-код ЗОБРАЖЕННЯ</a>
+      <a href="#form" class="btn sub">HTML-код ФОРМИ</a>
+      <a href="#lists" class="btn sub">HTML-код СПИСКІВ</a>
+      <a href="#mainpage" class="btn">Головна сторінка WEB-застосунку</a>
+      <a href="#maincode" class="btn">Код головної сторінки WEB-застосунку</a>
+      <a href="#conclusions" class="btn">ВИСНОВКИ</a>
+      <a href="#questions" class="btn">Контрольні питання</a>
+    </aside>
+
+    <!-- ===== Місце виведення інформації ===== -->
+    <main class="content">
+
+      <section id="topic">
+        <h2>Лабораторна робота №1</h2>
+        <h3>Тема</h3>
+        <p>Теги та атрибути HTML-документа. Структурна розмітка. Git. GitHub. Робота з репозиторіями.
+           Опис логіки власного WEB-застосунку.</p>
+        <h3>Мета</h3>
+        <p>Придбати практичні навички роботи з GitHub, репозиторіями, HTML-документом, таблицями,
+           зображеннями, посиланнями, списками, формами. Створити шаблон звітного HTML-документа
+           для відображення результатів роботи всіх лабораторних робіт.</p>
+        <h3>Місце розташування</h3>
+        <table class="links">
+          <tr><th>Що</th><th>Посилання</th></tr>
+          <tr><td>Репозиторій власного WEB-застосунку</td><td><a href="https://github.com/oneshotsss/IK-43_appWEB-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_appWEB-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка WEB-застосунку</td><td><a href="https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/" target="_blank">https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/</a></td></tr>
+          <tr><td>Репозиторій звітного HTML-документа</td><td><a href="https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка звітного HTML-документа</td><td><a href="https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/" target="_blank">https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/</a></td></tr>
+          <tr><td>Репозиторій самостійних робіт</td><td><a href="https://github.com/oneshotsss/IK-43_INDEPENDENT-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_INDEPENDENT-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка самостійних робіт</td><td><a href="https://oneshotsss.github.io/IK-43_INDEPENDENT-IvaniukVladyslav-FIOT-2026/" target="_blank">https://oneshotsss.github.io/IK-43_INDEPENDENT-IvaniukVladyslav-FIOT-2026/</a></td></tr>
+        </table>
+      </section>
+
+      <section id="domain">
+        <h2>Опис предметного середовища. Опис бізнес-логіки</h2>
+        <p>WEB-застосунок: <b>TableTime — сервіс онлайн-бронювання столиків у ресторанах</b>.</p>
+        <h3>1. Опис предметного середовища</h3>
+    <p>
+      Предметна галузь — <b>ресторанний бізнес</b>, а саме <b>бронювання столиків у закладах харчування</b>.
+      Зараз більшість ресторанів приймає бронювання телефоном: адміністратор записує заявки в зошит або таблицю,
+      через що трапляються накладки (один столик продано двічі), забуті бронювання та «неявки» гостей.
+    </p>
+    <p>
+      WEB-застосунок <b>TableTime</b> — це онлайн-сервіс, який об'єднує ресторани-партнери та відвідувачів.
+      Відвідувач бачить список ресторанів, їхню кухню, адресу й наявність вільних столиків, обирає дату, час,
+      кількість гостей і бронює столик без дзвінка. Ресторан у своєму кабінеті бачить усі бронювання,
+      підтверджує або скасовує їх і керує схемою залу.
+    </p>
+
+    <h4>Учасники (ролі) системи</h4>
+    <ul>
+      <li><b>Гість</b> — незареєстрований користувач: переглядає ресторани та вільні столики.</li>
+      <li><b>Клієнт</b> — зареєстрований користувач: бронює, скасовує, залишає відгуки.</li>
+      <li><b>Адміністратор ресторану</b> — керує столиками, підтверджує бронювання.</li>
+      <li><b>Адміністратор сервісу</b> — підключає ресторани, керує тарифами та користувачами.</li>
+    </ul>
+
+    <h4>Основні об'єкти (сутності)</h4>
+    <table border="1" cellpadding="6" cellspacing="0" class="table">
+      <caption>Сутності предметної галузі</caption>
+      <thead>
+        <tr><th>Сутність</th><th>Основні атрибути</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ресторан</td><td>назва, кухня, адреса, години роботи, тариф</td></tr>
+        <tr><td>Столик</td><td>номер, кількість місць, зона (зал / тераса)</td></tr>
+        <tr><td>Клієнт</td><td>ім'я, телефон, e-mail</td></tr>
+        <tr><td>Бронювання</td><td>клієнт, столик, дата, час, кількість гостей, статус</td></tr>
+        <tr><td>Відгук</td><td>клієнт, ресторан, оцінка, текст</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2. Бізнес-логіка (сценарій)</h3>
+    <ol>
+      <li>Клієнт відкриває сайт і переглядає список ресторанів (фільтр за кухнею, районом).</li>
+      <li>Клієнт обирає ресторан, дату, час і кількість гостей.</li>
+      <li>Система перевіряє, які столики з потрібною кількістю місць вільні на цей час.</li>
+      <li>Якщо вільних столиків немає — система пропонує найближчий вільний час або інший ресторан.</li>
+      <li>Клієнт обирає столик і вводить ім'я та телефон.</li>
+      <li>Система створює бронювання зі статусом <i>«Очікує»</i> і тимчасово блокує столик.</li>
+      <li>Адміністратор ресторану підтверджує бронювання → статус <i>«Підтверджено»</i>, клієнт отримує SMS.</li>
+      <li>За 2 години до візиту система надсилає нагадування.</li>
+      <li>Клієнт може скасувати бронювання не пізніше ніж за 2 години → статус <i>«Скасовано»</i>, столик звільняється.</li>
+      <li>Після візиту клієнт може залишити відгук і оцінку ресторану.</li>
+    </ol>
+
+    <h3>3. Функціональні вимоги</h3>
+    <ol>
+      <li>Реєстрація та авторизація користувачів.</li>
+      <li>Перегляд списку ресторанів із фільтрами та пошуком.</li>
+      <li>Перегляд вільних столиків на обрану дату й час.</li>
+      <li>Створення, перегляд і скасування бронювання.</li>
+      <li>Підтвердження / відхилення бронювання адміністратором ресторану.</li>
+      <li>SMS / e-mail сповіщення про статус і нагадування.</li>
+      <li>Відгуки та рейтинг ресторанів.</li>
+      <li>Кабінет ресторану: керування столиками та розкладом.</li>
+    </ol>
+
+    <h3>4. Нефункціональні вимоги</h3>
+    <ul>
+      <li><b>Продуктивність:</b> сторінка завантажується не довше ніж за 2 с.</li>
+      <li><b>Адаптивність:</b> коректне відображення на ПК, планшетах і смартфонах.</li>
+      <li><b>Надійність:</b> неможливо забронювати один столик двічі на той самий час.</li>
+      <li><b>Безпека:</b> HTTPS, хешування паролів, захист персональних даних.</li>
+      <li><b>Зручність:</b> бронювання не більше ніж за 4 кроки.</li>
+      <li><b>Сумісність:</b> підтримка актуальних версій Chrome, Firefox, Edge, Safari.</li>
+      <li><b>Мова інтерфейсу:</b> українська.</li>
+    </ul>
+
+    
+      </section>
+
+      <section id="structure">
+        <h2>Структура головної сторінки WEB-застосунку</h2>
+        <p>Головна сторінка (<code>index.html</code>) складається з таких блоків:</p>
+        <ol>
+          <li><code>&lt;header&gt;</code> — логотип (зображення) та меню навігації (маркований список посилань);</li>
+          <li><code>&lt;main&gt;</code> — основний вміст:
+            <ul>
+              <li>банер: заголовок <code>&lt;h1&gt;</code> і зображення;</li>
+              <li>таблиця «Популярні ресторани» (<code>thead</code>, <code>tbody</code>, <code>tfoot</code>, <code>colspan</code>);</li>
+              <li>таблиця «Тарифи» (об'єднання комірок <code>rowspan</code> / <code>colspan</code>);</li>
+              <li>списки: нумерований <code>&lt;ol&gt;</code>, маркований <code>&lt;ul&gt;</code> (з вкладеним), список визначень <code>&lt;dl&gt;</code>;</li>
+              <li>форма бронювання <code>&lt;form&gt;</code>;</li>
+            </ul>
+          </li>
+          <li><code>&lt;footer&gt;</code> — посилання на сторінку з описом предметної галузі (<code>about.html</code>), e-mail, телефон.</li>
+        </ol>
+        <p>Заголовки використано різних рівнів: <code>h1</code> — головний, <code>h2</code> — розділи,
+           <code>h3</code> — підрозділи, <code>h4</code> — у підвалі.</p>
+        <p>Скелет документа:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;TableTime — бронювання столиків&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt; логотип + меню &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section class=&quot;hero&quot;&gt; h1 + зображення &lt;/section&gt;
+    &lt;section id=&quot;restaurants&quot;&gt; таблиця 1 &lt;/section&gt;
+    &lt;section id=&quot;prices&quot;&gt; таблиця 2 &lt;/section&gt;
+    &lt;section id=&quot;how&quot;&gt; списки &lt;/section&gt;
+    &lt;section id=&quot;booking&quot;&gt; форма &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt; посилання на about.html &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </section>
+
+      <section id="table">
+        <h2>HTML-код таблиці</h2>
+        <h3>Таблиця 1 «Популярні ресторани»</h3>
+        <pre><code>&lt;table border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot; class=&quot;table&quot;&gt;
+  &lt;caption&gt;Ресторани-партнери (Київ)&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;№&lt;/th&gt;
+      &lt;th&gt;Назва&lt;/th&gt;
+      &lt;th&gt;Кухня&lt;/th&gt;
+      &lt;th&gt;Адреса&lt;/th&gt;
+      &lt;th&gt;Вільних столиків сьогодні&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;1&lt;/td&gt;
+      &lt;td&gt;Old Oak&lt;/td&gt;
+      &lt;td&gt;Українська&lt;/td&gt;
+      &lt;td&gt;вул. Хрещатик, 15&lt;/td&gt;
+      &lt;td align=&quot;center&quot;&gt;6&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;2&lt;/td&gt;
+      &lt;td&gt;Pasta Bella&lt;/td&gt;
+      &lt;td&gt;Італійська&lt;/td&gt;
+      &lt;td&gt;вул. Саксаганського, 40&lt;/td&gt;
+      &lt;td align=&quot;center&quot;&gt;3&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;3&lt;/td&gt;
+      &lt;td&gt;Sushi Wave&lt;/td&gt;
+      &lt;td&gt;Японська&lt;/td&gt;
+      &lt;td&gt;просп. Берестейський, 37&lt;/td&gt;
+      &lt;td align=&quot;center&quot;&gt;9&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;td colspan=&quot;4&quot; align=&quot;right&quot;&gt;&lt;b&gt;Усього вільних столиків:&lt;/b&gt;&lt;/td&gt;
+      &lt;td align=&quot;center&quot;&gt;&lt;b&gt;18&lt;/b&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+        <p><b>Скріншот:</b></p>
+        <img class="shot" src="img/table.png" alt="Скріншот таблиці ресторанів">
+        <h3>Таблиця 2 «Тарифи» (об'єднання комірок)</h3>
+        <pre><code>&lt;table border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot; class=&quot;table&quot;&gt;
+  &lt;caption&gt;Умови підключення&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th rowspan=&quot;2&quot;&gt;Тариф&lt;/th&gt;
+    &lt;th colspan=&quot;2&quot;&gt;Можливості&lt;/th&gt;
+    &lt;th rowspan=&quot;2&quot;&gt;Ціна, грн/міс&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Кількість столиків&lt;/th&gt;
+    &lt;th&gt;SMS-нагадування&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Старт&lt;/td&gt;
+    &lt;td&gt;до 10&lt;/td&gt;
+    &lt;td&gt;—&lt;/td&gt;
+    &lt;td&gt;0&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Бізнес&lt;/td&gt;
+    &lt;td&gt;до 50&lt;/td&gt;
+    &lt;td&gt;так&lt;/td&gt;
+    &lt;td&gt;499&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Преміум&lt;/td&gt;
+    &lt;td&gt;без обмежень&lt;/td&gt;
+    &lt;td&gt;так&lt;/td&gt;
+    &lt;td&gt;999&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+        <p><b>Скріншот:</b></p>
+        <img class="shot" src="img/table2.png" alt="Скріншот таблиці тарифів">
+
+        <h3>Теорія: теги та атрибути таблиць</h3>
+        <table class="theory">
+          <tr><th>Тег</th><th>Призначення</th></tr>
+          <tr><td><code>&lt;table&gt;</code></td><td>контейнер таблиці</td></tr>
+          <tr><td><code>&lt;caption&gt;</code></td><td>заголовок (підпис) таблиці</td></tr>
+          <tr><td><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code></td><td>шапка, тіло та підсумковий рядок таблиці</td></tr>
+          <tr><td><code>&lt;tr&gt;</code></td><td>рядок таблиці</td></tr>
+          <tr><td><code>&lt;th&gt;</code></td><td>комірка-заголовок (жирний текст, по центру)</td></tr>
+          <tr><td><code>&lt;td&gt;</code></td><td>звичайна комірка з даними</td></tr>
+          <tr><td><code>&lt;colgroup&gt;</code>, <code>&lt;col&gt;</code></td><td>групування стовпців для задання їм стилю/ширини</td></tr>
+        </table>
+        <table class="theory">
+          <tr><th>Атрибут</th><th>Призначення</th></tr>
+          <tr><td><code>border</code></td><td>товщина рамки таблиці (застарілий, краще CSS <code>border</code>)</td></tr>
+          <tr><td><code>cellpadding</code></td><td>відступ тексту від меж комірки</td></tr>
+          <tr><td><code>cellspacing</code></td><td>відстань між комірками</td></tr>
+          <tr><td><code>width</code>, <code>height</code></td><td>ширина та висота таблиці/комірки</td></tr>
+          <tr><td><code>align</code>, <code>valign</code></td><td>горизонтальне / вертикальне вирівнювання вмісту</td></tr>
+          <tr><td><code>colspan</code></td><td>об'єднання комірки на кілька стовпців</td></tr>
+          <tr><td><code>rowspan</code></td><td>об'єднання комірки на кілька рядків</td></tr>
+          <tr><td><code>bgcolor</code></td><td>колір фону (застарілий, краще CSS <code>background</code>)</td></tr>
+        </table>
+      </section>
+
+      <section id="image">
+        <h2>HTML-код зображення</h2>
+        <pre><code>&lt;img src=&quot;img/hero.svg&quot; alt=&quot;Зал ресторану зі столиками&quot; title=&quot;TableTime — бронювання столиків онлайн&quot;
+     width=&quot;800&quot; height=&quot;420&quot;&gt;</code></pre>
+        <p><b>Скріншот:</b></p>
+        <img class="shot" src="img/image.png" alt="Скріншот зображення на головній сторінці">
+        <h3>Теорія: тег &lt;img&gt; та його атрибути</h3>
+        <p>Тег <code>&lt;img&gt;</code> вставляє зображення на сторінку. Він одиночний (не має закриваючого тегу).
+           Підтримувані формати: JPG, PNG, GIF, SVG, WebP.</p>
+        <table class="theory">
+          <tr><th>Атрибут</th><th>Призначення</th></tr>
+          <tr><td><code>src</code></td><td>шлях до файлу зображення (обов'язковий): відносний <code>img/hero.svg</code> або абсолютний URL</td></tr>
+          <tr><td><code>alt</code></td><td>альтернативний текст — показується, якщо зображення не завантажилось; читається скрінрідерами; важливий для SEO</td></tr>
+          <tr><td><code>title</code></td><td>спливаюча підказка при наведенні курсора</td></tr>
+          <tr><td><code>width</code>, <code>height</code></td><td>ширина та висота в пікселях</td></tr>
+          <tr><td><code>loading</code></td><td><code>lazy</code> — відкладене завантаження, <code>eager</code> — одразу</td></tr>
+          <tr><td><code>srcset</code>, <code>sizes</code></td><td>набір зображень різних розмірів для адаптивності</td></tr>
+          <tr><td><code>align</code>, <code>border</code>, <code>hspace</code>, <code>vspace</code></td><td>застарілі атрибути вирівнювання, рамки та відступів (замість них — CSS)</td></tr>
+        </table>
+        <p>Також використовуються теги <code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code> (зображення з підписом)
+           та <code>&lt;picture&gt;</code> + <code>&lt;source&gt;</code> (різні зображення для різних екранів).</p>
+      </section>
+
+      <section id="form">
+        <h2>HTML-код форми</h2>
+        <pre><code>&lt;form action=&quot;#&quot; method=&quot;post&quot; class=&quot;form&quot;&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Дані бронювання&lt;/legend&gt;
+
+    &lt;label for=&quot;name&quot;&gt;Ім&#x27;я:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; placeholder=&quot;Ваше ім&#x27;я&quot; required&gt;
+
+    &lt;label for=&quot;phone&quot;&gt;Телефон:&lt;/label&gt;
+    &lt;input type=&quot;tel&quot; id=&quot;phone&quot; name=&quot;phone&quot; placeholder=&quot;+380...&quot; pattern=&quot;\+380[0-9]{9}&quot; required&gt;
+
+    &lt;label for=&quot;email&quot;&gt;E-mail:&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;name@example.com&quot;&gt;
+
+    &lt;label for=&quot;restaurant&quot;&gt;Ресторан:&lt;/label&gt;
+    &lt;select id=&quot;restaurant&quot; name=&quot;restaurant&quot;&gt;
+      &lt;option value=&quot;oak&quot;&gt;Old Oak&lt;/option&gt;
+      &lt;option value=&quot;pasta&quot;&gt;Pasta Bella&lt;/option&gt;
+      &lt;option value=&quot;sushi&quot;&gt;Sushi Wave&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;label for=&quot;date&quot;&gt;Дата:&lt;/label&gt;
+    &lt;input type=&quot;date&quot; id=&quot;date&quot; name=&quot;date&quot; required&gt;
+
+    &lt;label for=&quot;time&quot;&gt;Час:&lt;/label&gt;
+    &lt;input type=&quot;time&quot; id=&quot;time&quot; name=&quot;time&quot; min=&quot;10:00&quot; max=&quot;22:00&quot; required&gt;
+
+    &lt;label for=&quot;guests&quot;&gt;Кількість гостей:&lt;/label&gt;
+    &lt;input type=&quot;number&quot; id=&quot;guests&quot; name=&quot;guests&quot; min=&quot;1&quot; max=&quot;12&quot; value=&quot;2&quot;&gt;
+
+    &lt;p&gt;Зона:&lt;/p&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;zone&quot; value=&quot;hall&quot; checked&gt; Зал&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;zone&quot; value=&quot;terrace&quot;&gt; Тераса&lt;/label&gt;
+
+    &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;reminder&quot; checked&gt; Надіслати SMS-нагадування&lt;/label&gt;
+
+    &lt;label for=&quot;comment&quot;&gt;Побажання:&lt;/label&gt;
+    &lt;textarea id=&quot;comment&quot; name=&quot;comment&quot; rows=&quot;3&quot; placeholder=&quot;Наприклад: столик біля вікна&quot;&gt;&lt;/textarea&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Забронювати&lt;/button&gt;
+    &lt;button type=&quot;reset&quot;&gt;Очистити&lt;/button&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+        <p><b>Скріншот:</b></p>
+        <img class="shot" src="img/form.png" alt="Скріншот форми бронювання">
+        <h3>Теорія: теги форм</h3>
+        <ul>
+          <li><code>&lt;form&gt;</code> — форма; атрибути <code>action</code> (куди надсилати), <code>method</code> (<code>get</code>/<code>post</code>);</li>
+          <li><code>&lt;fieldset&gt;</code> і <code>&lt;legend&gt;</code> — групування полів та підпис групи;</li>
+          <li><code>&lt;label&gt;</code> — підпис поля, атрибут <code>for</code> зв'язує його з <code>id</code> поля;</li>
+          <li><code>&lt;input&gt;</code> — поле вводу, тип задає <code>type</code>: <code>text</code>, <code>tel</code>, <code>email</code>, <code>date</code>, <code>time</code>, <code>number</code>, <code>radio</code>, <code>checkbox</code>;</li>
+          <li><code>&lt;select&gt;</code> + <code>&lt;option&gt;</code> — випадаючий список;</li>
+          <li><code>&lt;textarea&gt;</code> — багаторядкове поле;</li>
+          <li><code>&lt;button&gt;</code> — кнопка (<code>submit</code> — надіслати, <code>reset</code> — очистити);</li>
+          <li>атрибути перевірки: <code>required</code>, <code>pattern</code>, <code>min</code>, <code>max</code>, <code>placeholder</code>.</li>
+        </ul>
+      </section>
+
+      <section id="lists">
+        <h2>HTML-код списків</h2>
+        <pre><code>&lt;ol type=&quot;1&quot;&gt;
+  &lt;li&gt;Оберіть ресторан зі списку.&lt;/li&gt;
+  &lt;li&gt;Вкажіть дату, час і кількість гостей.&lt;/li&gt;
+  &lt;li&gt;Виберіть вільний столик на схемі залу.&lt;/li&gt;
+  &lt;li&gt;Підтвердіть бронювання — отримайте SMS із кодом.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;Переваги сервісу&lt;/h3&gt;
+&lt;ul type=&quot;disc&quot;&gt;
+  &lt;li&gt;Бронювання 24/7 без дзвінків&lt;/li&gt;
+  &lt;li&gt;Безкоштовне скасування за 2 години&lt;/li&gt;
+  &lt;li&gt;Нагадування про візит&lt;/li&gt;
+  &lt;li&gt;Відгуки та рейтинги закладів
+    &lt;ul type=&quot;circle&quot;&gt;
+      &lt;li&gt;оцінка кухні&lt;/li&gt;
+      &lt;li&gt;оцінка обслуговування&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Статуси бронювання&lt;/h3&gt;
+&lt;dl&gt;
+  &lt;dt&gt;Очікує&lt;/dt&gt;
+  &lt;dd&gt;заявку створено, ресторан ще не підтвердив&lt;/dd&gt;
+  &lt;dt&gt;Підтверджено&lt;/dt&gt;
+  &lt;dd&gt;столик закріплено за клієнтом&lt;/dd&gt;
+  &lt;dt&gt;Скасовано&lt;/dt&gt;
+  &lt;dd&gt;бронювання скасував клієнт або ресторан&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+        <p><b>Скріншот:</b></p>
+        <img class="shot" src="img/lists.png" alt="Скріншот списків">
+        <h3>Теорія: теги та атрибути списків</h3>
+        <table class="theory">
+          <tr><th>Тег</th><th>Призначення</th><th>Атрибути</th></tr>
+          <tr><td><code>&lt;ol&gt;</code></td><td>нумерований (впорядкований) список</td>
+              <td><code>type</code> = <code>1</code>, <code>A</code>, <code>a</code>, <code>I</code>, <code>i</code>; <code>start</code> — з якого номера; <code>reversed</code> — у зворотному порядку</td></tr>
+          <tr><td><code>&lt;ul&gt;</code></td><td>маркований (невпорядкований) список</td>
+              <td><code>type</code> = <code>disc</code>, <code>circle</code>, <code>square</code> (застарілий, краще CSS <code>list-style-type</code>)</td></tr>
+          <tr><td><code>&lt;li&gt;</code></td><td>елемент списку</td><td><code>value</code> — номер пункту в <code>&lt;ol&gt;</code></td></tr>
+          <tr><td><code>&lt;dl&gt;</code></td><td>список визначень</td><td>—</td></tr>
+          <tr><td><code>&lt;dt&gt;</code></td><td>термін</td><td>—</td></tr>
+          <tr><td><code>&lt;dd&gt;</code></td><td>визначення терміна</td><td>—</td></tr>
+        </table>
+        <p>Списки можна вкладати один в одного: всередину <code>&lt;li&gt;</code> вкладається новий <code>&lt;ul&gt;</code> або <code>&lt;ol&gt;</code>.</p>
+      </section>
+
+      <section id="mainpage">
+        <h2>Головна сторінка WEB-застосунку</h2>
+        <p>Жива сторінка: <a href="https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/" target="_blank">https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/</a></p>
+        <img class="shot" src="img/main-page.png" alt="Скріншот головної сторінки WEB-застосунку TableTime">
+      </section>
+
+      <section id="maincode">
+        <h2>Код головної сторінки WEB-застосунку</h2>
+        <p>Файл <code>index.html</code>
+           (<a href="https://github.com/oneshotsss/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/blob/main/index.html" target="_blank">переглянути на GitHub</a>):</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;TableTime — WEB-застосунок для бронювання столиків у ресторанах&quot;&gt;
+  &lt;meta name=&quot;author&quot; content=&quot;Іванюк Владислав, ІК-43&quot;&gt;
+  &lt;title&gt;TableTime — бронювання столиків&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- ===== Шапка сайту ===== --&gt;
+  &lt;header class=&quot;header&quot;&gt;
+    &lt;a href=&quot;index.html&quot; class=&quot;logo&quot;&gt;
+      &lt;img src=&quot;img/logo.svg&quot; alt=&quot;Логотип TableTime&quot; width=&quot;48&quot; height=&quot;48&quot;&gt;
+      &lt;span&gt;TableTime&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;nav&gt;
+      &lt;ul class=&quot;menu&quot;&gt;
+        &lt;li&gt;&lt;a href=&quot;#restaurants&quot;&gt;Ресторани&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#prices&quot;&gt;Тарифи&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#how&quot;&gt;Як забронювати&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#booking&quot;&gt;Бронювання&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;about.html&quot; target=&quot;_blank&quot; title=&quot;Опис предметної галузі та бізнес-логіки&quot;&gt;Про проєкт&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+
+    &lt;!-- ===== Головний банер ===== --&gt;
+    &lt;section class=&quot;hero&quot;&gt;
+      &lt;h1&gt;Забронюй столик за 1 хвилину&lt;/h1&gt;
+      &lt;p&gt;Обирай ресторан, дату й час — ми збережемо для тебе місце.&lt;/p&gt;
+      &lt;img src=&quot;img/hero.svg&quot; alt=&quot;Зал ресторану зі столиками&quot; title=&quot;TableTime — бронювання столиків онлайн&quot;
+           width=&quot;800&quot; height=&quot;420&quot;&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== Таблиця 1: ресторани ===== --&gt;
+    &lt;section id=&quot;restaurants&quot;&gt;
+      &lt;h2&gt;Популярні ресторани&lt;/h2&gt;
+      &lt;table border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot; class=&quot;table&quot;&gt;
+        &lt;caption&gt;Ресторани-партнери (Київ)&lt;/caption&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th&gt;№&lt;/th&gt;
+            &lt;th&gt;Назва&lt;/th&gt;
+            &lt;th&gt;Кухня&lt;/th&gt;
+            &lt;th&gt;Адреса&lt;/th&gt;
+            &lt;th&gt;Вільних столиків сьогодні&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;
+            &lt;td&gt;1&lt;/td&gt;
+            &lt;td&gt;Old Oak&lt;/td&gt;
+            &lt;td&gt;Українська&lt;/td&gt;
+            &lt;td&gt;вул. Хрещатик, 15&lt;/td&gt;
+            &lt;td align=&quot;center&quot;&gt;6&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td&gt;2&lt;/td&gt;
+            &lt;td&gt;Pasta Bella&lt;/td&gt;
+            &lt;td&gt;Італійська&lt;/td&gt;
+            &lt;td&gt;вул. Саксаганського, 40&lt;/td&gt;
+            &lt;td align=&quot;center&quot;&gt;3&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td&gt;3&lt;/td&gt;
+            &lt;td&gt;Sushi Wave&lt;/td&gt;
+            &lt;td&gt;Японська&lt;/td&gt;
+            &lt;td&gt;просп. Берестейський, 37&lt;/td&gt;
+            &lt;td align=&quot;center&quot;&gt;9&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+          &lt;tr&gt;
+            &lt;td colspan=&quot;4&quot; align=&quot;right&quot;&gt;&lt;b&gt;Усього вільних столиків:&lt;/b&gt;&lt;/td&gt;
+            &lt;td align=&quot;center&quot;&gt;&lt;b&gt;18&lt;/b&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tfoot&gt;
+      &lt;/table&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== Таблиця 2: тарифи (rowspan/colspan) ===== --&gt;
+    &lt;section id=&quot;prices&quot;&gt;
+      &lt;h2&gt;Тарифи для ресторанів&lt;/h2&gt;
+      &lt;table border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot; class=&quot;table&quot;&gt;
+        &lt;caption&gt;Умови підключення&lt;/caption&gt;
+        &lt;tr&gt;
+          &lt;th rowspan=&quot;2&quot;&gt;Тариф&lt;/th&gt;
+          &lt;th colspan=&quot;2&quot;&gt;Можливості&lt;/th&gt;
+          &lt;th rowspan=&quot;2&quot;&gt;Ціна, грн/міс&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Кількість столиків&lt;/th&gt;
+          &lt;th&gt;SMS-нагадування&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Старт&lt;/td&gt;
+          &lt;td&gt;до 10&lt;/td&gt;
+          &lt;td&gt;—&lt;/td&gt;
+          &lt;td&gt;0&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Бізнес&lt;/td&gt;
+          &lt;td&gt;до 50&lt;/td&gt;
+          &lt;td&gt;так&lt;/td&gt;
+          &lt;td&gt;499&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Преміум&lt;/td&gt;
+          &lt;td&gt;без обмежень&lt;/td&gt;
+          &lt;td&gt;так&lt;/td&gt;
+          &lt;td&gt;999&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== Списки ===== --&gt;
+    &lt;section id=&quot;how&quot;&gt;
+      &lt;h2&gt;Як забронювати столик&lt;/h2&gt;
+      &lt;ol type=&quot;1&quot;&gt;
+        &lt;li&gt;Оберіть ресторан зі списку.&lt;/li&gt;
+        &lt;li&gt;Вкажіть дату, час і кількість гостей.&lt;/li&gt;
+        &lt;li&gt;Виберіть вільний столик на схемі залу.&lt;/li&gt;
+        &lt;li&gt;Підтвердіть бронювання — отримайте SMS із кодом.&lt;/li&gt;
+      &lt;/ol&gt;
+
+      &lt;h3&gt;Переваги сервісу&lt;/h3&gt;
+      &lt;ul type=&quot;disc&quot;&gt;
+        &lt;li&gt;Бронювання 24/7 без дзвінків&lt;/li&gt;
+        &lt;li&gt;Безкоштовне скасування за 2 години&lt;/li&gt;
+        &lt;li&gt;Нагадування про візит&lt;/li&gt;
+        &lt;li&gt;Відгуки та рейтинги закладів
+          &lt;ul type=&quot;circle&quot;&gt;
+            &lt;li&gt;оцінка кухні&lt;/li&gt;
+            &lt;li&gt;оцінка обслуговування&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h3&gt;Статуси бронювання&lt;/h3&gt;
+      &lt;dl&gt;
+        &lt;dt&gt;Очікує&lt;/dt&gt;
+        &lt;dd&gt;заявку створено, ресторан ще не підтвердив&lt;/dd&gt;
+        &lt;dt&gt;Підтверджено&lt;/dt&gt;
+        &lt;dd&gt;столик закріплено за клієнтом&lt;/dd&gt;
+        &lt;dt&gt;Скасовано&lt;/dt&gt;
+        &lt;dd&gt;бронювання скасував клієнт або ресторан&lt;/dd&gt;
+      &lt;/dl&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== Форма ===== --&gt;
+    &lt;section id=&quot;booking&quot;&gt;
+      &lt;h2&gt;Форма бронювання&lt;/h2&gt;
+      &lt;form action=&quot;#&quot; method=&quot;post&quot; class=&quot;form&quot;&gt;
+        &lt;fieldset&gt;
+          &lt;legend&gt;Дані бронювання&lt;/legend&gt;
+
+          &lt;label for=&quot;name&quot;&gt;Ім&#x27;я:&lt;/label&gt;
+          &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; placeholder=&quot;Ваше ім&#x27;я&quot; required&gt;
+
+          &lt;label for=&quot;phone&quot;&gt;Телефон:&lt;/label&gt;
+          &lt;input type=&quot;tel&quot; id=&quot;phone&quot; name=&quot;phone&quot; placeholder=&quot;+380...&quot; pattern=&quot;\+380[0-9]{9}&quot; required&gt;
+
+          &lt;label for=&quot;email&quot;&gt;E-mail:&lt;/label&gt;
+          &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;name@example.com&quot;&gt;
+
+          &lt;label for=&quot;restaurant&quot;&gt;Ресторан:&lt;/label&gt;
+          &lt;select id=&quot;restaurant&quot; name=&quot;restaurant&quot;&gt;
+            &lt;option value=&quot;oak&quot;&gt;Old Oak&lt;/option&gt;
+            &lt;option value=&quot;pasta&quot;&gt;Pasta Bella&lt;/option&gt;
+            &lt;option value=&quot;sushi&quot;&gt;Sushi Wave&lt;/option&gt;
+          &lt;/select&gt;
+
+          &lt;label for=&quot;date&quot;&gt;Дата:&lt;/label&gt;
+          &lt;input type=&quot;date&quot; id=&quot;date&quot; name=&quot;date&quot; required&gt;
+
+          &lt;label for=&quot;time&quot;&gt;Час:&lt;/label&gt;
+          &lt;input type=&quot;time&quot; id=&quot;time&quot; name=&quot;time&quot; min=&quot;10:00&quot; max=&quot;22:00&quot; required&gt;
+
+          &lt;label for=&quot;guests&quot;&gt;Кількість гостей:&lt;/label&gt;
+          &lt;input type=&quot;number&quot; id=&quot;guests&quot; name=&quot;guests&quot; min=&quot;1&quot; max=&quot;12&quot; value=&quot;2&quot;&gt;
+
+          &lt;p&gt;Зона:&lt;/p&gt;
+          &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;zone&quot; value=&quot;hall&quot; checked&gt; Зал&lt;/label&gt;
+          &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;zone&quot; value=&quot;terrace&quot;&gt; Тераса&lt;/label&gt;
+
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;reminder&quot; checked&gt; Надіслати SMS-нагадування&lt;/label&gt;
+
+          &lt;label for=&quot;comment&quot;&gt;Побажання:&lt;/label&gt;
+          &lt;textarea id=&quot;comment&quot; name=&quot;comment&quot; rows=&quot;3&quot; placeholder=&quot;Наприклад: столик біля вікна&quot;&gt;&lt;/textarea&gt;
+
+          &lt;button type=&quot;submit&quot;&gt;Забронювати&lt;/button&gt;
+          &lt;button type=&quot;reset&quot;&gt;Очистити&lt;/button&gt;
+        &lt;/fieldset&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+
+  &lt;/main&gt;
+
+  &lt;!-- ===== Підвал ===== --&gt;
+  &lt;footer class=&quot;footer&quot;&gt;
+    &lt;h4&gt;TableTime &amp;copy; 2026&lt;/h4&gt;
+    &lt;p&gt;
+      &lt;a href=&quot;about.html&quot;&gt;Опис предметної галузі та бізнес-логіки&lt;/a&gt; |
+      &lt;a href=&quot;mailto:support@tabletime.ua&quot;&gt;support@tabletime.ua&lt;/a&gt; |
+      &lt;a href=&quot;tel:+380441234567&quot;&gt;+38 (044) 123-45-67&lt;/a&gt;
+    &lt;/p&gt;
+    &lt;p&gt;&lt;small&gt;Розробник: Іванюк Владислав, група ІК-43, ФІОТ&lt;/small&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </section>
+
+      <section id="conclusions">
+        <h2>Висновки</h2>
+        <p>У ході виконання лабораторної роботи №1 я обрав предметну галузь — бронювання столиків у ресторанах,
+           описав предметне середовище, бізнес-логіку у вигляді сценарію, функціональні та нефункціональні вимоги
+           до WEB-застосунку TableTime. Створив макет у Figma.</p>
+        <p>Встановив Git і GitHub Desktop, створив три репозиторії (WEB-застосунок, самостійні роботи, звітний документ),
+           налаштував GitHub Pages та отримав живі посилання на сторінки.</p>
+        <p>Розробив головну сторінку WEB-застосунку з використанням заголовків різних рівнів, зображень, таблиць
+           (у тому числі з об'єднанням комірок <code>colspan</code>/<code>rowspan</code>), нумерованих, маркованих
+           списків і списку визначень, форми з різними типами полів та посилань на сторінку з описом бізнес-логіки.
+           Створив звітний HTML-документ для всіх лабораторних робіт.</p>
+      </section>
+
+      <section id="questions">
+        <h2>Контрольні питання</h2>
+        <h3>1. Яка структура HTML-документу?</h3>
+        <p><code>&lt;!DOCTYPE html&gt;</code> — оголошення типу документа; <code>&lt;html&gt;</code> — кореневий елемент;
+           <code>&lt;head&gt;</code> — службова інформація (<code>meta</code>, <code>title</code>, підключення CSS);
+           <code>&lt;body&gt;</code> — видимий вміст. Семантично <code>body</code> поділяють на
+           <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code>, <code>footer</code>.</p>
+        <h3>2. Дати визначення тега</h3>
+        <p>Тег — це команда мови HTML у кутових дужках (<code>&lt;p&gt;</code>), яка вказує браузеру, як відобразити вміст.
+           Бувають парні (<code>&lt;p&gt;...&lt;/p&gt;</code>) та одиночні (<code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>).
+           Тег разом з вмістом утворює елемент; додаткові властивості задаються атрибутами (<code>ім'я="значення"</code>).</p>
+        <h3>3. Які теги використовуються при роботі з таблицями?</h3>
+        <p><code>table</code>, <code>caption</code>, <code>thead</code>, <code>tbody</code>, <code>tfoot</code>, <code>tr</code>, <code>th</code>, <code>td</code>, <code>colgroup</code>, <code>col</code>.</p>
+        <h3>4. Які теги використовуються при роботі з зображеннями?</h3>
+        <p><code>img</code>, а також <code>figure</code>, <code>figcaption</code>, <code>picture</code>, <code>source</code>, <code>map</code>/<code>area</code> (карти-зображення).</p>
+        <h3>5. Які теги використовуються при роботі зі списками?</h3>
+        <p><code>ol</code>, <code>ul</code>, <code>li</code>, <code>dl</code>, <code>dt</code>, <code>dd</code>.</p>
+        <h3>6. Перерахувати засоби опису таблиць в HTML</h3>
+        <p>Теги структури (<code>table</code>, <code>tr</code>, <code>th</code>, <code>td</code>), логічні групи
+           (<code>thead</code>, <code>tbody</code>, <code>tfoot</code>, <code>colgroup</code>, <code>col</code>),
+           підпис <code>caption</code>, атрибути об'єднання (<code>colspan</code>, <code>rowspan</code>),
+           атрибути оформлення (<code>border</code>, <code>cellpadding</code>, <code>cellspacing</code>, <code>width</code>,
+           <code>align</code>, <code>valign</code>, <code>bgcolor</code>) та CSS-властивості
+           (<code>border-collapse</code>, <code>border</code>, <code>padding</code>, <code>text-align</code>, <code>background</code>).</p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Іванюк Владислав, ІК-43, ФІОТ</p>
+  </footer>
+
+</body>
+</html>
