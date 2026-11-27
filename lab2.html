@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Іванюк Владислав, ІК-43">
+  <title>ЛР №2 — Звіти з лабораторних робіт — Іванюк Владислав, ІК-43</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header">
+    <div class="header__text">
+      <h1>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>З ДИСЦИПЛІНИ «WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. FRONTEND РОЗРОБКИ»</h1>
+      <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Іванюк Владислав</b></p>
+    </div>
+    <img class="photo" src="img/photo.svg" alt="Фото студента" width="120" height="150">
+  </header>
+
+  <!-- ===== Навігація по лабораторних ===== -->
+  <nav class="labs">
+    <a href="index.html" class="lab">Лабораторна робота №1</a>
+    <a href="lab2.html" class="lab active">Лабораторна робота №2</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №3</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №4</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №5</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №6</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №7</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №8</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №9</a>
+  </nav>
+
+  <div class="layout">
+    <!-- ===== Бокове меню ЛР №2 ===== -->
+    <aside class="side">
+      <a href="#topic" class="btn">Тема, мета ЛР №2. Місце розташування сайту, звіту</a>
+      <a href="#connect" class="btn">Способи підключення стилів</a>
+      <a href="#selectors" class="btn">СЕЛЕКТОРИ</a>
+      <a href="#sel-tag" class="btn sub">Селектори тегу</a>
+      <a href="#sel-class" class="btn sub">Селектори класу</a>
+      <a href="#sel-id" class="btn sub">Селектори ідентифікаторів</a>
+      <a href="#sel-other" class="btn sub">Інші селектори</a>
+      <a href="#css" class="btn">CSS: Шрифти Текст Таблиці Фон Контур Списки CSS Просунутий</a>
+      <a href="#resume" class="btn">Резюме</a>
+      <a href="#conclusions" class="btn">ВИСНОВКИ до ЛР №2</a>
+      <a href="#questions" class="btn">Контрольні питання</a>
+    </aside>
+
+    <main class="content">
+
+      <section id="topic">
+        <h2>Лабораторна робота №2</h2>
+        <h3>Тема</h3>
+        <p>Каскадні таблиці стилів. Селектори тегу, класу, ідентифікатора. Стильове оформлення текстових
+           елементів в HTML-документах.</p>
+        <h3>Мета</h3>
+        <p>Придбати практичні навички роботи з селекторами, ідентифікаторами, списками, різноманітними
+           властивостями кольору і фону, зовнішніми та внутрішніми відступами, плаваючими елементами,
+           оформленням текстових елементів.</p>
+        <h3>Місце розташування</h3>
+        <table class="links">
+          <tr><th>Що</th><th>Посилання</th></tr>
+          <tr><td>Репозиторій власного WEB-застосунку</td><td><a href="https://github.com/oneshotsss/IK-43_appWEB-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_appWEB-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка WEB-застосунку</td><td><a href="https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/" target="_blank">https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/</a></td></tr>
+          <tr><td>Репозиторій звітного HTML-документа</td><td><a href="https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка звітного HTML-документа</td><td><a href="https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/lab2.html" target="_blank">https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/lab2.html</a></td></tr>
+          <tr><td>Репозиторій резюме</td><td><a href="https://github.com/oneshotsss/IK-43_RESUME-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_RESUME-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка резюме</td><td><a href="https://oneshotsss.github.io/IK-43_RESUME-IvaniukVladyslav-FIOT-2026/" target="_blank">https://oneshotsss.github.io/IK-43_RESUME-IvaniukVladyslav-FIOT-2026/</a></td></tr>
+          <tr><td>Репозиторій самостійних робіт</td><td><a href="https://github.com/oneshotsss/IK-43_INDEPENDENT-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_INDEPENDENT-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка самостійних робіт</td><td><a href="https://oneshotsss.github.io/IK-43_INDEPENDENT-IvaniukVladyslav-FIOT-2026/" target="_blank">https://oneshotsss.github.io/IK-43_INDEPENDENT-IvaniukVladyslav-FIOT-2026/</a></td></tr>
+        </table>
+      </section>
+
+      <section id="connect">
+        <h2>Способи підключення стилів</h2>
+        <h3>1. Зовнішня таблиця стилів (використано у WEB-застосунку)</h3>
+        <p>Стилі винесено в окремий файл <code>style.css</code>, який підключається тегом <code>&lt;link&gt;</code> у <code>&lt;head&gt;</code>.
+           Так само підключено шрифти Google Fonts:</p>
+        <pre><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&amp;family=Playfair+Display:ital,wght@0,700;1,400&amp;display=swap" rel="stylesheet"&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+        <h3>2. Внутрішня таблиця стилів</h3>
+        <p>Стилі записуються в тезі <code>&lt;style&gt;</code> всередині <code>&lt;head&gt;</code> (так оформлено сторінку самостійних робіт):</p>
+        <pre><code>&lt;style&gt;
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 20px; line-height: 1.5; color: #222; }
+  header { text-align: center; border-bottom: 3px solid #1f4e79; margin-bottom: 20px; }
+  h2 { color: #1f4e79; border-left: 6px solid #1f4e79; padding-left: 10px; }
+  nav a { margin-right: 12px; }
+&lt;/style&gt;</code></pre>
+        <h3>3. Вбудовані (inline) стилі</h3>
+        <p>Атрибут <code>style</code> безпосередньо в тезі (використано у резюме для ширини шкали навичок):</p>
+        <pre><code>&lt;li&gt;HTML5 &lt;span class="bar"&gt;&lt;span style="width:85%"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;</code></pre>
+        <h3>4. Імпорт</h3>
+        <pre><code>@import url("fonts.css");   /* підключення іншого CSS-файлу всередині CSS */</code></pre>
+        <p><b>Пріоритет:</b> inline-стиль &gt; id &gt; клас / атрибут / псевдоклас &gt; тег; за однакової специфічності
+           перемагає правило, записане пізніше (каскад). <code>!important</code> перебиває все.</p>
+      </section>
+
+      <section id="selectors">
+        <h2>Селектори</h2>
+        <p>Селектор — це частина CSS-правила, яка визначає, до яких елементів застосовується оголошення.</p>
+        <table class="theory">
+          <tr><th>Селектор</th><th>Синтаксис</th><th>Приклад у WEB-застосунку</th></tr>
+          <tr><td>тегу</td><td><code>тег { }</code></td><td><code>body</code>, <code>h2</code>, <code>h3</code>, <code>a</code></td></tr>
+          <tr><td>класу</td><td><code>.клас { }</code></td><td><code>.header</code>, <code>.logo</code>, <code>.table</code>, <code>.hero</code></td></tr>
+          <tr><td>ідентифікатора</td><td><code>#id { }</code></td><td><code>#main-title</code>, <code>#booking</code></td></tr>
+          <tr><td>універсальний</td><td><code>* { }</code></td><td>скидання відступів, <code>box-sizing</code></td></tr>
+          <tr><td>дочірній</td><td><code>A &gt; B</code></td><td><code>.menu &gt; li &gt; a</code></td></tr>
+          <tr><td>сусідній</td><td><code>A + B</code></td><td><code>h2 + p</code></td></tr>
+          <tr><td>загальний сусідній</td><td><code>A ~ B</code></td><td><code>#how ol ~ h3</code></td></tr>
+          <tr><td>атрибута</td><td><code>[attr="val"]</code></td><td><code>input[type="text"]</code>, <code>a[href^="tel:"]</code></td></tr>
+          <tr><td>нащадка</td><td><code>A B</code></td><td><code>.form label</code></td></tr>
+        </table>
+        <p>Повний CSS-файл WEB-застосунку — у пункті «CSS: Шрифти Текст…».</p>
+      </section>
+
+      <section id="sel-tag">
+        <h2>Селектори тегу</h2>
+        <h3>CSS-код</h3>
+        <pre><code>/* ---------- 2. СЕЛЕКТОРИ ТЕГУ ---------- */
+body {
+  font-family: "Montserrat", Arial, Helvetica, sans-serif; /* шрифт */
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--dark);                                       /* колір тексту */
+  background-color: var(--cream);                           /* фон */
+}
+
+h1, h2, h3, h4 {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 6px solid var(--gold);
+}
+
+h3 {
+  font-size: 22px;
+  font-style: italic;
+  margin: 20px 0 8px;
+  color: var(--brown);
+}
+
+p { margin-bottom: 10px; }
+
+a {
+  color: var(--brown);
+  text-decoration: underline dotted;
+  transition: color .25s;
+}
+a:hover { color: #b5651d; }
+
+section { margin: 48px 0; }</code></pre>
+        <h3>HTML-код</h3>
+        <pre><code>&lt;section id="about" class="clearfix"&gt;
+  &lt;h2&gt;Про сервіс&lt;/h2&gt;
+  &lt;p&gt;TableTime допомагає знайти вільний столик у ресторанах Києва без дзвінків.&lt;/p&gt;
+  &lt;img src="img/logo.svg" alt="Логотип" class="float-img"&gt;
+  &lt;p&gt;Ми співпрацюємо з ресторанами різних кухонь: української, італійської, японської. Кожен заклад
+     щодня оновлює кількість вільних столиків, тож ви бачите актуальну інформацію. Обирайте ресторан,
+     зону (зал чи тераса), час — і бронюйте в кілька кліків. Нагадування прийде у SMS за 2 години до візиту,
+     а скасувати бронювання можна безкоштовно.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+        <h3>Результат у браузері</h3>
+        <img class="shot" src="img/lab2/tag.png" alt="Селектори тегу">
+        <p>Селектор <code>body</code> задає шрифт Montserrat, колір тексту та фон усієї сторінки (успадковується всіма елементами),
+           <code>h2</code> — шрифт Playfair Display і жовту ліву рамку, <code>p</code> — нижній відступ.</p>
+      </section>
+
+      <section id="sel-class">
+        <h2>Селектори класу</h2>
+        <h3>CSS-код</h3>
+        <pre><code>/* ---------- 3. СЕЛЕКТОРИ КЛАСУ ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  background: var(--dark);
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #fff 0%, var(--beige) 100%); /* градієнтний фон */
+}
+
+.hero img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.form legend { padding: 0 8px; font-weight: 700; color: var(--brown); }
+.form fieldset {
+  border: 2px solid var(--brown);
+  border-radius: var(--radius);
+  padding: 20px;
+  background: #fff;
+}
+
+.footer {
+  ...
+}</code></pre>
+        <h3>HTML-код (шапка з класами header, logo, menu)</h3>
+        <pre><code>&lt;header class="header"&gt;
+  &lt;a href="index.html" class="logo"&gt;
+    &lt;img src="img/logo.svg" alt="Логотип TableTime" width="48" height="48"&gt;
+    &lt;span&gt;TableTime&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;nav&gt;
+    &lt;ul class="menu"&gt;
+      &lt;li&gt;&lt;a href="#restaurants"&gt;Ресторани&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#prices"&gt;Тарифи&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#how"&gt;Як забронювати&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#booking"&gt;Бронювання&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="about.html" target="_blank" title="Опис предметної галузі та бізнес-логіки"&gt;Про проєкт&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+        <h3>Результат у браузері</h3>
+        <img class="shot" src="img/lab2/class_header.png" alt="Шапка">
+        <p>Клас <code>.table</code>:</p>
+        <img class="shot" src="img/lab2/class_table.png" alt="Таблиця з класом table">
+      </section>
+
+      <section id="sel-id">
+        <h2>Селектори ідентифікаторів</h2>
+        <h3>CSS-код</h3>
+        <pre><code>/* ---------- 4. СЕЛЕКТОРИ ІДЕНТИФІКАТОРА ---------- */
+#main-title {
+  font-size: 44px;
+  color: var(--brown);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0 var(--gold);          /* тінь тексту */
+  margin-bottom: 10px;
+}
+
+#booking {
+  padding: 24px;
+  background: var(--beige) url("img/logo.svg") no-repeat right 20px top 20px / 60px; /* фон з картинкою */
+  border-radius: var(--radius);
+}
+
+#restaurants caption {
+  font-size: 18px;
+  font-weight: 700;
+  padding: 10px;
+  color: var(--brown);
+}
+
+/* ---------- 5. ІНШІ СЕЛЕКТОРИ ---------- */</code></pre>
+        <h3>HTML-код</h3>
+        <pre><code>&lt;h1 id="main-title"&gt;Забронюй столик за 1 хвилину&lt;/h1&gt;
+
+&lt;section id="booking"&gt;
+  &lt;h2&gt;Форма бронювання&lt;/h2&gt;
+  &lt;form action="#" method="post" class="form"&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;Дані бронювання&lt;/legend&gt;
+    ...</code></pre>
+        <h3>Результат у браузері</h3>
+        <img class="shot" src="img/lab2/id_title.png" alt="#main-title">
+        <img class="shot" src="img/lab2/id_booking.png" alt="#booking">
+        <p>Ідентифікатор унікальний у межах сторінки, має найвищу специфічність серед селекторів (після inline-стилів)
+           і також використовується як якір для посилань (<code>href="#booking"</code>).</p>
+      </section>
+
+      <section id="sel-other">
+        <h2>Інші селектори</h2>
+        <h3>Універсальний селектор</h3>
+        <pre><code>/* ---------- 1. УНІВЕРСАЛЬНИЙ СЕЛЕКТОР ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}</code></pre>
+        <h3>Дочірній, сусідній, загальний сусідній, атрибута, нащадка</h3>
+        <pre><code>/* 5.1 дочірній селектор ( &gt; ) — лише прямі &lt;a&gt; в пунктах меню */
+.menu &gt; li &gt; a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.menu &gt; li &gt; a:hover {
+  color: var(--dark);
+  background: var(--gold);
+}
+
+/* 5.2 сусідній селектор ( + ) — абзац одразу після h2 */
+h2 + p {
+  font-size: 18px;
+  color: #5a4637;
+}
+
+/* 5.3 загальний сусідній селектор ( ~ ) — усі h3 після ol у розділі #how */
+#how ol ~ h3 {
+  border-bottom: 2px dashed var(--line);
+  padding-bottom: 4px;
+}
+
+/* 5.4 селектори атрибутів */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  outline: 2px solid transparent;            /* контур */
+  outline-offset: 2px;
+  transition: outline-color .2s, border-color .2s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid var(--gold);             /* контур при фокусі */
+  border-color: var(--brown);
+}
+input[required] { border-left: 4px solid #c0392b; }
+a[href^="mailto:"]::before { content: "✉ "; }
+a[href^="tel:"]::before { content: "☎ "; }
+a[target="_blank"]::after { content: " ↗"; font-size: .8em; }
+
+/* 5.5 селектор нащадка */
+.form label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: 600;
+}
+.form input[type="radio"],
+.form input[type="checkbox"] { margin-right: 6px; accent-color: var(--brown); }</code></pre>
+        <h3>Результат у браузері</h3>
+        <p><code>h2 + p</code> — перший абзац після заголовка більший і світліший; <code>#how ol ~ h3</code> — пунктирна лінія під
+           підзаголовками після нумерованого списку:</p>
+        <img class="shot" src="img/lab2/other_lists.png" alt="Сусідні селектори">
+        <p>Селектори атрибутів <code>input[type=...]</code>, <code>input[required]</code> (червона ліва смуга обов'язкових полів),
+           <code>:focus</code> з <code>outline</code>:</p>
+        <img class="shot" src="img/lab2/other_form.png" alt="Селектори атрибутів у формі">
+      </section>
+
+      <section id="css">
+        <h2>CSS: Шрифти, Текст, Таблиці, Фон, Контур, Списки, CSS Просунутий</h2>
+        <table class="theory">
+          <tr><th>Група</th><th>Властивості, які застосовано</th></tr>
+          <tr><td>Шрифти</td><td><code>font-family</code> (Google Fonts Montserrat, Playfair Display), <code>font-size</code>, <code>font-weight</code>, <code>font-style</code></td></tr>
+          <tr><td>Текст</td><td><code>color</code>, <code>text-transform</code>, <code>letter-spacing</code>, <code>line-height</code>, <code>text-align</code>, <code>text-decoration</code>, <code>text-shadow</code></td></tr>
+          <tr><td>Фон</td><td><code>background-color</code>, <code>linear-gradient()</code>, <code>background</code> з картинкою, <code>no-repeat</code>, позиція та розмір</td></tr>
+          <tr><td>Контур</td><td><code>outline</code>, <code>outline-offset</code> (при фокусі поля), <code>border</code>, <code>border-radius</code></td></tr>
+          <tr><td>Таблиці</td><td><code>border-collapse</code>, «зебра» <code>tr:nth-child(even)</code>, <code>:hover</code> рядка, <code>caption</code>, <code>tfoot</code></td></tr>
+          <tr><td>Списки</td><td><code>list-style-type</code> (square, circle), <code>::marker</code>, власні лічильники <code>counter-reset</code>/<code>counter-increment</code></td></tr>
+          <tr><td>Плаваючі елементи</td><td><code>float: right</code> зображення в блоці «Про сервіс», очищення <code>.clearfix::after { clear: both }</code></td></tr>
+          <tr><td>CSS Просунутий</td><td>CSS-змінні <code>:root { --gold }</code>, <code>var()</code>, псевдоелементи <code>::before/::after</code> з <code>content</code>, <code>transition</code>, <code>transform</code>, <code>box-shadow</code>, <code>accent-color</code></td></tr>
+        </table>
+        <h3>Таблиці (CSS)</h3>
+        <pre><code>/* ---------- CSS ДЛЯ ТАБЛИЦЬ ---------- */
+.table th,
+.table td {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.table th {
+  background: var(--brown);
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+.table tbody tr:nth-child(even) { background: var(--beige); }   /* "зебра" */
+.table tbody tr:hover { background: #ffe9b8; }
+.table tfoot td { font-weight: 700; background: #fff4dc; }
+.table td:last-child { text-align: center; }</code></pre>
+        <img class="shot" src="img/lab2/tables.png" alt="Таблиці">
+        <h3>Багаторівневі списки (CSS)</h3>
+        <pre><code>/* ---------- CSS ДЛЯ БАГАТОРІВНЕВИХ СПИСКІВ ---------- */
+#how ol {
+  list-style: none;
+  counter-reset: step;                 /* власний лічильник */
+}
+#how ol li {
+  counter-increment: step;
+  position: relative;
+  padding: 8px 0 8px 48px;
+}
+#how ol li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 4px;
+  width: 34px; height: 34px;
+  line-height: 34px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--gold);
+  font-weight: 700;
+}
+#how ul { list-style-type: square; padding-left: 28px; }
+#how ul li::marker { color: var(--brown); }
+#how ul ul { list-style-type: circle; color: #6d5a4b; font-size: 14px; }
+dl dt { font-weight: 700; color: var(--brown); }
+dl dd { margin: 0 0 8px 20px; font-style: italic; }</code></pre>
+        <h3>Повний CSS-файл WEB-застосунку</h3>
+        <pre><code>/* =========================================================
+   TableTime — стилі (ЛР №2: каскадні таблиці стилів)
+   ========================================================= */
+
+/* ---------- CSS-змінні (CSS просунутий) ---------- */
+:root {
+  --dark: #2b1d14;
+  --brown: #6b3e26;
+  --gold: #f6c66b;
+  --cream: #faf6f1;
+  --beige: #f3ebe2;
+  --line: #c9b49c;
+  --radius: 10px;
+  --shadow: 0 6px 18px rgba(43, 29, 20, .15);
+}
+
+/* ---------- 1. УНІВЕРСАЛЬНИЙ СЕЛЕКТОР ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- 2. СЕЛЕКТОРИ ТЕГУ ---------- */
+body {
+  font-family: "Montserrat", Arial, Helvetica, sans-serif; /* шрифт */
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--dark);                                       /* колір тексту */
+  background-color: var(--cream);                           /* фон */
+}
+
+h1, h2, h3, h4 {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 6px solid var(--gold);
+}
+
+h3 {
+  font-size: 22px;
+  font-style: italic;
+  margin: 20px 0 8px;
+  color: var(--brown);
+}
+
+p { margin-bottom: 10px; }
+
+a {
+  color: var(--brown);
+  text-decoration: underline dotted;
+  transition: color .25s;
+}
+a:hover { color: #b5651d; }
+
+section { margin: 48px 0; }
+
+/* ---------- 3. СЕЛЕКТОРИ КЛАСУ ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  background: var(--dark);
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #fff 0%, var(--beige) 100%); /* градієнтний фон */
+}
+
+.hero img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.form legend { padding: 0 8px; font-weight: 700; color: var(--brown); }
+.form fieldset {
+  border: 2px solid var(--brown);
+  border-radius: var(--radius);
+  padding: 20px;
+  background: #fff;
+}
+
+.footer {
+  text-align: center;
+  padding: 24px;
+  background: var(--dark);
+  color: #fff;
+}
+
+.doc {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #fff;
+}
+
+/* плаваючий елемент (float) */
+.float-img {
+  float: right;
+  width: 160px;
+  margin: 0 0 12px 20px;
+  border-radius: var(--radius);
+  shape-outside: margin-box;
+}
+.clearfix::after { content: ""; display: block; clear: both; }
+
+/* ---------- 4. СЕЛЕКТОРИ ІДЕНТИФІКАТОРА ---------- */
+#main-title {
+  font-size: 44px;
+  color: var(--brown);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0 var(--gold);          /* тінь тексту */
+  margin-bottom: 10px;
+}
+
+#booking {
+  padding: 24px;
+  background: var(--beige) url("img/logo.svg") no-repeat right 20px top 20px / 60px; /* фон з картинкою */
+  border-radius: var(--radius);
+}
+
+#restaurants caption {
+  font-size: 18px;
+  font-weight: 700;
+  padding: 10px;
+  color: var(--brown);
+}
+
+/* ---------- 5. ІНШІ СЕЛЕКТОРИ ---------- */
+
+/* 5.1 дочірній селектор ( &gt; ) — лише прямі &lt;a&gt; в пунктах меню */
+.menu &gt; li &gt; a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.menu &gt; li &gt; a:hover {
+  color: var(--dark);
+  background: var(--gold);
+}
+
+/* 5.2 сусідній селектор ( + ) — абзац одразу після h2 */
+h2 + p {
+  font-size: 18px;
+  color: #5a4637;
+}
+
+/* 5.3 загальний сусідній селектор ( ~ ) — усі h3 після ol у розділі #how */
+#how ol ~ h3 {
+  border-bottom: 2px dashed var(--line);
+  padding-bottom: 4px;
+}
+
+/* 5.4 селектори атрибутів */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  outline: 2px solid transparent;            /* контур */
+  outline-offset: 2px;
+  transition: outline-color .2s, border-color .2s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid var(--gold);             /* контур при фокусі */
+  border-color: var(--brown);
+}
+input[required] { border-left: 4px solid #c0392b; }
+a[href^="mailto:"]::before { content: "✉ "; }
+a[href^="tel:"]::before { content: "☎ "; }
+a[target="_blank"]::after { content: " ↗"; font-size: .8em; }
+
+/* 5.5 селектор нащадка */
+.form label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: 600;
+}
+.form input[type="radio"],
+.form input[type="checkbox"] { margin-right: 6px; accent-color: var(--brown); }
+
+/* ---------- CSS ДЛЯ ТАБЛИЦЬ ---------- */
+.table th,
+.table td {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.table th {
+  background: var(--brown);
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+.table tbody tr:nth-child(even) { background: var(--beige); }   /* "зебра" */
+.table tbody tr:hover { background: #ffe9b8; }
+.table tfoot td { font-weight: 700; background: #fff4dc; }
+.table td:last-child { text-align: center; }
+
+/* ---------- CSS ДЛЯ БАГАТОРІВНЕВИХ СПИСКІВ ---------- */
+#how ol {
+  list-style: none;
+  counter-reset: step;                 /* власний лічильник */
+}
+#how ol li {
+  counter-increment: step;
+  position: relative;
+  padding: 8px 0 8px 48px;
+}
+#how ol li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 4px;
+  width: 34px; height: 34px;
+  line-height: 34px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--gold);
+  font-weight: 700;
+}
+#how ul { list-style-type: square; padding-left: 28px; }
+#how ul li::marker { color: var(--brown); }
+#how ul ul { list-style-type: circle; color: #6d5a4b; font-size: 14px; }
+dl dt { font-weight: 700; color: var(--brown); }
+dl dd { margin: 0 0 8px 20px; font-style: italic; }
+
+/* ---------- Кнопки (псевдокласи, перехід) ---------- */
+.form button {
+  margin-top: 16px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--brown);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+.form button:hover { transform: translateY(-2px); background: #8a4f30; }
+.form button[type="reset"] { background: var(--line); color: var(--dark); }
+
+/* ---------- Підвал ---------- */
+.footer a { color: var(--gold); }
+.footer h4 { font-size: 20px; margin-bottom: 8px; }
+
+main { max-width: 960px; margin: 0 auto; padding: 0 20px; }</code></pre>
+        <h3>Головна сторінка після стильового оформлення</h3>
+        <img class="shot" src="img/lab2/main_full.png" alt="Головна сторінка">
+      </section>
+
+      <section id="resume">
+        <h2>Резюме</h2>
+        <p>Жива сторінка: <a href="https://oneshotsss.github.io/IK-43_RESUME-IvaniukVladyslav-FIOT-2026/" target="_blank">https://oneshotsss.github.io/IK-43_RESUME-IvaniukVladyslav-FIOT-2026/</a></p>
+        <p>Макет двоколонковий: ліва колонка — плаваючий блок <code>float: left</code> шириною 32%, права — зсунута на
+           <code>margin-left: 32%</code>; батьківський блок очищує float через <code>overflow: hidden</code>.</p>
+        <img class="shot" src="img/lab2/resume.png" alt="Резюме">
+        <h3>HTML-код</h3>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="author" content="Іванюк Владислав, ІК-43"&gt;
+  &lt;title&gt;Резюме — Іванюк Владислав&lt;/title&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&amp;family=Roboto+Slab:wght@700&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="resume"&gt;
+
+    &lt;!-- ===== Ліва колонка ===== --&gt;
+    &lt;aside class="sidebar"&gt;
+      &lt;img src="img/photo.svg" alt="Фото" class="avatar"&gt;
+      &lt;h1 id="name"&gt;Владислав&lt;br&gt;Іванюк&lt;/h1&gt;
+      &lt;p class="position"&gt;Junior Front-end Developer&lt;/p&gt;
+
+      &lt;h2 class="side-title"&gt;Контакти&lt;/h2&gt;
+      &lt;ul class="contacts"&gt;
+        &lt;li&gt;&lt;span class="icon"&gt;📍&lt;/span&gt; Київ, Україна&lt;/li&gt;
+        &lt;li&gt;&lt;span class="icon"&gt;✉&lt;/span&gt; &lt;a href="mailto:email@example.com"&gt;email@example.com&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span class="icon"&gt;☎&lt;/span&gt; +380 XX XXX XX XX&lt;/li&gt;
+        &lt;li&gt;&lt;span class="icon"&gt;⌂&lt;/span&gt; &lt;a href="https://github.com/oneshotsss" target="_blank"&gt;github.com/oneshotsss&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h2 class="side-title"&gt;Навички&lt;/h2&gt;
+      &lt;ul class="skills"&gt;
+        &lt;li&gt;HTML5 &lt;span class="bar"&gt;&lt;span style="width:85%"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;CSS3 / Flexbox &lt;span class="bar"&gt;&lt;span style="width:75%"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;JavaScript &lt;span class="bar"&gt;&lt;span style="width:60%"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;Git / GitHub &lt;span class="bar"&gt;&lt;span style="width:70%"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;Figma &lt;span class="bar"&gt;&lt;span style="width:55%"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h2 class="side-title"&gt;Мови&lt;/h2&gt;
+      &lt;ul class="langs"&gt;
+        &lt;li&gt;Українська — рідна&lt;/li&gt;
+        &lt;li&gt;Англійська — B1&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/aside&gt;
+
+    &lt;!-- ===== Права колонка ===== --&gt;
+    &lt;main class="main"&gt;
+      &lt;section class="block"&gt;
+        &lt;h2 class="title"&gt;Про мене&lt;/h2&gt;
+        &lt;p&gt;Студент 3 курсу ФІОТ, група ІК-43. Цікавлюся frontend-розробкою: верстаю адаптивні сторінки,
+           вивчаю JavaScript. Швидко навчаюся, люблю доводити проєкти до робочого стану.&lt;/p&gt;
+      &lt;/section&gt;
+
+      &lt;section class="block"&gt;
+        &lt;h2 class="title"&gt;Освіта&lt;/h2&gt;
+        &lt;div class="item"&gt;
+          &lt;div class="item__head"&gt;
+            &lt;h3&gt;КПІ ім. Ігоря Сікорського, ФІОТ&lt;/h3&gt;
+            &lt;span class="date"&gt;2023 — дотепер&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class="item__sub"&gt;Бакалавр, група ІК-43&lt;/p&gt;
+          &lt;p&gt;Основні дисципліни: WEB-орієнтовані технології, алгоритми та структури даних, бази даних, ООП.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class="block"&gt;
+        &lt;h2 class="title"&gt;Проєкти&lt;/h2&gt;
+        &lt;div class="item"&gt;
+          &lt;div class="item__head"&gt;
+            &lt;h3&gt;TableTime — бронювання столиків&lt;/h3&gt;
+            &lt;span class="date"&gt;2026&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class="item__sub"&gt;HTML, CSS, JavaScript, GitHub Pages&lt;/p&gt;
+          &lt;ul&gt;
+            &lt;li&gt;макет у Figma та верстка головної сторінки;&lt;/li&gt;
+            &lt;li&gt;таблиці ресторанів і тарифів, форма бронювання;&lt;/li&gt;
+            &lt;li&gt;стильове оформлення засобами CSS.&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div class="item"&gt;
+          &lt;div class="item__head"&gt;
+            &lt;h3&gt;Звітний HTML-документ&lt;/h3&gt;
+            &lt;span class="date"&gt;2026&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class="item__sub"&gt;HTML, CSS&lt;/p&gt;
+          &lt;p&gt;Сайт зі звітами з лабораторних робіт із боковим меню та навігацією між роботами.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class="block"&gt;
+        &lt;h2 class="title"&gt;Особисті якості&lt;/h2&gt;
+        &lt;p class="tags"&gt;
+          &lt;span&gt;відповідальність&lt;/span&gt;&lt;span&gt;уважність до деталей&lt;/span&gt;
+          &lt;span&gt;командна робота&lt;/span&gt;&lt;span&gt;самонавчання&lt;/span&gt;
+        &lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <h3>CSS-код</h3>
+        <pre><code>/* ===== Резюме: стилі ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #2d3436;
+  background: #dfe6e9;
+  padding: 30px 10px;
+}
+
+a { color: inherit; }
+
+.resume {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+  overflow: hidden;            /* очищення float */
+}
+
+/* ліва колонка — плаваючий блок */
+.sidebar {
+  float: left;
+  width: 32%;
+  min-height: 100%;
+  padding: 30px 24px;
+  background: #2d3e50;
+  color: #ecf0f1;
+}
+.main {
+  margin-left: 32%;
+  padding: 30px 36px;
+}
+
+.avatar {
+  display: block;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  border: 4px solid #f39c12;
+  object-fit: cover;
+  background: #fff;
+}
+
+#name {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: 28px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.position {
+  text-align: center;
+  color: #f39c12;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.side-title {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 22px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #f39c12;
+}
+
+.sidebar ul { list-style: none; }
+.sidebar li { margin-bottom: 8px; font-size: 14px; }
+.icon { display: inline-block; width: 20px; color: #f39c12; }
+
+.bar {
+  display: block;
+  height: 6px;
+  margin-top: 4px;
+  background: #4b6175;
+  border-radius: 3px;
+}
+.bar &gt; span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f39c12, #f1c40f);
+  border-radius: 3px;
+}
+
+.title {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: 20px;
+  color: #2d3e50;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-left: 10px;
+  border-left: 5px solid #f39c12;
+}
+.block { margin-bottom: 26px; }
+
+.item { margin-bottom: 16px; }
+.item__head { overflow: hidden; }
+.item__head h3 { float: left; font-size: 16px; }
+.date {
+  float: right;
+  font-size: 13px;
+  color: #fff;
+  background: #2d3e50;
+  padding: 1px 10px;
+  border-radius: 10px;
+}
+.item__sub { font-style: italic; color: #7f8c8d; margin-bottom: 4px; }
+.main ul { padding-left: 20px; }
+.main li::marker { color: #f39c12; }
+
+.tags span {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 4px 12px;
+  border: 1px solid #2d3e50;
+  border-radius: 14px;
+  font-size: 13px;
+  transition: background .2s, color .2s;
+}
+.tags span:hover { background: #2d3e50; color: #fff; }</code></pre>
+      </section>
+
+      <section id="conclusions">
+        <h2>Висновки до ЛР №2</h2>
+        <p>У ході лабораторної роботи №2 я вивчив способи підключення CSS (зовнішній файл, внутрішній <code>&lt;style&gt;</code>,
+           inline-стилі, <code>@import</code>) та застосував у власному WEB-застосунку TableTime селектори тегу, класу,
+           ідентифікатора, а також універсальний, дочірній, сусідні селектори, селектори атрибутів і нащадків.</p>
+        <p>Виконав стильове оформлення текстових елементів: підключив шрифти Google Fonts, налаштував колір і тінь тексту,
+           фон (колір, градієнт, зображення), контури полів форми при фокусі, «зебру» та підсвічування рядків таблиць,
+           маркери і власні лічильники багаторівневих списків, плаваючий елемент. З просунутого CSS використав
+           CSS-змінні, псевдоелементи та плавні переходи.</p>
+        <p>Створив і оформив резюме з двоколонковим макетом на плаваючих блоках, оновив звітний HTML-документ.
+           Зрозумів принципи каскадування (пріоритет правил за специфічністю і порядком) та спадкування
+           (наслідування властивостей тексту від батьківських елементів).</p>
+      </section>
+
+      <section id="questions">
+        <h2>Контрольні питання</h2>
+        <h3>1. Для чого використовуються каскадні таблиці стилів?</h3>
+        <p>CSS відокремлює зовнішній вигляд сторінки (кольори, шрифти, розміри, розташування) від її структури (HTML).
+           Одним файлом стилів можна оформити весь сайт, що спрощує підтримку та зменшує обсяг коду.</p>
+        <h3>2. Які методи визначення стилів HTML-документі ви знаєте?</h3>
+        <p>Зовнішні таблиці стилів (<code>&lt;link rel="stylesheet"&gt;</code>), внутрішні (<code>&lt;style&gt;</code> у <code>head</code>),
+           вбудовані (атрибут <code>style</code>) та імпорт (<code>@import</code>).</p>
+        <h3>3. У чому різниця між принципами каскадування і спадкування?</h3>
+        <p><b>Каскадування</b> — вибір, яке з кількох правил для одного елемента застосується (за важливістю <code>!important</code>,
+           специфічністю селектора та порядком запису). <b>Спадкування</b> — передача деяких властивостей (колір, шрифт,
+           <code>line-height</code>) від батьківського елемента до дочірніх, якщо для них не задано власних значень.</p>
+        <h3>4. Як в HTML-документі оформлюються селектори тегу і класу?</h3>
+        <p>Селектор тегу — ім'я тегу: <code>p { color: red; }</code>. Селектор класу — крапка й ім'я класу: <code>.menu { }</code>,
+           а в HTML елементу додається атрибут <code>class="menu"</code> (можна кілька класів через пробіл).</p>
+        <h3>5. Для чого використовується ідентифікатор?</h3>
+        <p>Для однозначного позначення одного унікального елемента на сторінці (<code>id="booking"</code>): стилізація через
+           <code>#booking</code>, якірні посилання <code>href="#booking"</code>, доступ із JavaScript (<code>getElementById</code>),
+           зв'язок <code>label for</code> з полем форми.</p>
+        <h3>6. Навести приклади оформлення текстових елементів</h3>
+        <pre><code>h1 { font: 700 44px "Playfair Display", serif; text-transform: uppercase; text-shadow: 2px 2px 0 #f6c66b; }
+p  { color: #5a4637; line-height: 1.6; text-align: justify; text-indent: 20px; }
+a  { text-decoration: underline dotted; }
+.note { font-style: italic; letter-spacing: 1px; word-spacing: 4px; }</code></pre>
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Іванюк Владислав, ІК-43, ФІОТ</p>
+  </footer>
+
+</body>
+</html>
