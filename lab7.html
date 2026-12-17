@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Іванюк Владислав, ІК-43">
+  <title>ЛР №7 — Звіти з лабораторних робіт — Іванюк Владислав, ІК-43</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header">
+    <div class="header__text">
+      <h1>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>З ДИСЦИПЛІНИ «WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. FRONTEND РОЗРОБКИ»</h1>
+      <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Іванюк Владислав</b></p>
+    </div>
+    <img class="photo" src="img/photo.svg" alt="Фото студента" width="120" height="150">
+  </header>
+
+  <!-- ===== Навігація по лабораторних ===== -->
+  <nav class="labs">
+    <a href="index.html" class="lab">Лабораторна робота №1</a>
+    <a href="lab2.html" class="lab">Лабораторна робота №2</a>
+    <a href="lab3.html" class="lab">Лабораторна робота №3</a>
+    <a href="lab4.html" class="lab">Лабораторна робота №4</a>
+    <a href="lab5.html" class="lab">Лабораторна робота №5</a>
+    <a href="lab6.html" class="lab">Лабораторна робота №6</a>
+    <a href="lab7.html" class="lab active">Лабораторна робота №7</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №8</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №9</a>
+  </nav>
+
+  <div class="layout">
+    <!-- ===== Бокове меню ЛР №7 ===== -->
+    <aside class="side">
+      <a href="#topic" class="btn">Тема, мета ЛР №7. Місце розташування</a>
+      <a href="#theory" class="btn">Короткі теоретичні відомості</a>
+      <a href="#t1" class="btn">ЗАВДАННЯ №1</a>
+      <a href="#cart" class="btn sub">1. Кошик з пагінацією</a>
+      <a href="#repo" class="btn sub">2–5. Репозиторій і структура</a>
+      <a href="#figma" class="btn sub">6. Макет у Figma</a>
+      <a href="#gallery" class="btn sub">7–10. Верстка і розмітка галереї</a>
+      <a href="#delegation" class="btn sub">11–13. Делегування, basicLightbox</a>
+      <a href="#t2" class="btn">ЗАВДАННЯ №2. Форма зворотного зв'язку</a>
+      <a href="#check" class="btn">Перевірка вимог</a>
+      <a href="#conclusions" class="btn">ВИСНОВКИ до ЛР №7</a>
+    </aside>
+
+    <main class="content">
+
+      <section id="topic">
+        <h2>Лабораторна робота №7</h2>
+        <h3>Тема</h3>
+        <p>WEB-сховище. Web Storage API. Модульність коду. Node.js. JSON. Асинхронність. Проміси. HTTP-запити. REST API.
+           AJAX. Крос-доменні запити. Пагінація. CRUD.</p>
+        <h3>Мета</h3>
+        <p>Придбати практичні навички створення модального вікна; повторити процес створення макету, зокрема макету
+           галереї довільних зображень; закріпити навички роботи з делегуванням подій.</p>
+        <h3>Місце розташування</h3>
+        <table class="links">
+          <tr><th>Що</th><th>Посилання</th></tr>
+          <tr><td>Репозиторій галереї (окремий, ЛР №7)</td><td><a href="https://github.com/oneshotsss/IK-43_GALLERY-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_GALLERY-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка галереї</td><td><a href="https://oneshotsss.github.io/IK-43_GALLERY-IvaniukVladyslav-FIOT-2026/" target="_blank">https://oneshotsss.github.io/IK-43_GALLERY-IvaniukVladyslav-FIOT-2026/</a></td></tr>
+          <tr><td>Жива сторінка форми зворотного зв'язку</td><td><a href="https://oneshotsss.github.io/IK-43_GALLERY-IvaniukVladyslav-FIOT-2026/2-form.html" target="_blank">https://oneshotsss.github.io/IK-43_GALLERY-IvaniukVladyslav-FIOT-2026/2-form.html</a></td></tr>
+          <tr><td>Репозиторій власного WEB-застосунку (кошик)</td><td><a href="https://github.com/oneshotsss/IK-43_appWEB-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_appWEB-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка власного WEB-застосунку</td><td><a href="https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/#menu" target="_blank">https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/#menu</a></td></tr>
+          <tr><td>Репозиторій звітного HTML-документа</td><td><a href="https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка звітного HTML-документа</td><td><a href="https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/lab7.html" target="_blank">https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/lab7.html</a></td></tr>
+        </table>
+      </section>
+
+      <section id="theory">
+        <h2>Короткі теоретичні відомості</h2>
+        <h3>Web Storage API та JSON</h3>
+        <p><code>localStorage</code> зберігає пари «ключ — рядок» без терміну дії (дані лишаються після закриття браузера),
+           <code>sessionStorage</code> — лише до закриття вкладки. Методи: <code>setItem(key, value)</code>,
+           <code>getItem(key)</code>, <code>removeItem(key)</code>, <code>clear()</code>. Сховище приймає тільки рядки, тому
+           об'єкти перетворюються в JSON: <code>JSON.stringify(obj)</code> перед записом і <code>JSON.parse(str)</code> після
+           читання (у <code>try…catch</code>, бо рядок може бути пошкодженим).</p>
+        <h3>Модульність коду</h3>
+        <p>Код розбивається на файли-модулі з окремою відповідальністю. У браузері — <code>&lt;script type="module"&gt;</code>
+           з <code>export</code> / <code>import</code>; у Node.js — ES-модулі або CommonJS (<code>require</code>,
+           <code>module.exports</code>). Пакети з npm можна підключати і через CDN (наприклад, <b>jsdelivr</b>).</p>
+        <h3>Асинхронність, проміси, HTTP-запити</h3>
+        <p>JavaScript однопотоковий: довгі операції (таймери, запити) виконуються асинхронно, а результат обробляється
+           через callback, <b>проміс</b> (<code>Promise</code> зі станами pending / fulfilled / rejected, методи
+           <code>then</code>, <code>catch</code>, <code>finally</code>) або <code>async/await</code>. HTTP-запити до REST API
+           виконуються функцією <code>fetch()</code> (AJAX — запит без перезавантаження сторінки); методи GET, POST, PUT/PATCH,
+           DELETE відповідають операціям <b>CRUD</b>. Запити на інший домен дозволяються сервером через заголовки <b>CORS</b>.
+           <b>Пагінація</b> — видача даних порціями (сторінками) замість усього списку одразу.</p>
+        <pre><code>fetch('https://jsonplaceholder.typicode.com/posts?_page=1&amp;_limit=5')
+  .then((response) =&gt; {
+    if (!response.ok) throw new Error(response.status);
+    return response.json();          // теж повертає проміс
+  })
+  .then((posts) =&gt; console.log(posts))
+  .catch((error) =&gt; console.log('Помилка:', error.message));</code></pre>
+      </section>
+
+      <section id="t1">
+        <h2>Завдання №1</h2>
+        <ol>
+          <li>У власному застосунку створити кошик. Виконати пагінацію на визначену кількість елементів.</li>
+          <li>Створити окремий репозиторій у GitHub.</li>
+          <li>Створити посилання на живу сторінку.</li>
+          <li>Склонувати репозиторій на свій комп'ютер.</li>
+          <li>Створити файл <code>index.html</code> і дві папки: CSS та JS; у CSS — <code>style.css</code>, у JS — <code>gallery.js</code>.</li>
+          <li>У Figma створити макет галереї довільних зображень.</li>
+          <li>Виконати верстку макету; додати контейнер галереї <code>&lt;ul class="gallery"&gt;</code>.</li>
+          <li>Додати в JS масив зображень <code>images</code> (<code>preview</code>, <code>original</code>, <code>description</code>).</li>
+          <li>Створити в JS розмітку елементів і додати її всередину <code>ul.gallery</code>.</li>
+          <li>Стилізувати галерею згідно з макетом.</li>
+          <li>Делегуванням на <code>ul.gallery</code> отримувати посилання на велике зображення та виводити його в консоль.</li>
+          <li>Підключити бібліотеку <b>basicLightbox</b> через CDN jsdelivr (мініфіковані JS і CSS).</li>
+          <li>При кліку на елемент галереї відкривати модальне вікно бібліотеки зі збільшеним зображенням.</li>
+        </ol>
+      </section>
+
+      <section id="cart">
+        <h2>1. Кошик з пагінацією у власному застосунку</h2>
+        <p>У застосунку <b>TableTime</b> додано розділ «Меню для передзамовлення»: 16 страв ресторанів-партнерів виводяться
+           посторінково — по <b>6 страв</b> на сторінку (3 сторінки). Кнопка «До кошика» додає страву, у шапці показується
+           кількість позицій. Кошик відкривається боковою панеллю: зміна кількості (−/+), видалення, загальна сума,
+           очищення та оформлення. Позиції кошика теж розбиті на сторінки — по <b>4</b>. Стан кошика зберігається в
+           <code>localStorage</code> під ключем <code>tabletime-cart</code>. Кліки обробляються делегуванням: один слухач на
+           список страв, один — на список кошика, по одному — на кожен блок пагінації.</p>
+        <h3>HTML (index.html)</h3>
+        <pre><code>&lt;button class="cart-btn" id="open-cart" type="button" aria-label="Кошик"&gt;🛒 &lt;span class="cart-btn__count" id="cart-count"&gt;0&lt;/span&gt;&lt;/button&gt;
+&lt;button class="login-btn" id="open-auth" type="button"&gt;👤 &lt;span id="user-box"&gt;Увійти&lt;/span&gt;&lt;/button&gt;
+
+&lt;!-- ===== 4. Тарифи (картки) ===== --&gt;
+&lt;!-- ===== ЛР №7: меню страв для передзамовлення + пагінація ===== --&gt;
+&lt;section id="menu" class="section"&gt;
+  &lt;div class="container"&gt;
+    &lt;h2&gt;Меню для передзамовлення&lt;/h2&gt;
+    &lt;p&gt;Оберіть страви заздалегідь — їх приготують до вашого приходу. Кошик зберігається у браузері.&lt;/p&gt;
+
+    &lt;ul class="dishes" id="dishes"&gt;&lt;/ul&gt;
+    &lt;nav class="pagination" id="dishes-pagination" aria-label="Сторінки меню"&gt;&lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ===== ЛР №7: кошик (бокова панель) ===== --&gt;
+&lt;div class="cart" id="cart" aria-hidden="true"&gt;
+  &lt;aside class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title"&gt;
+    &lt;div class="cart__head"&gt;
+      &lt;h2 class="cart__title" id="cart-title"&gt;Кошик&lt;/h2&gt;
+      &lt;button type="button" class="cart__close" data-cart-close aria-label="Закрити"&gt;&amp;times;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="cart__empty" id="cart-empty"&gt;Кошик порожній. Додайте страви з меню.&lt;/p&gt;
+    &lt;ul class="cart__list" id="cart-list"&gt;&lt;/ul&gt;
+    &lt;nav class="pagination pagination--small" id="cart-pagination" aria-label="Сторінки кошика"&gt;&lt;/nav&gt;
+    &lt;div class="cart__footer"&gt;
+      &lt;p class="cart__total"&gt;Разом: &lt;b id="cart-total"&gt;0 грн&lt;/b&gt;&lt;/p&gt;
+      &lt;div class="cart__actions"&gt;
+        &lt;button type="button" class="btn btn--ghost" id="cart-clear"&gt;Очистити&lt;/button&gt;
+        &lt;button type="button" class="btn" id="cart-order"&gt;Оформити&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p class="cart__status" id="cart-status" role="status"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/aside&gt;
+&lt;/div&gt;</code></pre>
+        <h3>JavaScript (js/cart.js)</h3>
+        <pre><code>// =====================================================================
+// ЛР №7, ЗАВДАННЯ №1, пункт 1. КОШИК + ПАГІНАЦІЯ
+// Меню страв для передзамовлення виводиться посторінково (6 страв),
+// обрані страви додаються в кошик. Кошик теж має пагінацію (4 позиції)
+// і зберігається в localStorage, тому не зникає після перезавантаження.
+// =====================================================================
+
+const DISHES_PER_PAGE = 6;
+const CART_PER_PAGE = 4;
+const CART_KEY = 'tabletime-cart';
+
+// Каталог страв ресторанів-партнерів
+const dishes = [
+  { id: 1, title: 'Борщ з пампушками', restaurant: 'Old Oak', emoji: '🍲', price: 165 },
+  { id: 2, title: 'Вареники з вишнею', restaurant: 'Old Oak', emoji: '🥟', price: 140 },
+  { id: 3, title: 'Деруни зі сметаною', restaurant: 'Old Oak', emoji: '🥔', price: 125 },
+  { id: 4, title: 'Узвар', restaurant: 'Old Oak', emoji: '🍹', price: 60 },
+  { id: 5, title: 'Паста карбонара', restaurant: 'Pasta Bella', emoji: '🍝', price: 245 },
+  { id: 6, title: 'Піца «Маргарита»', restaurant: 'Pasta Bella', emoji: '🍕', price: 220 },
+  { id: 7, title: 'Лазанья', restaurant: 'Pasta Bella', emoji: '🧀', price: 260 },
+  { id: 8, title: 'Тірамісу', restaurant: 'Pasta Bella', emoji: '🍰', price: 150 },
+  { id: 9, title: 'Філадельфія рол', restaurant: 'Sushi Wave', emoji: '🍣', price: 310 },
+  { id: 10, title: 'Рамен з куркою', restaurant: 'Sushi Wave', emoji: '🍜', price: 235 },
+  { id: 11, title: 'Місо-суп', restaurant: 'Sushi Wave', emoji: '🥣', price: 95 },
+  { id: 12, title: 'Моті', restaurant: 'Sushi Wave', emoji: '🍡', price: 110 },
+  { id: 13, title: 'Хачапурі по-аджарськи', restaurant: 'Mtsvane', emoji: '🫓', price: 210 },
+  { id: 14, title: 'Хінкалі (5 шт.)', restaurant: 'Mtsvane', emoji: '🥟', price: 175 },
+  { id: 15, title: 'Шашлик з телятини', restaurant: 'Mtsvane', emoji: '🍢', price: 320 },
+  { id: 16, title: 'Чурчхела', restaurant: 'Mtsvane', emoji: '🍬', price: 70 },
+];
+
+// ---------- стан ----------
+let cart = loadCart(); // [{ id, qty }]
+let menuPage = 1;
+let cartPage = 1;
+
+// ---------- елементи ----------
+const dishesList = document.getElementById('dishes');
+const dishesPagination = document.getElementById('dishes-pagination');
+const cartEl = document.getElementById('cart');
+const cartList = document.getElementById('cart-list');
+const cartPagination = document.getElementById('cart-pagination');
+const cartEmpty = document.getElementById('cart-empty');
+const cartTotal = document.getElementById('cart-total');
+const cartCount = document.getElementById('cart-count');
+const cartStatus = document.getElementById('cart-status');
+
+// ---------- localStorage ----------
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCart() {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+// ---------- пагінація (спільна для меню і кошика) ----------
+// повертає елементи потрібної сторінки
+function paginate(items, page, perPage) {
+  const start = (page - 1) * perPage;
+  return items.slice(start, start + perPage);
+}
+
+// малює кнопки «‹ 1 2 3 ›» у контейнері
+function renderPagination(container, totalItems, perPage, currentPage) {
+  const totalPages = Math.ceil(totalItems / perPage);
+  if (totalPages &lt;= 1) {
+    container.innerHTML = '';
+    return;
+  }
+
+  let buttons = `&lt;button class="page-btn" data-page="${currentPage - 1}"
+    ${currentPage === 1 ? 'disabled' : ''} aria-label="Попередня"&gt;‹&lt;/button&gt;`;
+
+  for (let i = 1; i &lt;= totalPages; i += 1) {
+    buttons += `&lt;button class="page-btn ${i === currentPage ? 'is-active' : ''}"
+      data-page="${i}"&gt;${i}&lt;/button&gt;`;
+  }
+
+  buttons += `&lt;button class="page-btn" data-page="${currentPage + 1}"
+    ${currentPage === totalPages ? 'disabled' : ''} aria-label="Наступна"&gt;›&lt;/button&gt;`;
+
+  container.innerHTML = buttons;
+}
+
+// ---------- меню ----------
+function renderMenu() {
+  const inCart = new Set(cart.map((item) =&gt; item.id));
+
+  dishesList.innerHTML = paginate(dishes, menuPage, DISHES_PER_PAGE)
+    .map(
+      (dish) =&gt; `
+      &lt;li class="dish" data-id="${dish.id}"&gt;
+        &lt;span class="dish__emoji"&gt;${dish.emoji}&lt;/span&gt;
+        &lt;div class="dish__info"&gt;
+          &lt;h3 class="dish__title"&gt;${dish.title}&lt;/h3&gt;
+          &lt;p class="dish__rest"&gt;${dish.restaurant}&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;span class="dish__price"&gt;${dish.price} грн&lt;/span&gt;
+        &lt;button type="button" class="dish__btn ${inCart.has(dish.id) ? 'is-added' : ''}" data-action="add"&gt;
+          ${inCart.has(dish.id) ? '✓ У кошику' : 'До кошика'}
+        &lt;/button&gt;
+      &lt;/li&gt;`
+    )
+    .join('');
+
+  renderPagination(dishesPagination, dishes.length, DISHES_PER_PAGE, menuPage);
+}
+
+// ---------- кошик ----------
+function addToCart(id) {
+  const item = cart.find((entry) =&gt; entry.id === id);
+  if (item) {
+    item.qty += 1;
+  } else {
+    cart.push({ id, qty: 1 });
+  }
+  saveCart();
+  renderAll();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find((entry) =&gt; entry.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty &lt;= 0) {
+    removeFromCart(id);
+    return;
+  }
+  saveCart();
+  renderAll();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter((entry) =&gt; entry.id !== id);
+  saveCart();
+  renderAll();
+}
+
+function getTotal() {
+  return cart.reduce((sum, { id, qty }) =&gt; sum + dishes.find((d) =&gt; d.id === id).price * qty, 0);
+}
+
+function renderCart() {
+  // якщо після видалення поточна сторінка стала порожньою — повертаємось назад
+  const totalPages = Math.max(1, Math.ceil(cart.length / CART_PER_PAGE));
+  if (cartPage &gt; totalPages) cartPage = totalPages;
+
+  cartList.innerHTML = paginate(cart, cartPage, CART_PER_PAGE)
+    .map(({ id, qty }) =&gt; {
+      const dish = dishes.find((d) =&gt; d.id === id);
+      return `
+        &lt;li class="cart-item" data-id="${id}"&gt;
+          &lt;span class="cart-item__emoji"&gt;${dish.emoji}&lt;/span&gt;
+          &lt;div class="cart-item__info"&gt;
+            &lt;p class="cart-item__title"&gt;${dish.title}&lt;/p&gt;
+            &lt;p class="cart-item__price"&gt;${dish.price} грн × ${qty} = &lt;b&gt;${dish.price * qty} грн&lt;/b&gt;&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class="cart-item__qty"&gt;
+            &lt;button type="button" data-action="dec" aria-label="Менше"&gt;−&lt;/button&gt;
+            &lt;span&gt;${qty}&lt;/span&gt;
+            &lt;button type="button" data-action="inc" aria-label="Більше"&gt;+&lt;/button&gt;
+          &lt;/div&gt;
+          &lt;button type="button" class="cart-item__remove" data-action="remove" aria-label="Видалити"&gt;🗑&lt;/button&gt;
+        &lt;/li&gt;`;
+    })
+    .join('');
+
+  renderPagination(cartPagination, cart.length, CART_PER_PAGE, cartPage);
+
+  cartEmpty.hidden = cart.length &gt; 0;
+  cartTotal.textContent = `${getTotal()} грн`;
+  cartCount.textContent = cart.reduce((sum, { qty }) =&gt; sum + qty, 0);
+}
+
+function renderAll() {
+  renderMenu();
+  renderCart();
+}
+
+// ---------- відкриття / закриття кошика ----------
+function openCart() {
+  cartStatus.textContent = '';
+  cartEl.classList.add('is-open');
+  cartEl.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('no-scroll');
+}
+
+function closeCart() {
+  cartEl.classList.remove('is-open');
+  cartEl.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('no-scroll');
+}
+
+// ---------- обробники (делегування) ----------
+// «До кошика» — один слухач на весь список страв
+dishesList.addEventListener('click', (event) =&gt; {
+  const btn = event.target.closest('[data-action="add"]');
+  if (!btn) return;
+  addToCart(Number(btn.closest('.dish').dataset.id));
+});
+
+// кнопки сторінок меню
+dishesPagination.addEventListener('click', (event) =&gt; {
+  const btn = event.target.closest('.page-btn');
+  if (!btn || btn.disabled) return;
+  menuPage = Number(btn.dataset.page);
+  renderMenu();
+  document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+});
+
+// −, +, видалити — один слухач на список кошика
+cartList.addEventListener('click', (event) =&gt; {
+  const btn = event.target.closest('[data-action]');
+  if (!btn) return;
+  const id = Number(btn.closest('.cart-item').dataset.id);
+  const { action } = btn.dataset;
+
+  if (action === 'inc') changeQty(id, 1);
+  if (action === 'dec') changeQty(id, -1);
+  if (action === 'remove') removeFromCart(id);
+});
+
+// кнопки сторінок кошика
+cartPagination.addEventListener('click', (event) =&gt; {
+  const btn = event.target.closest('.page-btn');
+  if (!btn || btn.disabled) return;
+  cartPage = Number(btn.dataset.page);
+  renderCart();
+});
+
+document.getElementById('open-cart').addEventListener('click', openCart);
+
+cartEl.addEventListener('click', (event) =&gt; {
+  if (event.target === cartEl || event.target.closest('[data-cart-close]')) closeCart();
+});
+
+window.addEventListener('keydown', (event) =&gt; {
+  if (event.code === 'Escape' &amp;&amp; cartEl.classList.contains('is-open')) closeCart();
+});
+
+document.getElementById('cart-clear').addEventListener('click', () =&gt; {
+  cart = [];
+  saveCart();
+  renderAll();
+});
+
+document.getElementById('cart-order').addEventListener('click', () =&gt; {
+  if (cart.length === 0) {
+    cartStatus.textContent = 'Спочатку додайте страви до кошика';
+    cartStatus.className = 'cart__status cart__status--error';
+    return;
+  }
+  const total = getTotal();
+  cart = [];
+  saveCart();
+  renderAll();
+  cartStatus.textContent = `Передзамовлення на ${total} грн прийнято! Страви будуть готові до вашого приходу.`;
+  cartStatus.className = 'cart__status cart__status--ok';
+});
+
+renderAll();</code></pre>
+        <h3>CSS (css/style.css) — пагінація</h3>
+        <pre><code>/* пагінація */
+.pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; }
+.page-btn {
+  min-width: 2.4rem;
+  height: 2.4rem;
+  padding: 0 .6rem;
+  border: 2px solid var(--line);
+  border-radius: .5rem;
+  background: #fff;
+  color: var(--dark);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.page-btn:hover:not(:disabled) { border-color: var(--brown); }
+.page-btn.is-active { background: var(--brown); border-color: var(--brown); color: #fff; }
+.page-btn:disabled { opacity: .4; cursor: default; }
+.pagination--small { margin-top: .8rem; }
+.pagination--small .page-btn { min-width: 2rem; height: 2rem; font-size: .85rem; }</code></pre>
+        <h3>Результат</h3>
+        <p>Сторінка 1 меню; дві страви додано до кошика (лічильник у шапці — 3 порції):</p>
+        <img class="shot" src="img/lab7/c_menu1.png" alt="Меню, сторінка 1">
+        <p>Сторінка 3 меню (остання, кнопка «›» неактивна):</p>
+        <img class="shot" src="img/lab7/c_menu3.png" alt="Меню, сторінка 3">
+        <p>Кошик, сторінка 1 з 2 (по 4 позиції), разом 1800 грн:</p>
+        <img class="shot" src="img/lab7/c_cart1.png" alt="Кошик, сторінка 1">
+        <p>Кошик, сторінка 2:</p>
+        <img class="shot" src="img/lab7/c_cart2.png" alt="Кошик, сторінка 2">
+        <p>Після натискання «Оформити»:</p>
+        <img class="shot" src="img/lab7/c_order.png" alt="Оформлення передзамовлення">
+      </section>
+
+      <section id="repo">
+        <h2>2–5. Репозиторій, жива сторінка, структура</h2>
+        <p>Створено окремий репозиторій <b>IK-43_GALLERY-IvaniukVladyslav-FIOT-2026</b>, склоновано його на комп'ютер і
+           ввімкнено GitHub Pages (Settings → Pages → Branch <code>main</code>, <code>/root</code>).</p>
+        <pre><code>git clone https://github.com/oneshotsss/IK-43_GALLERY-IvaniukVladyslav-FIOT-2026.git
+cd IK-43_GALLERY-IvaniukVladyslav-FIOT-2026</code></pre>
+        <h3>Структура проєкту</h3>
+        <pre><code>IK-43_GALLERY-IvaniukVladyslav-FIOT-2026/
+├── index.html      — галерея (Завдання №1)
+├── 2-form.html     — форма зворотного зв'язку (Завдання №2)
+├── css/
+│   └── style.css   — стилі галереї та форми
+└── js/
+    ├── gallery.js  — масив images, розмітка, делегування, basicLightbox
+    └── 2-form.js   — форма + localStorage</code></pre>
+      </section>
+
+      <section id="figma">
+        <h2>6. Макет галереї у Figma</h2>
+        <p>За зразком викладача у Figma створено макет: шапка з логотипом і навігацією (Галерея / Зворотний зв'язок),
+           заголовок, сітка 3 × 3 карток зображень (ширина контейнера 1110 px, відступи між картками 24 px, радіус
+           заокруглення 8 px, тінь) і форма зворотного зв'язку (поля Email і Message, кнопка Submit кольору
+           <code>#4E75FF</code>). Макет показується викладачу у Figma.</p>
+      </section>
+
+      <section id="gallery">
+        <h2>7–10. Верстка, масив зображень і розмітка галереї</h2>
+        <h3>HTML (index.html)</h3>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="author" content="Іванюк Владислав, ІК-43"&gt;
+  &lt;title&gt;Галерея зображень — Іванюк Владислав, ІК-43&lt;/title&gt;
+  &lt;!-- бібліотека basicLightbox (CDN jsdelivr, мініфіковані файли) --&gt;
+  &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.css"&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="header"&gt;
+    &lt;div class="container header__inner"&gt;
+      &lt;a href="index.html" class="logo"&gt;Photo&lt;span&gt;Gallery&lt;/span&gt;&lt;/a&gt;
+      &lt;nav class="nav"&gt;
+        &lt;a href="index.html" class="nav__link nav__link--active"&gt;Галерея&lt;/a&gt;
+        &lt;a href="2-form.html" class="nav__link"&gt;Зворотний зв'язок&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main class="container"&gt;
+    &lt;h1 class="title"&gt;Галерея зображень&lt;/h1&gt;
+    &lt;p class="subtitle"&gt;Натисніть на фото, щоб відкрити велику версію.&lt;/p&gt;
+
+    &lt;!-- контейнер галереї: розмітка елементів створюється в js/gallery.js --&gt;
+    &lt;ul class="gallery"&gt;&lt;/ul&gt;
+  &lt;/main&gt;
+
+  &lt;footer class="footer"&gt;© 2026 Іванюк Владислав, ІК-43, ФІОТ · ЛР №7&lt;/footer&gt;
+
+  &lt;script src="https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.js"&gt;&lt;/script&gt;
+  &lt;script src="js/gallery.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <h3>Масив зображень і створення розмітки (js/gallery.js)</h3>
+        <pre><code>// =====================================================================
+// ЛР №7, ЗАВДАННЯ №1. Галерея зображень
+// Розмітка галереї створюється динамічно з масиву images,
+// клік обробляється делегуванням на ul.gallery,
+// велике зображення відкривається в модальному вікні basicLightbox.
+// =====================================================================
+
+// preview — маленька версія для картки галереї
+// original — велика версія для модального вікна
+// description — опис: alt малого зображення та підпис у модалці
+const images = [
+  {
+    preview: 'https://picsum.photos/id/15/360/240',
+    original: 'https://picsum.photos/id/15/1280/853',
+    description: 'Гірський водоспад серед скель',
+  },
+  {
+    preview: 'https://picsum.photos/id/16/360/240',
+    original: 'https://picsum.photos/id/16/1280/853',
+    description: 'Морське узбережжя з камінням',
+  },
+  {
+    preview: 'https://picsum.photos/id/17/360/240',
+    original: 'https://picsum.photos/id/17/1280/853',
+    description: 'Стежка через лісову галявину',
+  },
+  {
+    preview: 'https://picsum.photos/id/29/360/240',
+    original: 'https://picsum.photos/id/29/1280/853',
+    description: 'Засніжені гірські вершини',
+  },
+  {
+    preview: 'https://picsum.photos/id/49/360/240',
+    original: 'https://picsum.photos/id/49/1280/853',
+    description: 'Білі будиночки на узбережжі Санторіні',
+  },
+  {
+    preview: 'https://picsum.photos/id/82/360/240',
+    original: 'https://picsum.photos/id/82/1280/853',
+    description: 'Квітуча гілка сакури',
+  },
+  {
+    preview: 'https://picsum.photos/id/110/360/240',
+    original: 'https://picsum.photos/id/110/1280/853',
+    description: 'Захід сонця над полем',
+  },
+  {
+    preview: 'https://picsum.photos/id/142/360/240',
+    original: 'https://picsum.photos/id/142/1280/853',
+    description: 'Старовинний замок в кінці алеї',
+  },
+  {
+    preview: 'https://picsum.photos/id/164/360/240',
+    original: 'https://picsum.photos/id/164/1280/853',
+    description: 'Канал з човнами в старому місті',
+  },
+];
+
+const gallery = document.querySelector('.gallery');
+
+// 1. Створення розмітки одного елемента галереї
+function createGalleryItem({ preview, original, description }) {
+  return `
+    &lt;li class="gallery-item"&gt;
+      &lt;a class="gallery-link" href="${original}"&gt;
+        &lt;img
+          class="gallery-image"
+          src="${preview}"
+          data-source="${original}"
+          alt="${description}"
+        /&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;`;
+}
+
+// 2. Уся розмітка додається в ul.gallery за одну операцію
+gallery.insertAdjacentHTML('beforeend', images.map(createGalleryItem).join(''));</code></pre>
+        <h3>Стилі галереї (css/style.css)</h3>
+        <pre><code>/* ---------- галерея: 3 колонки, відступ 24px ---------- */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  list-style: none;
+}
+.gallery-item {
+  flex-basis: calc((100% - 48px) / 3);
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 6px rgba(46, 47, 66, .08), 0 2px 1px rgba(46, 47, 66, .16);
+}
+.gallery-link { display: block; }
+.gallery-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+}
+.gallery-item:hover .gallery-image { transform: scale(1.04); }</code></pre>
+        <h3>Результат</h3>
+        <img class="shot" src="img/lab7/gallery.png" alt="Галерея зображень">
+      </section>
+
+      <section id="delegation">
+        <h2>11–13. Делегування та модальне вікно basicLightbox</h2>
+        <p>Слухач <code>click</code> повішено один раз на <code>ul.gallery</code>. Якщо клік був не по <code>&lt;img&gt;</code>
+           (між елементами), функція завершується. Посилання на велике зображення береться з <code>data-source</code>,
+           виводиться в консоль і передається в <code>basicLightbox.create()</code>. <code>preventDefault()</code> не дає
+           посиланню відкрити картинку в новій вкладці. Модалка закривається кліком по фону або клавішею Escape.</p>
+        <h3>Підключення бібліотеки (CDN jsdelivr, .min-файли)</h3>
+        <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.css"&gt;
+…
+&lt;script src="https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.js"&gt;&lt;/script&gt;
+&lt;script src="js/gallery.js"&gt;&lt;/script&gt;</code></pre>
+        <h3>JavaScript (js/gallery.js)</h3>
+        <pre><code>// 3. Делегування: один слухач на ul.gallery
+gallery.addEventListener('click', onGalleryClick);
+
+function onGalleryClick(event) {
+  event.preventDefault(); // посилання не відкриває картинку в новій вкладці
+
+  // клік між елементами галереї (не по зображенню) — нічого не робимо
+  if (event.target.nodeName !== 'IMG') return;
+
+  const largeImageURL = event.target.dataset.source;
+  console.log(largeImageURL);
+
+  openModal(largeImageURL, event.target.alt);
+}
+
+// 4. Модальне вікно бібліотеки basicLightbox
+function openModal(src, alt) {
+  const instance = basicLightbox.create(
+    `&lt;figure class="modal"&gt;
+       &lt;img class="modal__img" src="${src}" alt="${alt}" width="1280" height="853"&gt;
+       &lt;figcaption class="modal__caption"&gt;${alt}&lt;/figcaption&gt;
+     &lt;/figure&gt;`,
+    {
+      // закриття клавішею Escape: слухач додається лише поки модалка відкрита
+      onShow: () =&gt; window.addEventListener('keydown', onEscPress),
+      onClose: () =&gt; window.removeEventListener('keydown', onEscPress),
+    }
+  );
+
+  function onEscPress(event) {
+    if (event.code === 'Escape') instance.close();
+  }
+
+  instance.show();
+}</code></pre>
+        <h3>Результат</h3>
+        <p>Клік по зображенню «Білі будиночки на узбережжі Санторіні» — відкрито модальне вікно з великою версією і підписом;
+           у консолі — посилання <code>https://picsum.photos/id/49/1280/853</code>:</p>
+        <img class="shot" src="img/lab7/gallery_modal.png" alt="Модальне вікно basicLightbox">
+      </section>
+
+      <section id="t2">
+        <h2>Завдання №2. Форма зворотного зв'язку</h2>
+        <p>Файли <code>2-form.html</code> і <code>js/2-form.js</code>. Поза функціями оголошено об'єкт
+           <code>formData = { email: "", message: "" }</code>. Подія <code>input</code> відстежується делегуванням на всій
+           формі: значення (без пробілів по краях) записуються у <code>formData</code> і в <code>localStorage</code> під ключем
+           <code>"feedback-form-state"</code>. При завантаженні дані відновлюються зі сховища. При сабміті перевіряється, що
+           обидва поля заповнені; інакше — <code>alert("Fill please all fields")</code>. Якщо все заповнено — об'єкт
+           виводиться в консоль, а сховище, <code>formData</code> і поля форми очищаються.</p>
+        <h3>HTML (2-form.html)</h3>
+        <pre><code>&lt;form class="feedback-form" autocomplete="off"&gt;
+  &lt;label&gt;
+    Email
+    &lt;input type="email" name="email" autofocus /&gt;
+  &lt;/label&gt;
+  &lt;label&gt;
+    Message
+    &lt;textarea name="message" rows="8"&gt;&lt;/textarea&gt;
+  &lt;/label&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        <h3>JavaScript (js/2-form.js)</h3>
+        <pre><code>// =====================================================================
+// ЛР №7, ЗАВДАННЯ №2. Форма зворотного зв'язку
+// Значення полів зберігаються в localStorage під час введення
+// і відновлюються після перезавантаження сторінки.
+// =====================================================================
+
+const STORAGE_KEY = 'feedback-form-state';
+
+// об'єкт з даними форми — оголошено поза функціями
+let formData = { email: '', message: '' };
+
+const form = document.querySelector('.feedback-form');
+
+// 1. При завантаженні сторінки — відновити дані зі сховища
+populateForm();
+
+function populateForm() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (!saved) return; // даних немає — поля лишаються порожніми
+
+  try {
+    const parsed = JSON.parse(saved);
+    // ?? '' — щоб у полях ніколи не з'являлося undefined
+    formData = {
+      email: parsed.email ?? '',
+      message: parsed.message ?? '',
+    };
+  } catch (error) {
+    console.log('Не вдалося прочитати дані зі сховища:', error.message);
+    return;
+  }
+
+  form.elements.email.value = formData.email;
+  form.elements.message.value = formData.message;
+}
+
+// 2. Делегування: одна подія input на всій формі замість слухачів на кожному полі
+form.addEventListener('input', (event) =&gt; {
+  const { name, value } = event.target;
+  if (!(name in formData)) return;
+
+  formData[name] = value.trim(); // без пробілів по краях
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+});
+
+// 3. Відправлення форми
+form.addEventListener('submit', (event) =&gt; {
+  event.preventDefault();
+
+  if (formData.email === '' || formData.message === '') {
+    alert('Fill please all fields');
+    return;
+  }
+
+  console.log(formData);
+
+  // очищаємо сховище, об'єкт formData і поля форми
+  localStorage.removeItem(STORAGE_KEY);
+  formData = { email: '', message: '' };
+  form.reset();
+});</code></pre>
+        <h3>CSS (css/style.css)</h3>
+        <pre><code>   ЛР №7 — галерея зображень і форма зворотного зв'язку
+   Іванюк Владислав, ІК-43
+   ========================================================== */
+:root {
+  --text: #2e2f42;
+  --muted: #8e8f99;
+  --accent: #4e75ff;
+  --accent-hover: #6c8cff;
+  --border: #808080;
+  --bg: #ffffff;
+  --radius: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+.container {
+  width: 100%;
+  max-width: 1158px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- шапка ---------- */
+.header {
+  border-bottom: 1px solid #e4e5ee;
+  box-shadow: 0 2px 1px rgba(46, 47, 66, .08);
+}
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 72px;
+}
+.logo { font-size: 20px; font-weight: 800; letter-spacing: .02em; }
+.logo span { color: var(--accent); }
+.nav { display: flex; gap: 32px; }
+.nav__link { position: relative; padding: 24px 0; font-weight: 500; transition: color .25s; }
+.nav__link:hover, .nav__link--active { color: var(--accent); }
+.nav__link--active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+main { flex: 1; padding-top: 40px; padding-bottom: 48px; }
+.title { font-size: 32px; letter-spacing: .02em; }
+.subtitle { margin: 4px 0 32px; color: var(--muted); }
+
+/* ---------- галерея: 3 колонки, відступ 24px ---------- */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  list-style: none;
+}
+.gallery-item {
+  flex-basis: calc((100% - 48px) / 3);
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 6px rgba(46, 47, 66, .08), 0 2px 1px rgba(46, 47, 66, .16);
+}
+.gallery-link { display: block; }
+.gallery-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+}
+.gallery-item:hover .gallery-image { transform: scale(1.04); }
+
+/* ---------- модалка basicLightbox ---------- */
+.basicLightbox { background: rgba(46, 47, 66, .8); }
+.modal { margin: 0; text-align: center; }
+.modal__img {
+  width: auto;
+  max-width: 90vw;
+  max-height: 80vh;
+  height: auto;
+  border-radius: var(--radius);
+}
+.modal__caption { margin-top: 12px; color: #fff; font-size: 18px; font-weight: 500; }
+
+/* ---------- форма зворотного зв'язку ---------- */
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 408px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.feedback-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 16px;
+  letter-spacing: .04em;
+}
+.feedback-form label + label { margin-top: 8px; }
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+  color: var(--text);
+  transition: border-color .25s;
+}
+.feedback-form input { height: 40px; }
+.feedback-form textarea { resize: vertical; min-height: 80px; }
+.feedback-form input:hover,
+.feedback-form textarea:hover { border-color: #000; }
+.feedback-form input:focus,
+.feedback-form textarea:focus { outline: none; border-color: var(--accent); }
+.feedback-form button {
+  align-self: flex-start;
+  min-width: 95px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .25s;
+}
+.feedback-form button:hover { background: var(--accent-hover); }</code></pre>
+        <h3>Результат</h3>
+        <p>Під формою для наочності показано поточне значення <code>localStorage["feedback-form-state"]</code> і вивід
+           консолі (у браузері: DevTools → Application → Local Storage та Console).</p>
+        <p>1) Введення даних — у сховищі збережено значення без пробілів по краях:</p>
+        <img class="shot" src="img/lab7/f_input.png" alt="Введення даних">
+        <p>2) Після оновлення сторінки дані підставляються з localStorage:</p>
+        <img class="shot" src="img/lab7/f_restore.png" alt="Відновлення даних">
+        <p>3) Сабміт із незаповненим полем Message — сповіщення «Fill please all fields»:</p>
+        <img class="shot" src="img/lab7/f_empty.png" alt="Порожнє поле">
+        <p>4) Сабміт із заповненими полями — об'єкт у консолі, сховище і поля очищено:</p>
+        <img class="shot" src="img/lab7/f_submit.png" alt="Успішний сабміт">
+      </section>
+
+      <section id="check">
+        <h2>Перевірка вимог («Варто звернути увагу»)</h2>
+        <h3>Завдання №1</h3>
+        <ul>
+          <li>✔ На живій сторінці відображається галерея зображень із масиву <code>images</code>.</li>
+          <li>✔ Галерея стилізована згідно з макетом (3 колонки, відступ 24 px, тінь, ефект при наведенні).</li>
+          <li>✔ Розмітка галереї створюється динамічно в JS (<code>map</code> + <code>insertAdjacentHTML</code>).</li>
+          <li>✔ Для кліку використано делегування на <code>ul.gallery</code>.</li>
+          <li>✔ При кліку між елементами галереї нічого не відбувається (перевірка <code>nodeName !== 'IMG'</code>).</li>
+          <li>✔ Підключено бібліотеку basicLightbox (CDN jsdelivr, мініфіковані файли).</li>
+          <li>✔ При кліку відкривається модальне вікно бібліотеки зі збільшеною версією зображення.</li>
+        </ul>
+        <h3>Завдання №2</h3>
+        <ul>
+          <li>✔ Форма з двома елементами і кнопкою типу <code>submit</code>, стилізована згідно з макетом.</li>
+          <li>✔ Прослуховуються події <code>input</code> і <code>submit</code>.</li>
+          <li>✔ Дані записуються в localStorage під ключем <code>"feedback-form-state"</code> без пробілів по краях.</li>
+          <li>✔ Введення в одне поле не видаляє дані іншого (зберігається весь об'єкт <code>formData</code>).</li>
+          <li>✔ Після оновлення сторінки дані підставляються у форму, <code>undefined</code> не з'являється (<code>?? ''</code>).</li>
+          <li>✔ При сабміті перевіряється заповненість обох полів.</li>
+          <li>✔ Після успішного сабміту об'єкт виводиться в консоль, сховище і поля очищаються.</li>
+          <li>✔ Після сабміту в сховищі не з'являються дані попереднього сабміту (<code>formData</code> скидається).</li>
+        </ul>
+      </section>
+
+      <section id="conclusions">
+        <h2>Висновки до ЛР №7</h2>
+        <p>У лабораторній роботі №7 я реалізував кошик з пагінацією у власному застосунку TableTime: спільна функція
+           <code>paginate()</code> ділить масив на сторінки за допомогою <code>slice()</code>, а <code>renderPagination()</code>
+           будує кнопки сторінок; стан кошика зберігається в <code>localStorage</code> у форматі JSON.</p>
+        <p>Створив окремий репозиторій з галереєю зображень: розмітка генерується з масиву об'єктів, кліки обробляються
+           делегуванням на <code>ul.gallery</code>, а велике зображення відкривається в модальному вікні сторонньої бібліотеки
+           basicLightbox, підключеної через CDN jsdelivr.</p>
+        <p>У формі зворотного зв'язку застосував Web Storage API: дані зберігаються під час введення, відновлюються після
+           перезавантаження і очищаються після успішного сабміту. Також ознайомився з теорією модульності коду, JSON,
+           асинхронності, промісів, HTTP-запитів до REST API та CRUD.</p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Іванюк Владислав, ІК-43, ФІОТ</p>
+  </footer>
+
+</body>
+</html>
