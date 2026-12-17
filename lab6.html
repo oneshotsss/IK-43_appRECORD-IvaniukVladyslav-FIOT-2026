@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Іванюк Владислав, ІК-43">
+  <title>ЛР №6 — Звіти з лабораторних робіт — Іванюк Владислав, ІК-43</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header">
+    <div class="header__text">
+      <h1>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>З ДИСЦИПЛІНИ «WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. FRONTEND РОЗРОБКИ»</h1>
+      <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Іванюк Владислав</b></p>
+    </div>
+    <img class="photo" src="img/photo.svg" alt="Фото студента" width="120" height="150">
+  </header>
+
+  <!-- ===== Навігація по лабораторних ===== -->
+  <nav class="labs">
+    <a href="index.html" class="lab">Лабораторна робота №1</a>
+    <a href="lab2.html" class="lab">Лабораторна робота №2</a>
+    <a href="lab3.html" class="lab">Лабораторна робота №3</a>
+    <a href="lab4.html" class="lab">Лабораторна робота №4</a>
+    <a href="lab5.html" class="lab">Лабораторна робота №5</a>
+    <a href="lab6.html" class="lab active">Лабораторна робота №6</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №7</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №8</a>
+    <a class="lab disabled" title="Буде пізніше">Лабораторна робота №9</a>
+  </nav>
+
+  <div class="layout">
+    <!-- ===== Бокове меню ЛР №6 ===== -->
+    <aside class="side">
+      <a href="#topic" class="btn">Тема, мета ЛР №6. Місце розташування</a>
+      <a href="#theory" class="btn">Короткі теоретичні відомості</a>
+      <a href="#web" class="btn">Делегування подій у власному WEB-застосунку</a>
+      <a href="#prep" class="btn">Підключення lesson-6.js</a>
+      <a href="#tasks" class="btn">ЗАВДАННЯ (Таблиця №1)</a>
+      <a href="#v1" class="btn sub">Варіант 1. SHOW ME</a>
+      <a href="#v3" class="btn sub">Варіант 3. Приховати / Розкрити</a>
+      <a href="#v5" class="btn sub">Варіант 5. Клік у div#place</a>
+      <a href="#v7" class="btn sub">Варіант 7. Категорії</a>
+      <a href="#v8" class="btn sub">Варіант 8. Форма логіна</a>
+      <a href="#v9" class="btn sub">Варіант 9. Колір фону</a>
+      <a href="#v10" class="btn sub">Варіант 10. Колекція елементів</a>
+      <a href="#conclusions" class="btn">ВИСНОВКИ до ЛР №6</a>
+    </aside>
+
+    <main class="content">
+
+      <section id="topic">
+        <h2>Лабораторна робота №6</h2>
+        <h3>Тема</h3>
+        <p>Прототипи. Класи. Об'єктна модель документа (DOM). Події. Об'єкт події. Делегування подій.</p>
+        <h3>Мета</h3>
+        <p>Придбати практичні навички роботи з DOM, подіями, делегуванням подій.</p>
+        <h3>Постановка задачі</h3>
+        <ol>
+          <li>У звітному HTML-документі розмістити тему та постановку задачі лабораторної роботи №6.</li>
+          <li>Розмістити результати виконання та програмний код у звітному HTML-документі, записавши назви файлів.</li>
+          <li>У власному WEB-застосунку створити програмний код делегування подій: при виборі елемента в колекції
+              елементів має відкритись модальне вікно з описом цього елемента.</li>
+          <li>Використовуючи сценарій на JavaScript, виконати завдання з Таблиці №1. Номер у списку групи — <b>3</b>
+              (непарний) → варіанти <b>1, 3, 5, 7, 8, 9, 10</b>. Для всіх варіантів підключено загальний файл <code>style.css</code>.</li>
+        </ol>
+        <h3>Місце розташування</h3>
+        <table class="links">
+          <tr><th>Що</th><th>Посилання</th></tr>
+          <tr><td>Репозиторій власного WEB-застосунку</td><td><a href="https://github.com/oneshotsss/IK-43_appWEB-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_appWEB-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка власного WEB-застосунку</td><td><a href="https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/#restaurants" target="_blank">https://oneshotsss.github.io/IK-43_appWEB-IvaniukVladyslav-FIOT-2026/#restaurants</a></td></tr>
+          <tr><td>Репозиторій звітного HTML-документа</td><td><a href="https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка звітного HTML-документа</td><td><a href="https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/lab6.html" target="_blank">https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/lab6.html</a></td></tr>
+          <tr><td>Репозиторій WEB-застосунку з завданнями</td><td><a href="https://github.com/oneshotsss/LR_IK-43_Ivaniuk" target="_blank">https://github.com/oneshotsss/LR_IK-43_Ivaniuk</a></td></tr>
+          <tr><td>Жива сторінка WEB-застосунку з завданнями</td><td><a href="https://oneshotsss.github.io/LR_IK-43_Ivaniuk/#lr6" target="_blank">https://oneshotsss.github.io/LR_IK-43_Ivaniuk/#lr6</a></td></tr>
+        </table>
+        <h3>Файли</h3>
+        <table class="links">
+          <tr><th>Файл</th><th>Що містить</th></tr>
+          <tr><td><code>IK-43_appWEB…/index.html</code></td><td>картки ресторанів з <code>data-id</code>, розмітка модального вікна</td></tr>
+          <tr><td><code>IK-43_appWEB…/js/restaurants.js</code></td><td>дані ресторанів, делегування кліку, відкриття/закриття модалки</td></tr>
+          <tr><td><code>IK-43_appWEB…/css/style.css</code></td><td>стилі модального вікна (блок «ЛР №6»)</td></tr>
+          <tr><td><code>LR_IK-43_Ivaniuk/index.html</code></td><td>вкладка «ЛР №6» — HTML-розмітка всіх варіантів</td></tr>
+          <tr><td><code>LR_IK-43_Ivaniuk/js/lesson-6.js</code></td><td>сценарії варіантів 1, 3, 5, 7, 8, 9, 10</td></tr>
+          <tr><td><code>LR_IK-43_Ivaniuk/style.css</code></td><td>загальний файл стилів для всіх варіантів</td></tr>
+        </table>
+      </section>
+
+      <section id="theory">
+        <h2>Короткі теоретичні відомості</h2>
+        <h3>Прототипи та класи</h3>
+        <p>Кожен об'єкт JavaScript має приховане посилання <code>[[Prototype]]</code> на інший об'єкт. Якщо властивості
+           немає в самому об'єкті, вона шукається в ланцюжку прототипів. Класи (<code>class</code>) — зручний синтаксис
+           над прототипами: методи класу записуються в <code>Class.prototype</code>, <code>extends</code> будує ланцюжок,
+           <code>super</code> викликає батьківський конструктор/метод.</p>
+        <pre><code>class Restaurant {
+  constructor(title, cuisine) {
+    this.title = title;
+    this.cuisine = cuisine;
+  }
+  getInfo() {
+    return `${this.title} — ${this.cuisine}`;
+  }
+}
+const oak = new Restaurant('Old Oak', 'Українська кухня');
+console.log(oak.getInfo());                                   // Old Oak — Українська кухня
+console.log(Object.getPrototypeOf(oak) === Restaurant.prototype); // true</code></pre>
+        <h3>DOM</h3>
+        <p>DOM — дерево об'єктів, яке браузер будує з HTML. Пошук: <code>querySelector</code>, <code>querySelectorAll</code>;
+           навігація: <code>parentElement</code>, <code>children</code>, <code>firstElementChild</code>, <code>lastElementChild</code>;
+           зміна: <code>textContent</code>, <code>classList</code>, <code>style</code>, <code>createElement</code>, <code>append</code>.</p>
+        <h3>Події та об'єкт події</h3>
+        <p><code>element.addEventListener(type, handler)</code> підписує функцію на подію. Обробник отримує об'єкт події:
+           <code>event.target</code> — елемент, на якому сталася подія; <code>event.currentTarget</code> — елемент, на якому висить
+           слухач; <code>event.preventDefault()</code> скасовує дію за замовчуванням (наприклад, відправку форми).</p>
+        <h3>Делегування подій</h3>
+        <p>Події «спливають» від цільового елемента вгору по дереву. Тому замість слухача на кожному елементі колекції
+           достатньо одного слухача на спільному батьку: усередині через <code>event.target.closest(...)</code> визначаємо,
+           по якому саме елементу клікнули. Це працює і для елементів, доданих динамічно.</p>
+      </section>
+
+      <section id="web">
+        <h2>Делегування подій у власному WEB-застосунку (пункт 3)</h2>
+        <p>У застосунку <b>TableTime</b> колекція — картки ресторанів у блоці <code>.cards</code>. Слухач <code>click</code>
+           повішено <b>один раз на контейнер</b> <code>.cards</code>. При кліку будь-де всередині картки (емодзі, назва, текст)
+           <code>event.target.closest('.card')</code> знаходить саму картку, з її <code>data-id</code> беруться дані, і відкривається
+           модальне вікно з описом ресторану: кухня, адреса, опис, години роботи, середній чек, рейтинг, популярні страви.
+           Клік у проміжку між картками нічого не робить. Закрити вікно можна хрестиком, кліком по фону або клавішею Esc.</p>
+        <h3>HTML (index.html): картка та модальне вікно</h3>
+        <pre><code>&lt;article class="card reveal" data-id="old-oak" tabindex="0"&gt;
+  &lt;div class="card__img card__img--ua"&gt;🥟&lt;/div&gt;
+  &lt;div class="card__body"&gt;
+    &lt;h3&gt;Old Oak&lt;/h3&gt;
+    &lt;p class="card__meta"&gt;Українська кухня · вул. Хрещатик, 15&lt;/p&gt;
+    &lt;p&gt;Борщ, вареники та деруни у затишному залі з дерев'яними столами.&lt;/p&gt;
+    &lt;span class="badge"&gt;6 вільних столиків&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+
+&lt;!-- … ще 3 картки … --&gt;
+
+&lt;!-- ===== ЛР №6: модальне вікно з описом ресторану (делегування подій) ===== --&gt;
+&lt;div class="modal" id="rest-modal" aria-hidden="true"&gt;
+  &lt;div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="rest-title"&gt;
+    &lt;button type="button" class="modal__close" data-close aria-label="Закрити"&gt;&amp;times;&lt;/button&gt;
+    &lt;div class="modal__img" id="rest-img"&gt;&lt;/div&gt;
+    &lt;div class="modal__body"&gt;
+      &lt;h2 class="modal__title" id="rest-title"&gt;&lt;/h2&gt;
+      &lt;p class="modal__meta" id="rest-meta"&gt;&lt;/p&gt;
+      &lt;p id="rest-desc"&gt;&lt;/p&gt;
+      &lt;ul class="modal__info" id="rest-info"&gt;&lt;/ul&gt;
+      &lt;h3&gt;Популярні страви&lt;/h3&gt;
+      &lt;ul class="modal__menu" id="rest-menu"&gt;&lt;/ul&gt;
+      &lt;a href="#booking" class="btn modal__btn" data-close&gt;Забронювати столик&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <h3>JavaScript (js/restaurants.js)</h3>
+        <pre><code>// =====================================================================
+// ЛР №6, пункт 3. ДЕЛЕГУВАННЯ ПОДІЙ
+// При виборі елемента в колекції (картки ресторанів) відкривається
+// модальне вікно з описом цього елемента.
+// Обробник click вішається ОДИН раз на батьківський контейнер .cards,
+// а не на кожну картку окремо — це і є делегування.
+// =====================================================================
+
+// Дані про ресторани: ключ = data-id картки
+const restaurants = {
+  'old-oak': {
+    title: 'Old Oak',
+    emoji: '🥟',
+    theme: 'ua',
+    cuisine: 'Українська кухня',
+    address: 'вул. Хрещатик, 15',
+    description:
+      "Ресторан у стилі старовинної хати: дерев'яні столи, вишиті рушники та жива бандура у вихідні. " +
+      'Готують за бабусиними рецептами з фермерських продуктів.',
+    hours: 'щодня 10:00–23:00',
+    check: '450 грн',
+    rating: 4.8,
+    tables: 6,
+    menu: ['Борщ з пампушками', 'Вареники з вишнею', 'Деруни зі сметаною', 'Узвар'],
+  },
+  'pasta-bella': {
+    title: 'Pasta Bella',
+    emoji: '🍝',
+    theme: 'it',
+    cuisine: 'Італійська кухня',
+    address: 'вул. Саксаганського, 40',
+    description:
+      "Сімейна траторія, де пасту роблять вручну щоранку, а піцу випікають у дров'яній печі. " +
+      'Є дитяче меню і літній дворик.',
+    hours: 'щодня 11:00–23:00',
+    check: '550 грн',
+    rating: 4.6,
+    tables: 3,
+    menu: ['Карбонара', 'Піца «Маргарита»', 'Лазанья', 'Тірамісу'],
+  },
+  'sushi-wave': {
+    title: 'Sushi Wave',
+    emoji: '🍣',
+    theme: 'jp',
+    cuisine: 'Японська кухня',
+    address: 'просп. Берестейський, 37',
+    description:
+      'Відкрита кухня, де видно роботу сушиста, та тераса з видом на проспект. ' +
+      'Рибу привозять охолодженою двічі на тиждень.',
+    hours: 'пн–нд 12:00–00:00',
+    check: '600 грн',
+    rating: 4.7,
+    tables: 9,
+    menu: ['Філадельфія рол', 'Рамен з куркою', 'Місо-суп', 'Моті'],
+  },
+  mtsvane: {
+    title: 'Mtsvane',
+    emoji: '🫓',
+    theme: 'ge',
+    cuisine: 'Грузинська кухня',
+    address: 'вул. Велика Васильківська, 72',
+    description:
+      'Затишний грузинський духан: хачапурі з печі-тоне, соковиті хінкалі та живий спів по пʼятницях. ' +
+      'Великий вибір грузинських вин.',
+    hours: 'щодня 12:00–23:00',
+    check: '500 грн',
+    rating: 4.9,
+    tables: 1,
+    menu: ['Хачапурі по-аджарськи', 'Хінкалі', 'Шашлик з телятини', 'Чурчхела'],
+  },
+};
+
+const cardsList = document.querySelector('.cards');
+const restModal = document.getElementById('rest-modal');
+
+// Заповнення модального вікна даними обраного ресторану
+function fillModal(r) {
+  const img = document.getElementById('rest-img');
+  img.textContent = r.emoji;
+  img.className = `modal__img card__img--${r.theme}`;
+
+  document.getElementById('rest-title').textContent = r.title;
+  document.getElementById('rest-meta').textContent = `${r.cuisine} · ${r.address}`;
+  document.getElementById('rest-desc').textContent = r.description;
+
+  document.getElementById('rest-info').innerHTML = `
+    &lt;li&gt;🕒 &lt;b&gt;Години роботи:&lt;/b&gt; ${r.hours}&lt;/li&gt;
+    &lt;li&gt;💳 &lt;b&gt;Середній чек:&lt;/b&gt; ${r.check}&lt;/li&gt;
+    &lt;li&gt;⭐ &lt;b&gt;Рейтинг:&lt;/b&gt; ${r.rating} / 5&lt;/li&gt;
+    &lt;li&gt;🪑 &lt;b&gt;Вільних столиків сьогодні:&lt;/b&gt; ${r.tables}&lt;/li&gt;`;
+
+  document.getElementById('rest-menu').innerHTML = r.menu.map((dish) =&gt; `&lt;li&gt;${dish}&lt;/li&gt;`).join('');
+}
+
+function openRestModal(id) {
+  const r = restaurants[id];
+  if (!r) return;
+  fillModal(r);
+  restModal.classList.add('is-open');
+  restModal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('no-scroll');
+  window.addEventListener('keydown', onEscPress);
+}
+
+function closeRestModal() {
+  restModal.classList.remove('is-open');
+  restModal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('no-scroll');
+  window.removeEventListener('keydown', onEscPress);
+}
+
+function onEscPress(event) {
+  if (event.code === 'Escape') closeRestModal();
+}
+
+// ДЕЛЕГУВАННЯ: один слухач на весь список карток.
+// event.target — елемент, по якому клікнули (заголовок, текст, емодзі…),
+// closest('.card') піднімається до самої картки.
+cardsList.addEventListener('click', (event) =&gt; {
+  const card = event.target.closest('.card');
+  if (!card) return; // клік у проміжку між картками — нічого не робимо
+  openRestModal(card.dataset.id);
+});
+
+// відкриття з клавіатури (Enter на картці у фокусі)
+cardsList.addEventListener('keydown', (event) =&gt; {
+  const card = event.target.closest('.card');
+  if (card &amp;&amp; event.key === 'Enter') openRestModal(card.dataset.id);
+});
+
+// Закриття: хрестик / кнопка (data-close) або клік по затемненому фону
+restModal.addEventListener('click', (event) =&gt; {
+  if (event.target === restModal || event.target.closest('[data-close]')) closeRestModal();
+});</code></pre>
+        <h3>Результат</h3>
+        <p>Колекція карток з підказкою:</p>
+        <img class="shot" src="img/lab6/web_cards.png" alt="Картки ресторанів">
+        <p>Після кліку по картці «Mtsvane» відкривається модальне вікно з її описом:</p>
+        <img class="shot" src="img/lab6/web_modal.png" alt="Модальне вікно ресторану">
+      </section>
+
+      <section id="prep">
+        <h2>Підключення lesson-6.js</h2>
+        <p>У репозиторії <code>LR_IK-43_Ivaniuk</code> додано вкладку «ЛР №6» з розміткою всіх варіантів і файл
+           <code>js/lesson-6.js</code>. Для всіх варіантів підключено один загальний файл <code>style.css</code>.
+           Результати <code>console.log</code> / <code>alert</code> дублюються в панель Console внизу секції.</p>
+        <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;
+…
+&lt;script src="js/console-mirror.js"&gt;&lt;/script&gt;
+&lt;script src="js/lesson-4.js"&gt;&lt;/script&gt;
+&lt;script src="js/lesson-5.js"&gt;&lt;/script&gt;
+&lt;script src="js/lesson-6.js"&gt;&lt;/script&gt;
+&lt;script src="js/calculator.js"&gt;&lt;/script&gt;
+&lt;script src="js/app.js"&gt;&lt;/script&gt;</code></pre>
+        <p>Загальна функція з умови для варіантів 9 і 10:</p>
+        <pre><code>// Готова функція з умови (варіанти 9 і 10)
+function getRandomHexColor() {
+  return `#${Math.floor(Math.random() * 16777215)
+    .toString(16)
+    .padStart(6, 0)}`;
+}</code></pre>
+      </section>
+
+      <section id="tasks">
+        <h2>Завдання з Таблиці №1</h2>
+        <table class="links">
+          <tr><th>Варіант</th><th>Завдання</th></tr>
+          <tr><td>1</td><td>Кнопка «SHOW ME» виводить значення поля введення в консоль</td></tr>
+          <tr><td>3</td><td>Кнопка «Приховати» / «Розкрити» — заміна тексту зірочками</td></tr>
+          <tr><td>5</td><td>Слухач кліку на <code>window</code>: чи клікнули в <code>div#place</code> (true / false)</td></tr>
+          <tr><td>7</td><td>Кількість категорій <code>ul#categories</code>, заголовки та кількість елементів</td></tr>
+          <tr><td>8</td><td>Форма логіна: <code>submit</code>, перевірка полів, об'єкт даних, <code>reset</code></td></tr>
+          <tr><td>9</td><td>Випадковий колір фону <code>body</code> по кліку</td></tr>
+          <tr><td>10</td><td>Створення / очищення колекції <code>div</code> (Create / Destroy)</td></tr>
+        </table>
+        <p>Загальний вигляд вкладки «ЛР №6»:</p>
+        <img class="shot" src="img/lab6/lr_page.png" alt="Вкладка ЛР №6">
+        <p><i>Примітка:</i> слухач варіанта 5 висить на <code>window</code>, тому реагує на <b>будь-який</b> клік на сторінці,
+           і після кліків по кнопках інших варіантів у консолі також з'являється <code>false</code>. Це і є очікувана поведінка.</p>
+      </section>
+
+      <section id="v1">
+        <h2>Варіант 1. SHOW ME</h2>
+        <p>Натискання на кнопку «SHOW ME» виводить значення з поля введення в консоль.</p>
+        <h3>HTML (index.html)</h3>
+        <pre><code>&lt;!-- Варіант 1 --&gt;
+&lt;article class="l6-card" id="v1"&gt;
+  &lt;h3&gt;Варіант 1. SHOW ME&lt;/h3&gt;
+  &lt;p class="l6-text"&gt;Введіть текст і натисніть кнопку — значення поля з'явиться в консолі.&lt;/p&gt;
+  &lt;div class="l6-row"&gt;
+    &lt;input type="text" class="l6-input" id="v1-input" placeholder="Введіть текст"&gt;
+    &lt;button type="button" class="l6-btn" id="v1-btn"&gt;SHOW ME&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+        <h3>JavaScript (js/lesson-6.js)</h3>
+        <pre><code>// =====================================================================
+// ВАРІАНТ 1
+// HTML-розмітка: текст, кнопка, поле введення.
+// Натискання на кнопку "SHOW ME" має виводити значення з поля введення
+// у консолі.
+// =====================================================================
+const v1Input = document.querySelector('#v1-input');
+const v1Btn = document.querySelector('#v1-btn');
+
+v1Btn.addEventListener('click', () =&gt; {
+  console.log(`Варіант 1. Значення поля: "${v1Input.value}"`);
+});</code></pre>
+        <h3>Результат</h3>
+        <img class="shot" src="img/lab6/v1.png" alt="Варіант 1">
+      </section>
+
+      <section id="v3">
+        <h2>Варіант 3. Приховати / Розкрити</h2>
+        <p>Кнопка «Приховати» виводить зірочки замість введеного тексту й змінює назву на «Розкрити»; повторне
+           натискання повертає текст і початковий вигляд кнопки.</p>
+        <h3>HTML (index.html)</h3>
+        <pre><code>&lt;!-- Варіант 3 --&gt;
+&lt;article class="l6-card" id="v3"&gt;
+  &lt;h3&gt;Варіант 3. Приховати / Розкрити&lt;/h3&gt;
+  &lt;p class="l6-text"&gt;Ваш текст: &lt;span class="l6-secret" id="v3-text"&gt;—&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="l6-row"&gt;
+    &lt;input type="text" class="l6-input" id="v3-input" placeholder="Секретний текст"&gt;
+    &lt;button type="button" class="l6-btn" id="v3-btn"&gt;Приховати&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+        <h3>JavaScript (js/lesson-6.js)</h3>
+        <pre><code>// =====================================================================
+// ВАРІАНТ 3
+// HTML-розмітка: текст, кнопка, інпут.
+// Кнопка "Приховати" ховає текст, виводячи зірочки замість введеної
+// інформації, замінює назву кнопки на "Розкрити"; при повторному
+// натисканні текст знову стає доступним і кнопка набуває початкового
+// вигляду.
+// =====================================================================
+const v3Input = document.querySelector('#v3-input');
+const v3Text = document.querySelector('#v3-text');
+const v3Btn = document.querySelector('#v3-btn');
+let isHidden = false;
+
+function renderSecret() {
+  const value = v3Input.value;
+  if (value === '') {
+    v3Text.textContent = '—';
+  } else {
+    v3Text.textContent = isHidden ? '*'.repeat(value.length) : value;
+  }
+}
+
+v3Input.addEventListener('input', renderSecret);
+
+v3Btn.addEventListener('click', () =&gt; {
+  isHidden = !isHidden;
+  v3Input.type = isHidden ? 'password' : 'text'; // у полі теж приховуємо символи
+  v3Btn.textContent = isHidden ? 'Розкрити' : 'Приховати';
+  renderSecret();
+  console.log(`Варіант 3. Текст ${isHidden ? 'приховано' : 'розкрито'}: ${v3Text.textContent}`);
+});</code></pre>
+        <h3>Результат</h3>
+        <p>Текст введено:</p>
+        <img class="shot" src="img/lab6/v3a.png" alt="Варіант 3 — текст видно">
+        <p>Після натискання «Приховати» (кнопка стала «Розкрити»):</p>
+        <img class="shot" src="img/lab6/v3b.png" alt="Варіант 3 — текст приховано">
+      </section>
+
+      <section id="v5">
+        <h2>Варіант 5. Клік у div#place</h2>
+        <p>Слухач кліку на <code>window</code> визначає, чи клікнув користувач у зелений <code>div#place</code>:
+           у консолі <code>true</code>, інакше <code>false</code>.</p>
+        <h3>HTML (index.html)</h3>
+        <pre><code>&lt;!-- Варіант 5 --&gt;
+&lt;article class="l6-card" id="v5"&gt;
+  &lt;h3&gt;Варіант 5. Клік у div#place?&lt;/h3&gt;
+  &lt;p class="taskTitle"&gt;Клікніть будь-де на сторінці: у консолі true, якщо клік був у зеленому прямокутнику, інакше false.&lt;/p&gt;
+  &lt;div id="place"&gt;&lt;/div&gt;
+&lt;/article&gt;</code></pre>
+        <h3>JavaScript (js/lesson-6.js)</h3>
+        <pre><code>// =====================================================================
+// ВАРІАНТ 5
+// HTML-розмітка: текст із класом taskTitle, div з id="place".
+// Додайте слухач кліку на window і визначте, чи клікнув користувач
+// у div з id="place". Клік на зеленому прямокутнику — у консолі true,
+// інакше — false.
+// =====================================================================
+const place = document.querySelector('#place');
+
+window.addEventListener('click', (event) =&gt; {
+  // contains() поверне true і для самого div, і для вкладених у нього елементів
+  const isInside = place.contains(event.target);
+  console.log(isInside);
+});</code></pre>
+        <h3>Результат</h3>
+        <p>Кліки: по прямокутнику → по тексту <code>.taskTitle</code> → по фону сторінки → знову по прямокутнику.</p>
+        <img class="shot" src="img/lab6/v5.png" alt="Варіант 5">
+      </section>
+
+      <section id="v7">
+        <h2>Варіант 7. Категорії</h2>
+        <p>Скрипт рахує кількість категорій <code>li.item</code> та для кожної виводить заголовок <code>&lt;h2&gt;</code>
+           і кількість вкладених <code>&lt;li&gt;</code>. Використано <code>forEach()</code> і властивості навігації по DOM
+           (<code>firstElementChild</code>, <code>lastElementChild</code>, <code>children</code>).</p>
+        <h3>HTML (index.html)</h3>
+        <pre><code>&lt;!-- Варіант 7 --&gt;
+&lt;article class="l6-card" id="v7"&gt;
+  &lt;h3&gt;Варіант 7. Категорії&lt;/h3&gt;
+  &lt;ul id="categories"&gt;
+    &lt;li class="item"&gt;
+      &lt;h2&gt;Animals&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Cat&lt;/li&gt;
+        &lt;li&gt;Hamster&lt;/li&gt;
+        &lt;li&gt;Horse&lt;/li&gt;
+        &lt;li&gt;Parrot&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li class="item"&gt;
+      &lt;h2&gt;Products&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Bread&lt;/li&gt;
+        &lt;li&gt;Prasley&lt;/li&gt;
+        &lt;li&gt;Cheese&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li class="item"&gt;
+      &lt;h2&gt;Technologies&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;HTML&lt;/li&gt;
+        &lt;li&gt;CSS&lt;/li&gt;
+        &lt;li&gt;JavaScript&lt;/li&gt;
+        &lt;li&gt;React&lt;/li&gt;
+        &lt;li&gt;Node.js&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;button type="button" class="l6-btn" id="v7-btn"&gt;Порахувати категорії&lt;/button&gt;
+&lt;/article&gt;</code></pre>
+        <h3>JavaScript (js/lesson-6.js)</h3>
+        <pre><code>// =====================================================================
+// ВАРІАНТ 7
+// Порахувати і вивести в консоль кількість категорій в ul#categories
+// (елементів li.item). Для кожного li.item вивести текст заголовка
+// (&lt;h2&gt;) і кількість елементів у категорії (усіх вкладених &lt;li&gt;).
+// Використати forEach() і властивості навігації по DOM.
+// =====================================================================
+function countCategories() {
+  const categoriesList = document.querySelector('#categories');
+  const items = categoriesList.querySelectorAll('.item');
+
+  console.log(`Number of categories: ${items.length}`);
+
+  items.forEach((item) =&gt; {
+    const title = item.firstElementChild.textContent; // &lt;h2&gt;
+    const count = item.lastElementChild.children.length; // &lt;li&gt; у вкладеному &lt;ul&gt;
+    console.log(`Category: ${title}`);
+    console.log(`Elements: ${count}`);
+  });
+}
+
+document.querySelector('#v7-btn').addEventListener('click', countCategories);</code></pre>
+        <h3>Результат</h3>
+        <img class="shot" src="img/lab6/v7.png" alt="Варіант 7">
+      </section>
+
+      <section id="v8">
+        <h2>Варіант 8. Форма логіна</h2>
+        <p>Обробка за подією <code>submit</code> без перезавантаження сторінки; перевірка через JS (без <code>required</code>);
+           збір значень через <code>form.elements</code> з <code>trim()</code>; вивід об'єкта і <code>reset()</code>.</p>
+        <h3>HTML (index.html)</h3>
+        <pre><code>&lt;!-- Варіант 8 --&gt;
+&lt;article class="l6-card" id="v8"&gt;
+  &lt;h3&gt;Варіант 8. Форма логіна&lt;/h3&gt;
+  &lt;form class="login-form"&gt;
+    &lt;label&gt;
+      Email
+      &lt;input type="email" name="email" /&gt;
+    &lt;/label&gt;
+    &lt;label&gt;
+      Password
+      &lt;input type="password" name="password" /&gt;
+    &lt;/label&gt;
+    &lt;button type="submit"&gt;Log in&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/article&gt;</code></pre>
+        <h3>JavaScript (js/lesson-6.js)</h3>
+        <pre><code>// =====================================================================
+// ВАРІАНТ 8
+// Скрипт управління формою логіна:
+// 1) обробка за подією submit; 2) сторінка не перезавантажується;
+// 3) якщо є незаповнені поля — alert 'All form fields must be filled in'
+//    (без атрибута required, валідація саме через JS);
+// 4) зібрати значення полів в об'єкт {email, password}, очищені від
+//    пробілів по краях, через властивість elements;
+// 5) вивести об'єкт у консоль і очистити форму методом reset.
+// =====================================================================
+const loginForm = document.querySelector('.login-form');
+
+loginForm.addEventListener('submit', (event) =&gt; {
+  event.preventDefault(); // без перезавантаження сторінки
+
+  const { email, password } = event.currentTarget.elements;
+  const data = {
+    email: email.value.trim(),
+    password: password.value.trim(),
+  };
+
+  if (data.email === '' || data.password === '') {
+    alert('All form fields must be filled in');
+    return;
+  }
+
+  console.log(data);
+  event.currentTarget.reset();
+});</code></pre>
+        <h3>Результат</h3>
+        <p>Спочатку заповнено лише email → alert «All form fields must be filled in». Потім заповнено обидва поля
+           (з пробілами по краях) → у консолі об'єкт з очищеними значеннями, форма очищена.</p>
+        <img class="shot" src="img/lab6/v8.png" alt="Варіант 8">
+      </section>
+
+      <section id="v9">
+        <h2>Варіант 9. Випадковий колір фону</h2>
+        <p>По кліку на <code>button.change-color</code> фон <code>&lt;body&gt;</code> змінюється через інлайн-стиль, а значення
+           кольору записується в <code>span.color</code>.</p>
+        <h3>HTML (index.html)</h3>
+        <pre><code>&lt;!-- Варіант 9 --&gt;
+&lt;article class="l6-card" id="v9"&gt;
+  &lt;h3&gt;Варіант 9. Випадковий колір фону&lt;/h3&gt;
+  &lt;div class="widget"&gt;
+    &lt;p&gt;Background color: &lt;span class="color"&gt;-&lt;/span&gt;&lt;/p&gt;
+    &lt;button type="button" class="change-color l6-btn"&gt;Change color&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+        <h3>JavaScript (js/lesson-6.js)</h3>
+        <pre><code>// =====================================================================
+// ВАРІАНТ 9
+// По кліку на button.change-color змінювати колір фону &lt;body&gt; через
+// інлайн-стиль і записувати це значення в span.color.
+// Колір генерує getRandomHexColor().
+// =====================================================================
+const changeColorBtn = document.querySelector('.change-color');
+const colorText = document.querySelector('.color');
+
+changeColorBtn.addEventListener('click', () =&gt; {
+  const color = getRandomHexColor();
+  document.body.style.backgroundColor = color;
+  colorText.textContent = color;
+  console.log(`Варіант 9. Новий колір фону: ${color}`);
+});</code></pre>
+        <h3>Результат (після трьох натискань)</h3>
+        <img class="shot" src="img/lab6/v9.png" alt="Варіант 9">
+      </section>
+
+      <section id="v10">
+        <h2>Варіант 10. Колекція елементів</h2>
+        <p>Create — перевіряє, що число від 1 до 100, рендерить колекцію <code>div</code> (перший 30×30 px, кожен наступний
+           на 10 px більший, випадковий колір) і очищає інпут. Повторний Create малює нову колекцію замість старої.
+           Destroy — очищає <code>div#boxes</code>.</p>
+        <h3>HTML (index.html)</h3>
+        <pre><code>&lt;!-- Варіант 10 --&gt;
+&lt;article class="l6-card l6-card--wide" id="v10"&gt;
+  &lt;h3&gt;Варіант 10. Колекція елементів&lt;/h3&gt;
+  &lt;div id="controls"&gt;
+    &lt;input type="number" min="1" max="100" step="1" placeholder="1–100" /&gt;
+    &lt;button type="button" data-create&gt;Create&lt;/button&gt;
+    &lt;button type="button" data-destroy&gt;Destroy&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div id="boxes"&gt;&lt;/div&gt;
+&lt;/article&gt;</code></pre>
+        <h3>JavaScript (js/lesson-6.js)</h3>
+        <pre><code>// =====================================================================
+// ВАРІАНТ 10
+// Input для кількості елементів, кнопки Create і Destroy.
+// Create: значення має бути від 1 до 100 включно — тоді рендеримо
+// колекцію (стара замінюється новою) й очищаємо інпут.
+// createBoxes(amount): перший div 30×30px, кожен наступний на 10px
+// більший; випадковий колір фону (getRandomHexColor).
+// destroyBoxes(): очищає вміст div#boxes.
+// =====================================================================
+const controls = document.querySelector('#controls');
+const amountInput = controls.querySelector('input');
+const boxesEl = document.querySelector('#boxes');
+
+function createBoxes(amount) {
+  const boxes = [];
+  for (let i = 0; i &lt; amount; i += 1) {
+    const size = 30 + i * 10;
+    const box = document.createElement('div');
+    box.style.width = `${size}px`;
+    box.style.height = `${size}px`;
+    box.style.backgroundColor = getRandomHexColor();
+    boxes.push(box);
+  }
+  boxesEl.innerHTML = ''; // нова колекція рендериться замість старої
+  boxesEl.append(...boxes); // одна операція вставки в DOM
+}
+
+function destroyBoxes() {
+  boxesEl.innerHTML = '';
+}
+
+controls.querySelector('[data-create]').addEventListener('click', () =&gt; {
+  const amount = Number(amountInput.value);
+  if (!Number.isInteger(amount) || amount &lt; 1 || amount &gt; 100) {
+    console.log('Варіант 10. Введіть ціле число від 1 до 100');
+    return;
+  }
+  createBoxes(amount);
+  console.log(`Варіант 10. Створено елементів: ${amount}`);
+  amountInput.value = '';
+});
+
+controls.querySelector('[data-destroy]').addEventListener('click', () =&gt; {
+  destroyBoxes();
+  console.log('Варіант 10. Колекцію очищено');
+});</code></pre>
+        <h3>Результат</h3>
+        <p>Введено 150 → повідомлення про помилку; введено 12 → створено 12 квадратів:</p>
+        <img class="shot" src="img/lab6/v10.png" alt="Варіант 10 — Create">
+        <p>Create (5) → Destroy — колекцію очищено:</p>
+        <img class="shot" src="img/lab6/v10b.png" alt="Варіант 10 — Destroy">
+      </section>
+
+      <section id="conclusions">
+        <h2>Висновки до ЛР №6</h2>
+        <p>У лабораторній роботі №6 я ознайомився з прототипним наслідуванням і класами в JavaScript, з об'єктною моделлю
+           документа (DOM): пошуком елементів (<code>querySelector</code>, <code>querySelectorAll</code>), навігацією
+           (<code>firstElementChild</code>, <code>lastElementChild</code>, <code>children</code>), зміною вмісту, класів та
+           інлайн-стилів, створенням елементів (<code>createElement</code>, <code>append</code>).</p>
+        <p>Навчився підписуватися на події <code>click</code>, <code>input</code>, <code>submit</code>, <code>keydown</code>,
+           працювати з об'єктом події (<code>target</code>, <code>currentTarget</code>, <code>preventDefault()</code>) і з
+           формами через властивість <code>elements</code> та метод <code>reset()</code>.</p>
+        <p>У власному WEB-застосунку TableTime реалізував делегування подій: один слухач на контейнері карток відкриває
+           модальне вікно з описом обраного ресторану. Делегування зменшує кількість обробників і працює для будь-якої
+           кількості елементів колекції.</p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Іванюк Владислав, ІК-43, ФІОТ</p>
+  </footer>
+
+</body>
+</html>
