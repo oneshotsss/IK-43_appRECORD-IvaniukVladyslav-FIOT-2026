@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Іванюк Владислав, ІК-43">
+  <title>ЛР №8–9 — Звіти з лабораторних робіт — Іванюк Владислав, ІК-43</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header">
+    <div class="header__text">
+      <h1>ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>З ДИСЦИПЛІНИ «WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. FRONTEND РОЗРОБКИ»</h1>
+      <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Іванюк Владислав</b></p>
+    </div>
+    <img class="photo" src="img/photo.svg" alt="Фото студента" width="120" height="150">
+  </header>
+
+  <!-- ===== Навігація по лабораторних ===== -->
+  <nav class="labs">
+    <a href="index.html" class="lab">Лабораторна робота №1</a>
+    <a href="lab2.html" class="lab">Лабораторна робота №2</a>
+    <a href="lab3.html" class="lab">Лабораторна робота №3</a>
+    <a href="lab4.html" class="lab">Лабораторна робота №4</a>
+    <a href="lab5.html" class="lab">Лабораторна робота №5</a>
+    <a href="lab6.html" class="lab">Лабораторна робота №6</a>
+    <a href="lab7.html" class="lab">Лабораторна робота №7</a>
+    <a href="lab8.html" class="lab active">Лабораторна робота №8</a>
+    <a href="lab8.html#lab9" class="lab active">Лабораторна робота №9</a>
+  </nav>
+
+  <div class="layout">
+    <!-- ===== Бокове меню ЛР №8–9 ===== -->
+    <aside class="side">
+      <a href="#topic" class="btn">Тема, мета ЛР №8–9. Місце розташування</a>
+      <a href="#course" class="btn">Курс Udemy</a>
+      <a href="#project" class="btn">Проєкт Foodies. Структура</a>
+      <a href="#run" class="btn">Встановлення та запуск</a>
+      <a href="#code" class="btn">ПРОГРАМНИЙ КОД</a>
+      <a href="#c-layout" class="btn sub">Layout і навігація</a>
+      <a href="#c-state" class="btn sub">useState, useEffect: слайдшоу</a>
+      <a href="#c-list" class="btn sub">Список страв: props, key</a>
+      <a href="#c-suspense" class="btn sub">Server Components, Suspense</a>
+      <a href="#c-dynamic" class="btn sub">Динамічний маршрут, 404</a>
+      <a href="#c-form" class="btn sub">Форма: Server Action</a>
+      <a href="#c-db" class="btn sub">Робота з даними (SQLite)</a>
+      <a href="#results" class="btn">РЕЗУЛЬТАТИ</a>
+      <a href="#conclusions" class="btn">ВИСНОВКИ до ЛР №8–9</a>
+      <a href="#questions" class="btn">Контрольні питання</a>
+    </aside>
+
+    <main class="content">
+
+      <section id="topic">
+        <h2 id="lab9">Лабораторні роботи №8–9</h2>
+        <h3>Тема</h3>
+        <p>Бібліотека React. Компоненти, JSX, props, стан і хуки. Фреймворк Next.js: маршрутизація App Router,
+           серверні компоненти, Server Actions, робота з даними.</p>
+        <h3>Мета</h3>
+        <p>Пройти курс Udemy «React — The Complete Guide (incl. Next.js, Redux)» і закріпити отримані знання,
+           створивши повноцінний WEB-застосунок на React / Next.js.</p>
+        <h3>Завдання</h3>
+        <p>Виконати курс в Udemy <b>React — The Complete Guide (incl. Next.js, Redux)</b>:
+           <a href="https://www.udemy.com/course/react-the-complete-guide-incl-redux/" target="_blank">https://www.udemy.com/course/react-the-complete-guide-incl-redux/</a></p>
+        <h3>Місце розташування</h3>
+        <table class="links">
+          <tr><th>Що</th><th>Посилання</th></tr>
+          <tr><td>Репозиторій проєкту Foodies</td><td><a href="https://github.com/oneshotsss/IK-43_FOODIES-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_FOODIES-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Курс Udemy</td><td><a href="https://www.udemy.com/course/react-the-complete-guide-incl-redux/" target="_blank">https://www.udemy.com/course/react-the-complete-guide-incl-redux/</a></td></tr>
+          <tr><td>Репозиторій звітного HTML-документа</td><td><a href="https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026" target="_blank">https://github.com/oneshotsss/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026</a></td></tr>
+          <tr><td>Жива сторінка звітного HTML-документа</td><td><a href="https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/lab8.html" target="_blank">https://oneshotsss.github.io/IK-43_appRECORD-IvaniukVladyslav-FIOT-2026/lab8.html</a></td></tr>
+        </table>
+        <p><i>Примітка:</i> Foodies використовує сервер Next.js (Server Actions, база SQLite, завантаження файлів), а GitHub
+           Pages віддає лише статичні файли. Тому застосунок запускається локально (<code>npm run dev</code>).</p>
+      </section>
+
+      <section id="course">
+        <h2>Курс Udemy</h2>
+        <p><b>React — The Complete Guide (incl. Next.js, Redux)</b>, автор Maximilian Schwarzmüller. Основні розділи курсу:</p>
+        <ul>
+          <li>основи React: компоненти, JSX, props, обробка подій, умовний рендер, списки та <code>key</code>;</li>
+          <li>стан і хуки: <code>useState</code>, <code>useEffect</code>, <code>useRef</code>, <code>useContext</code>, <code>useReducer</code>, власні хуки;</li>
+          <li>стилізація (CSS-модулі, styled-components, Tailwind), портали, refs, форми та валідація;</li>
+          <li>HTTP-запити, побічні ефекти, оптимізація (<code>memo</code>, <code>useMemo</code>, <code>useCallback</code>);</li>
+          <li>Redux і Redux Toolkit, React Router, TanStack Query, анімації;</li>
+          <li><b>Next.js</b>: App Router, серверні та клієнтські компоненти, Server Actions, кешування, метадані.</li>
+        </ul>
+        <p>Підсумковим практичним проєктом розділу Next.js є застосунок <b>Foodies</b>, наведений нижче.</p>
+      </section>
+
+      <section id="project">
+        <h2>Проєкт Foodies. Структура</h2>
+        <p>Foodies — застосунок для обміну рецептами: головна сторінка зі слайдшоу, список страв, сторінка рецепта,
+           сторінка спільноти та форма публікації власної страви з фотографією.</p>
+        <table class="links">
+          <tr><th>Маршрут</th><th>Файл</th><th>Що робить</th></tr>
+          <tr><td><code>/</code></td><td><code>app/page.js</code></td><td>головна, слайдшоу, кнопки переходу</td></tr>
+          <tr><td><code>/meals</code></td><td><code>app/meals/page.js</code></td><td>список страв (дані з БД, Suspense)</td></tr>
+          <tr><td><code>/meals/[mealSlug]</code></td><td><code>app/meals/[mealSlug]/page.js</code></td><td>сторінка рецепта (динамічний маршрут)</td></tr>
+          <tr><td><code>/meals/share</code></td><td><code>app/meals/share/page.js</code></td><td>форма «Share meal» (Server Action)</td></tr>
+          <tr><td><code>/community</code></td><td><code>app/community/page.js</code></td><td>сторінка спільноти</td></tr>
+          <tr><td>будь-який інший</td><td><code>app/not-found.js</code></td><td>сторінка 404</td></tr>
+        </table>
+        <pre><code>IK-43_FOODIES-IvaniukVladyslav-FIOT-2026/
+├── app/                      — маршрути (App Router)
+│   ├── layout.js             — спільний макет: &lt;html&gt;, шапка
+│   ├── page.js               — головна
+│   ├── not-found.js          — 404
+│   ├── community/page.js
+│   └── meals/
+│       ├── page.js           — список страв
+│       ├── error.js          — обробка помилок розділу
+│       ├── share/page.js     — форма
+│       └── [mealSlug]/page.js
+├── components/               — повторно використовувані компоненти
+│   ├── images/image-slideshow.js
+│   ├── main-header/main-header.js, nav-link.js
+│   └── meals/meals-grid.js, meal-item.js, image-picker.js, meals-form-submit.js
+├── lib/
+│   ├── db.js                 — SQLite (node:sqlite), створення та наповнення таблиці
+│   ├── meals.js              — отримання та збереження страв
+│   └── actions.js            — Server Action shareMeal
+├── public/images/            — фото страв, uploads/ — завантажені фото
+└── package.json</code></pre>
+      </section>
+
+      <section id="run">
+        <h2>Встановлення та запуск</h2>
+        <pre><code>git clone https://github.com/oneshotsss/IK-43_FOODIES-IvaniukVladyslav-FIOT-2026.git
+cd IK-43_FOODIES-IvaniukVladyslav-FIOT-2026
+npm install
+npm run dev        # http://localhost:3000</code></pre>
+        <p>Залежності (<code>package.json</code>):</p>
+        <pre><code>{
+  "name": "foodies",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "slugify": "^1.6.9",
+    "xss": "^1.0.17"
+  }
+}</code></pre>
+      </section>
+
+      <section id="code">
+        <h2>Програмний код</h2>
+        <p>Нижче — ключові частини застосунку, згруповані за темами курсу. Стилі кожного компонента винесено у
+           CSS-модулі (<code>*.module.css</code>), тому класи не конфліктують між компонентами.</p>
+      </section>
+
+      <section id="c-layout">
+        <h2>Layout і навігація</h2>
+        <p><code>layout.js</code> — кореневий макет, спільний для всіх сторінок. <code>metadata</code> задає заголовок і опис.
+           <code>NavLink</code> — клієнтський компонент: через хук <code>usePathname()</code> визначає поточний шлях і
+           підсвічує активний пункт меню.</p>
+        <h3>app/layout.js</h3>
+        <pre><code>import MainHeader from '@/components/main-header/main-header';
+import './globals.css';
+
+export const metadata = {
+  title: 'Foodies — share your favorite meals',
+  description: 'Delicious meals, shared by a food-loving community.',
+};
+
+export default function RootLayout({ children }) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body&gt;
+        &lt;MainHeader /&gt;
+        {children}
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+        <h3>components/main-header/main-header.js</h3>
+        <pre><code>import Link from 'next/link';
+import NavLink from './nav-link';
+import classes from './main-header.module.css';
+
+export default function MainHeader() {
+  return (
+    &lt;header className={classes.header}&gt;
+      &lt;Link className={classes.logo} href="/"&gt;
+        &lt;span className={classes.icon}&gt;🍲&lt;/span&gt;
+        &lt;span className="brand"&gt;Foodies&lt;/span&gt;
+      &lt;/Link&gt;
+      &lt;nav className={classes.nav}&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;NavLink href="/meals"&gt;Browse Meals&lt;/NavLink&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;NavLink href="/community"&gt;Foodies Community&lt;/NavLink&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+  );
+}</code></pre>
+        <h3>components/main-header/nav-link.js</h3>
+        <pre><code>'use client';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import classes from './main-header.module.css';
+
+export default function NavLink({ href, children }) {
+  const path = usePathname();
+  const active = path.startsWith(href);
+  return (
+    &lt;Link href={href} className={active ? `${classes.link} ${classes.active}` : classes.link}&gt;
+      {children}
+    &lt;/Link&gt;
+  );
+}</code></pre>
+      </section>
+
+      <section id="c-state">
+        <h2>useState, useEffect: слайдшоу</h2>
+        <p>Стан <code>current</code> зберігає індекс активного фото. <code>useEffect</code> запускає <code>setInterval</code>
+           один раз після першого рендеру і повертає функцію очищення <code>clearInterval</code>, яка спрацьовує при
+           видаленні компонента.</p>
+        <pre><code>'use client';
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
+import classes from './image-slideshow.module.css';
+
+const images = [
+  { src: '/images/burger.jpg', alt: 'A juicy burger' },
+  { src: '/images/borscht.jpg', alt: 'A bowl of borscht' },
+  { src: '/images/varenyky.jpg', alt: 'Varenyky on a plate' },
+  { src: '/images/curry.jpg', alt: 'Curry with rice' },
+  { src: '/images/pizza.jpg', alt: 'Margherita pizza' },
+  { src: '/images/salad.jpg', alt: 'Tomato salad' },
+  { src: '/images/pancakes.jpg', alt: 'Stack of pancakes' },
+];
+
+export default function ImageSlideshow() {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() =&gt; {
+    const id = setInterval(() =&gt; setCurrent((i) =&gt; (i + 1) % images.length), 4000);
+    return () =&gt; clearInterval(id);
+  }, []);
+
+  return (
+    &lt;div className={classes.slideshow}&gt;
+      {images.map((image, index) =&gt; (
+        &lt;Image
+          key={image.src}
+          src={image.src}
+          alt={image.alt}
+          fill
+          priority={index === 0}
+          className={index === current ? classes.active : ''}
+        /&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</code></pre>
+      </section>
+
+      <section id="c-list">
+        <h2>Список страв: props, key</h2>
+        <p><code>MealsGrid</code> отримує масив <code>meals</code> через props і за допомогою <code>map()</code> рендерить
+           <code>MealItem</code> для кожної страви; унікальний <code>key</code> допомагає React відстежувати елементи списку.
+           Spread-оператор <code>{...meal}</code> передає всі поля страви як окремі props.</p>
+        <h3>components/meals/meals-grid.js</h3>
+        <pre><code>import MealItem from './meal-item';
+import classes from './meals-grid.module.css';
+
+export default function MealsGrid({ meals }) {
+  return (
+    &lt;ul className={classes.meals}&gt;
+      {meals.map((meal) =&gt; (
+        &lt;li key={meal.id}&gt;&lt;MealItem {...meal} /&gt;&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+        <h3>components/meals/meal-item.js</h3>
+        <pre><code>import Link from 'next/link';
+import Image from 'next/image';
+import classes from './meal-item.module.css';
+
+export default function MealItem({ title, slug, image, summary, creator }) {
+  return (
+    &lt;article className={classes.meal}&gt;
+      &lt;header&gt;
+        &lt;div className={classes.image}&gt;&lt;Image src={image} alt={title} fill sizes="(max-width: 700px) 100vw, 30vw" /&gt;&lt;/div&gt;
+        &lt;div className={classes.headerText}&gt;
+          &lt;h2&gt;{title}&lt;/h2&gt;
+          &lt;p&gt;by {creator}&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;div className={classes.content}&gt;
+        &lt;p className={classes.summary}&gt;{summary}&lt;/p&gt;
+        &lt;div className={classes.actions}&gt;&lt;Link href={`/meals/${slug}`}&gt;View Details&lt;/Link&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+      </section>
+
+      <section id="c-suspense">
+        <h2>Server Components, Suspense</h2>
+        <p>Компоненти в Next.js за замовчуванням серверні: <code>Meals</code> — асинхронний компонент, який напряму читає
+           дані з БД. Поки дані завантажуються, <code>&lt;Suspense&gt;</code> показує fallback «Fetching meals...», а шапка
+           сторінки відображається одразу. Якщо при завантаженні станеться помилка, спрацює <code>error.js</code>.</p>
+        <h3>app/meals/page.js</h3>
+        <pre><code>import { Suspense } from 'react';
+import Link from 'next/link';
+import MealsGrid from '@/components/meals/meals-grid';
+import { getMeals } from '@/lib/meals';
+import classes from './page.module.css';
+
+export const metadata = {
+  title: 'All Meals — Foodies',
+  description: 'Browse the delicious meals shared by our vibrant community.',
+};
+
+async function Meals() {
+  const meals = await getMeals();
+  return &lt;MealsGrid meals={meals} /&gt;;
+}
+
+export default function MealsPage() {
+  return (
+    &lt;&gt;
+      &lt;header className={classes.header}&gt;
+        &lt;h1&gt;Delicious meals, created &lt;span className="highlight"&gt;by you&lt;/span&gt;&lt;/h1&gt;
+        &lt;p&gt;Choose your favorite recipe and cook it yourself. It is easy and fun!&lt;/p&gt;
+        &lt;p className={classes.cta}&gt;&lt;Link href="/meals/share"&gt;Share Your Favorite Recipe&lt;/Link&gt;&lt;/p&gt;
+      &lt;/header&gt;
+      &lt;main className={classes.main}&gt;
+        &lt;Suspense fallback={&lt;p className="loading"&gt;Fetching meals...&lt;/p&gt;}&gt;
+          &lt;Meals /&gt;
+        &lt;/Suspense&gt;
+      &lt;/main&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        <h3>app/meals/error.js</h3>
+        <pre><code>'use client';
+
+export default function Error() {
+  return (
+    &lt;main className="error"&gt;
+      &lt;h1&gt;An error occurred!&lt;/h1&gt;
+      &lt;p&gt;Failed to load or save meal data. Please try again later.&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+      </section>
+
+      <section id="c-dynamic">
+        <h2>Динамічний маршрут, 404</h2>
+        <p>Папка <code>[mealSlug]</code> — динамічний сегмент: значення з URL приходить у <code>params</code>.
+           <code>generateMetadata</code> формує заголовок вкладки з назви страви. Якщо страви немає, <code>notFound()</code>
+           показує <code>not-found.js</code> з кодом 404.</p>
+        <h3>app/meals/[mealSlug]/page.js</h3>
+        <pre><code>import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import { getMeal } from '@/lib/meals';
+import classes from './page.module.css';
+
+export async function generateMetadata({ params }) {
+  const { mealSlug } = await params;
+  const meal = await getMeal(mealSlug);
+  if (!meal) notFound();
+  return { title: `${meal.title} — Foodies`, description: meal.summary };
+}
+
+export default async function MealDetailsPage({ params }) {
+  const { mealSlug } = await params;
+  const meal = await getMeal(mealSlug);
+  if (!meal) notFound();
+
+  const instructions = meal.instructions.replace(/\n/g, '&lt;br /&gt;');
+
+  return (
+    &lt;&gt;
+      &lt;header className={classes.header}&gt;
+        &lt;div className={classes.image}&gt;&lt;Image src={meal.image} alt={meal.title} fill priority /&gt;&lt;/div&gt;
+        &lt;div className={classes.headerText}&gt;
+          &lt;h1&gt;{meal.title}&lt;/h1&gt;
+          &lt;p className={classes.creator}&gt;by &lt;a href={`mailto:${meal.creator_email}`}&gt;{meal.creator}&lt;/a&gt;&lt;/p&gt;
+          &lt;p className={classes.summary}&gt;{meal.summary}&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main&gt;
+        {/* instructions are sanitized with xss() before they are stored */}
+        &lt;p className={classes.instructions} dangerouslySetInnerHTML={{ __html: instructions }} /&gt;
+      &lt;/main&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        <h3>app/not-found.js</h3>
+        <pre><code>export default function NotFound() {
+  return (
+    &lt;main className="error"&gt;
+      &lt;h1&gt;Not found&lt;/h1&gt;
+      &lt;p&gt;Unfortunately, we could not find the requested page or resource.&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+      </section>
+
+      <section id="c-form">
+        <h2>Форма: Server Action</h2>
+        <p>Форма відправляється у <b>Server Action</b> <code>shareMeal</code> (директива <code>'use server'</code>) — функцію,
+           що виконується на сервері. Хук <code>useActionState</code> зберігає відповідь сервера (повідомлення про помилку
+           та введені значення, які підставляються назад у поля через <code>defaultValue</code>). <code>useFormStatus</code>
+           блокує кнопку під час відправки. <code>ImagePicker</code> показує прев'ю обраного фото через <code>FileReader</code>
+           і <code>useRef</code>.</p>
+        <h3>app/meals/share/page.js</h3>
+        <pre><code>'use client';
+import { useActionState } from 'react';
+import ImagePicker from '@/components/meals/image-picker';
+import MealsFormSubmit from '@/components/meals/meals-form-submit';
+import { shareMeal } from '@/lib/actions';
+import classes from './page.module.css';
+
+export default function ShareMealPage() {
+  const [state, formAction] = useActionState(shareMeal, { message: null, values: {} });
+  const v = state.values ?? {};
+
+  return (
+    &lt;&gt;
+      &lt;header className={classes.header}&gt;
+        &lt;h1&gt;Share your &lt;span className="highlight"&gt;favorite meal&lt;/span&gt;&lt;/h1&gt;
+        &lt;p&gt;Or any other meal you feel needs sharing!&lt;/p&gt;
+      &lt;/header&gt;
+      &lt;main className={classes.main}&gt;
+        &lt;form className={classes.form} action={formAction}&gt;
+          &lt;div className={classes.row}&gt;
+            &lt;p&gt;&lt;label htmlFor="name"&gt;Your name&lt;/label&gt;&lt;input type="text" id="name" name="name" defaultValue={v.name} required /&gt;&lt;/p&gt;
+            &lt;p&gt;&lt;label htmlFor="email"&gt;Your email&lt;/label&gt;&lt;input type="email" id="email" name="email" defaultValue={v.email} required /&gt;&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;p&gt;&lt;label htmlFor="title"&gt;Title&lt;/label&gt;&lt;input type="text" id="title" name="title" defaultValue={v.title} required /&gt;&lt;/p&gt;
+          &lt;p&gt;&lt;label htmlFor="summary"&gt;Short Summary&lt;/label&gt;&lt;input type="text" id="summary" name="summary" defaultValue={v.summary} required /&gt;&lt;/p&gt;
+          &lt;p&gt;&lt;label htmlFor="instructions"&gt;Instructions&lt;/label&gt;&lt;textarea id="instructions" name="instructions" rows="10" defaultValue={v.instructions} required /&gt;&lt;/p&gt;
+          &lt;ImagePicker label="Your image" name="image" /&gt;
+          {state.message &amp;&amp; &lt;p className={classes.message}&gt;{state.message}&lt;/p&gt;}
+          &lt;p className={classes.actions}&gt;&lt;MealsFormSubmit /&gt;&lt;/p&gt;
+        &lt;/form&gt;
+      &lt;/main&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        <h3>lib/actions.js</h3>
+        <pre><code>'use server';
+import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
+import { saveMeal } from './meals';
+
+const isEmpty = (v) =&gt; !v || v.trim() === '';
+const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+
+export async function shareMeal(prevState, formData) {
+  const meal = {
+    title: formData.get('title'),
+    summary: formData.get('summary'),
+    instructions: formData.get('instructions'),
+    image: formData.get('image'),
+    creator: formData.get('name'),
+    creator_email: formData.get('email'),
+  };
+
+  // values to put back into the form: React resets a form after its action runs
+  const values = {
+    name: meal.creator ?? '', email: meal.creator_email ?? '', title: meal.title ?? '',
+    summary: meal.summary ?? '', instructions: meal.instructions ?? '',
+  };
+
+  if (
+    isEmpty(meal.title) || isEmpty(meal.summary) || isEmpty(meal.instructions) ||
+    isEmpty(meal.creator) || isEmpty(meal.creator_email) || !meal.creator_email.includes('@')
+  ) {
+    return { message: 'Please fill in every field with valid data, then pick the image again.', values };
+  }
+  if (!meal.image || meal.image.size === 0 || !ALLOWED.includes(meal.image.type)) {
+    return { message: 'Please pick a JPG, PNG, WEBP or GIF image.', values };
+  }
+
+  const slug = await saveMeal(meal);
+  revalidatePath('/meals');
+  redirect(`/meals/${slug}`);
+}</code></pre>
+        <h3>components/meals/image-picker.js</h3>
+        <pre><code>'use client';
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import classes from './image-picker.module.css';
+
+export default function ImagePicker({ label, name }) {
+  const [picked, setPicked] = useState(null);
+  const input = useRef();
+
+  // the file input is emptied when the form resets, so drop the preview too
+  useEffect(() =&gt; {
+    const form = input.current?.form;
+    if (!form) return;
+    const clear = () =&gt; setPicked(null);
+    form.addEventListener('reset', clear);
+    return () =&gt; form.removeEventListener('reset', clear);
+  }, []);
+
+  function handleChange(event) {
+    const file = event.target.files[0];
+    if (!file) { setPicked(null); return; }
+    const reader = new FileReader();
+    reader.onload = () =&gt; setPicked(reader.result);
+    reader.readAsDataURL(file);
+  }
+
+  return (
+    &lt;div className={classes.picker}&gt;
+      &lt;label htmlFor={name}&gt;{label}&lt;/label&gt;
+      &lt;div className={classes.controls}&gt;
+        &lt;div className={classes.preview}&gt;
+          {!picked &amp;&amp; &lt;p&gt;No image picked yet.&lt;/p&gt;}
+          {picked &amp;&amp; &lt;Image src={picked} alt="Image selected by the user" fill /&gt;}
+        &lt;/div&gt;
+        &lt;input
+          className={classes.input}
+          type="file"
+          id={name}
+          name={name}
+          accept="image/png, image/jpeg, image/webp, image/gif"
+          ref={input}
+          onChange={handleChange}
+          required
+        /&gt;
+        &lt;button className={classes.button} type="button" onClick={() =&gt; input.current.click()}&gt;
+          Pick an Image
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        <h3>components/meals/meals-form-submit.js</h3>
+        <pre><code>'use client';
+import { useFormStatus } from 'react-dom';
+
+export default function MealsFormSubmit() {
+  const { pending } = useFormStatus();
+  return &lt;button disabled={pending}&gt;{pending ? 'Submitting...' : 'Share Meal'}&lt;/button&gt;;
+}</code></pre>
+      </section>
+
+      <section id="c-db">
+        <h2>Робота з даними (SQLite)</h2>
+        <p><code>lib/db.js</code> відкриває базу <code>meals.db</code> вбудованим модулем Node.js <code>node:sqlite</code>,
+           створює таблицю й заповнює її 7 стравами при першому запуску. <code>lib/meals.js</code> читає страви
+           (зі штучною затримкою 0,8 с, щоб було видно стан завантаження) та зберігає нову: генерує унікальний slug
+           (<code>slugify</code>), очищає інструкції від шкідливого HTML (<code>xss</code>) і записує фото в
+           <code>public/images/uploads</code>. Запити параметризовані (<code>?</code>), що захищає від SQL-ін'єкцій.</p>
+        <h3>lib/meals.js</h3>
+        <pre><code>import fs from 'node:fs/promises';
+import path from 'node:path';
+import slugify from 'slugify';
+import xss from 'xss';
+import db from './db';
+
+const wait = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+export async function getMeals() {
+  await wait(800); // artificial delay so the loading state is visible
+  return db.prepare('SELECT * FROM meals ORDER BY id DESC').all();
+}
+
+export async function getMeal(slug) {
+  return db.prepare('SELECT * FROM meals WHERE slug = ?').get(slug);
+}
+
+function uniqueSlug(title) {
+  const base = slugify(title, { lower: true, strict: true }) || 'meal';
+  let slug = base;
+  for (let i = 2; db.prepare('SELECT 1 FROM meals WHERE slug = ?').get(slug); i++) {
+    slug = `${base}-${i}`;
+  }
+  return slug;
+}
+
+export async function saveMeal(meal) {
+  const slug = uniqueSlug(meal.title);
+  const instructions = xss(meal.instructions);
+
+  const ext = meal.image.name.split('.').pop().toLowerCase();
+  const fileName = `${slug}-${Date.now()}.${ext}`;
+  const buffer = Buffer.from(await meal.image.arrayBuffer());
+  await fs.writeFile(path.join(process.cwd(), 'public', 'images', 'uploads', fileName), buffer);
+
+  db.prepare(`INSERT INTO meals (slug, title, image, summary, instructions, creator, creator_email)
+    VALUES (?, ?, ?, ?, ?, ?, ?)`).run(
+    slug, meal.title, `/images/uploads/${fileName}`, meal.summary, instructions, meal.creator, meal.creator_email,
+  );
+  return slug;
+}</code></pre>
+        <h3>lib/db.js (створення таблиці)</h3>
+        <pre><code>function init() {
+  const db = new DatabaseSync(path.join(process.cwd(), 'meals.db'));
+  db.exec(`CREATE TABLE IF NOT EXISTS meals (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    slug TEXT NOT NULL UNIQUE,
+    title TEXT NOT NULL,
+    image TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    instructions TEXT NOT NULL,
+    creator TEXT NOT NULL,
+    creator_email TEXT NOT NULL
+  )`);
+  const { count } = db.prepare('SELECT COUNT(*) AS count FROM meals').get();
+  if (count === 0) {
+    const insert = db.prepare(`INSERT INTO meals (slug, title, image, summary, instructions, creator, creator_email)
+      VALUES (:slug, :title, :image, :summary, :instructions, :creator, :creator_email)`);
+    for (const meal of seed) insert.run(meal);
+  }
+  return db;
+}
+
+// Reuse one connection across hot reloads in dev.
+const db = globalThis.__foodiesDb ?? (globalThis.__foodiesDb = init());
+export default db;</code></pre>
+      </section>
+
+      <section id="results">
+        <h2>Результати</h2>
+        <p>Головна сторінка (слайдшоу змінює фото кожні 4 с):</p>
+        <img class="shot" src="img/lab8/home.png" alt="Головна">
+        <p>Список страв <code>/meals</code>:</p>
+        <img class="shot" src="img/lab8/meals.png" alt="Список страв">
+        <p>Сторінка рецепта <code>/meals/ukrainian-borscht</code>:</p>
+        <img class="shot" src="img/lab8/meal.png" alt="Сторінка рецепта">
+        <p>Форма публікації <code>/meals/share</code>:</p>
+        <img class="shot" src="img/lab8/share.png" alt="Форма публікації">
+        <p>Сторінка спільноти <code>/community</code>:</p>
+        <img class="shot" src="img/lab8/community.png" alt="Спільнота">
+        <p>Неіснуюча сторінка <code>/meals/nope</code> — 404:</p>
+        <img class="shot" src="img/lab8/notfound.png" alt="404">
+      </section>
+
+      <section id="conclusions">
+        <h2>Висновки до ЛР №8–9</h2>
+        <p>Під час проходження курсу «React — The Complete Guide» я вивчив компонентний підхід React: JSX, props, обробку
+           подій, умовний рендер і списки з <code>key</code>, керування станом за допомогою хуків <code>useState</code>,
+           <code>useEffect</code>, <code>useRef</code>, а також Redux, React Router та інші інструменти екосистеми.</p>
+        <p>На практиці створив застосунок Foodies на Next.js: файлову маршрутизацію App Router з динамічними сегментами,
+           серверні компоненти з <code>Suspense</code>, сторінки помилок і 404, метадані, обробку форми через Server Action
+           з <code>useActionState</code> та <code>useFormStatus</code>, збереження даних у SQLite і завантаження файлів.</p>
+        <p>Переконався, що React дозволяє будувати інтерфейс із невеликих незалежних компонентів, а Next.js додає до нього
+           серверний рендеринг, маршрутизацію та роботу з даними без окремого бекенду.</p>
+      </section>
+
+      <section id="questions">
+        <h2>Контрольні питання</h2>
+        <ol>
+          <li><b>React</b> — бібліотека JavaScript для побудови інтерфейсів із компонентів; оновлює DOM ефективно через віртуальний DOM.</li>
+          <li><b>JSX</b> — синтаксис, схожий на HTML, усередині JavaScript; компілюється у виклики <code>React.createElement</code>.</li>
+          <li><b>Компонент</b> — функція, що приймає props і повертає JSX. Назва пишеться з великої літери.</li>
+          <li><b>Props</b> — вхідні дані компонента від батька; лише для читання.</li>
+          <li><b>State</b> (<code>useState</code>) — внутрішні дані компонента; зміна стану викликає повторний рендер.</li>
+          <li><b>useEffect</b> — побічні ефекти (таймери, запити, підписки) після рендеру; функція очищення прибирає їх.</li>
+          <li><b>key</b> у списках — унікальний ідентифікатор елемента, за яким React зіставляє елементи між рендерами.</li>
+          <li><b>useRef</b> — посилання на DOM-елемент або значення, що зберігається між рендерами без повторного рендеру.</li>
+          <li><b>Next.js</b> — фреймворк над React: файлова маршрутизація, серверний рендеринг, Server Actions, оптимізація зображень.</li>
+          <li><b>Серверний компонент</b> рендериться на сервері й може читати дані напряму; <b>клієнтський</b> (<code>'use client'</code>) — у браузері, може мати стан і обробники подій.</li>
+          <li><b>Server Action</b> (<code>'use server'</code>) — функція, яка виконується на сервері і викликається з форми через атрибут <code>action</code>.</li>
+          <li><b>Suspense</b> — показує запасний вміст (fallback), поки дочірній компонент чекає на дані.</li>
+        </ol>
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Іванюк Владислав, ІК-43, ФІОТ</p>
+  </footer>
+
+</body>
+</html>
